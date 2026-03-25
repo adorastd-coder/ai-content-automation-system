@@ -24,7 +24,7 @@ jobs:
                       google-auth-oauthlib google-auth-httplib2 tiktok-uploader
 
       - name: Install ffmpeg
-        run: sudo apt-get install -y ffmpeg
+        run: sudo apt-get install -y --fix-missing ffmpeg
 
       - name: Run scraper
         env:
