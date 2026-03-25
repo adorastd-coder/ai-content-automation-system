@@ -1,0 +1,7 @@
+﻿env/config.ini
+yt_secret.txt
+yt_token.txt
+modules/module4/config/
+**/__pycache__/
+**/*.pyc
+**/*.log
