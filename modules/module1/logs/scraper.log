@@ -1,0 +1,440 @@
+2026-03-24 02:50:48,329 [WARNING] config.ini unreadable (Source contains parsing errors: WindowsPath('C:/Users/sheik/OneDrive/Desktop/ytsyspj2_shorts/env/config.ini')
+	[line 10]: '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\n'); env only
+2026-03-24 02:50:49,334 [INFO] =======================================================
+2026-03-24 02:50:49,335 [INFO] Adora Studios — scraper.py starting
+2026-03-24 02:50:49,336 [INFO]   Model   : llama-3.3-70b-versatile
+2026-03-24 02:50:49,337 [INFO]   Target  : 30 facts in queue
+2026-03-24 02:50:49,337 [INFO]   Batch   : 25 per run
+2026-03-24 02:50:49,337 [INFO] =======================================================
+2026-03-24 02:50:51,008 [INFO] Active topics in pipeline: 0
+2026-03-24 02:50:51,010 [INFO] Generation attempt #1 (model=llama-3.3-70b-versatile)
+2026-03-24 02:50:56,465 [WARNING] Attempt 1: could not parse facts from response
+2026-03-24 02:50:58,466 [INFO] Generation attempt #2 (model=llama-3.3-70b-versatile)
+2026-03-24 02:51:01,438 [INFO] Got 24 facts from Groq
+2026-03-24 02:51:01,722 [INFO] After dedup: 24 facts
+2026-03-24 02:51:01,733 [INFO] Cached 24 facts → facts_20260324_025101.json
+2026-03-24 02:51:08,200 [INFO] Inserted 24 new facts into DB
+2026-03-24 02:51:08,203 [INFO] Moods  : {'uplifting': 5, 'hype': 9, 'neutral': 6, 'dark': 4}
+2026-03-24 02:51:08,204 [INFO] Niches : {'founder': 7, 'marketing': 11, 'business': 4, 'consumer': 2}
+2026-03-24 02:51:08,205 [INFO] Done. 24 new facts added to queue.
+2026-03-24 05:13:01,150 [INFO] Loaded config from C:\Users\sheik\OneDrive\Desktop\ytsyspj2_shorts\env\config.ini
+2026-03-24 05:13:02,448 [INFO] =======================================================
+2026-03-24 05:13:02,448 [INFO] Adora Studios — scraper.py starting
+2026-03-24 05:13:02,449 [INFO]   Model   : llama-3.3-70b-versatile
+2026-03-24 05:13:02,450 [INFO]   Target  : 30 facts in queue
+2026-03-24 05:13:02,450 [INFO]   Batch   : 25 per run
+2026-03-24 05:13:02,450 [INFO] =======================================================
+2026-03-24 05:13:04,747 [INFO] Active topics in pipeline: 0
+2026-03-24 05:13:04,749 [INFO] Generation attempt #1 (model=llama-3.3-70b-versatile)
+2026-03-24 05:13:13,430 [INFO] Got 24 facts from Groq
+2026-03-24 05:13:13,783 [INFO] After dedup: 24 facts
+2026-03-24 05:13:13,795 [INFO] Cached 24 facts → facts_20260324_051313.json
+2026-03-24 05:13:21,425 [INFO] Inserted 24 new facts into DB
+2026-03-24 05:13:21,428 [INFO] Moods  : {'uplifting': 5, 'hype': 10, 'neutral': 8, 'dark': 1}
+2026-03-24 05:13:21,429 [INFO] Niches : {'founder': 5, 'business': 8, 'marketing': 9, 'consumer': 2}
+2026-03-24 05:13:21,430 [INFO] Done. 24 new facts added to queue.
+2026-03-24 05:21:22,397 [INFO] Loaded config from C:\Users\sheik\OneDrive\Desktop\ytsyspj2_shorts\env\config.ini
+2026-03-24 05:21:23,367 [INFO] =======================================================
+2026-03-24 05:21:23,367 [INFO] Adora Studios — scraper.py starting
+2026-03-24 05:21:23,368 [INFO]   Model   : llama-3.3-70b-versatile
+2026-03-24 05:21:23,368 [INFO]   Target  : 30 facts in queue
+2026-03-24 05:21:23,368 [INFO]   Batch   : 25 per run
+2026-03-24 05:21:23,369 [INFO] =======================================================
+2026-03-24 05:21:25,120 [INFO] Active topics in pipeline: 0
+2026-03-24 05:21:25,121 [INFO] Generation attempt #1 (model=llama-3.3-70b-versatile)
+2026-03-24 05:21:30,535 [INFO] Got 24 facts from Groq
+2026-03-24 05:21:30,872 [INFO] After dedup: 24 facts
+2026-03-24 05:21:30,876 [INFO] Cached 24 facts → facts_20260324_052130.json
+2026-03-24 05:21:36,323 [INFO] Inserted 24 new facts into DB
+2026-03-24 05:21:36,325 [INFO] Moods  : {'uplifting': 6, 'dark': 8, 'hype': 7, 'neutral': 3}
+2026-03-24 05:21:36,325 [INFO] Niches : {'founder': 6, 'business': 8, 'marketing': 8, 'consumer': 2}
+2026-03-24 05:21:36,326 [INFO] Done. 24 new facts added to queue.
+2026-03-24 05:32:10,962 [INFO] Loaded config from C:\Users\sheik\OneDrive\Desktop\ytsyspj2_shorts\env\config.ini
+2026-03-24 05:32:12,421 [INFO] =======================================================
+2026-03-24 05:32:12,422 [INFO] Adora Studios — scraper.py starting
+2026-03-24 05:32:12,422 [INFO]   Model   : = gemma2-9b-it
+2026-03-24 05:32:12,423 [INFO]   Target  : 30 facts in queue
+2026-03-24 05:32:12,423 [INFO]   Batch   : 25 per run
+2026-03-24 05:32:12,424 [INFO] =======================================================
+2026-03-24 05:32:14,522 [INFO] Active topics in pipeline: 0
+2026-03-24 05:32:14,523 [INFO] Generation attempt #1 (model== gemma2-9b-it)
+2026-03-24 05:32:17,106 [WARNING] Attempt 1 failed: Error code: 404 - {'error': {'message': 'The model `= gemma2-9b-it` does not exist or you do not have access to it.', 'type': 'invalid_request_error', 'code': 'model_not_found'}}
+2026-03-24 05:32:19,108 [INFO] Generation attempt #2 (model== gemma2-9b-it)
+2026-03-24 05:32:19,189 [WARNING] Attempt 2 failed: Error code: 404 - {'error': {'message': 'The model `= gemma2-9b-it` does not exist or you do not have access to it.', 'type': 'invalid_request_error', 'code': 'model_not_found'}}
+2026-03-24 05:32:23,191 [INFO] Generation attempt #3 (model== gemma2-9b-it)
+2026-03-24 05:32:23,273 [WARNING] Attempt 3 failed: Error code: 404 - {'error': {'message': 'The model `= gemma2-9b-it` does not exist or you do not have access to it.', 'type': 'invalid_request_error', 'code': 'model_not_found'}}
+2026-03-24 05:32:31,275 [INFO] Generation attempt #4 (model== gemma2-9b-it)
+2026-03-24 05:32:31,441 [WARNING] Attempt 4 failed: Error code: 404 - {'error': {'message': 'The model `= gemma2-9b-it` does not exist or you do not have access to it.', 'type': 'invalid_request_error', 'code': 'model_not_found'}}
+2026-03-24 05:32:47,442 [INFO] Generation attempt #5 (model== gemma2-9b-it)
+2026-03-24 05:32:47,628 [WARNING] Attempt 5 failed: Error code: 404 - {'error': {'message': 'The model `= gemma2-9b-it` does not exist or you do not have access to it.', 'type': 'invalid_request_error', 'code': 'model_not_found'}}
+2026-03-24 05:33:19,867 [ERROR] Generation failed. Check Groq API key and model.
+2026-03-24 05:37:29,900 [INFO] Loaded config from C:\Users\sheik\OneDrive\Desktop\ytsyspj2_shorts\env\config.ini
+2026-03-24 05:37:30,993 [INFO] =======================================================
+2026-03-24 05:37:30,994 [INFO] Adora Studios — scraper.py starting
+2026-03-24 05:37:30,994 [INFO]   Model   : =  qwen/qwen3-32b
+2026-03-24 05:37:30,995 [INFO]   Target  : 30 facts in queue
+2026-03-24 05:37:30,995 [INFO]   Batch   : 25 per run
+2026-03-24 05:37:30,996 [INFO] =======================================================
+2026-03-24 05:37:32,659 [INFO] Active topics in pipeline: 0
+2026-03-24 05:37:32,660 [INFO] Generation attempt #1 (model==  qwen/qwen3-32b)
+2026-03-24 05:37:34,143 [WARNING] Attempt 1 failed: Error code: 404 - {'error': {'message': 'The model `=  qwen/qwen3-32b` does not exist or you do not have access to it.', 'type': 'invalid_request_error', 'code': 'model_not_found'}}
+2026-03-24 05:37:36,145 [INFO] Generation attempt #2 (model==  qwen/qwen3-32b)
+2026-03-24 05:37:36,220 [WARNING] Attempt 2 failed: Error code: 404 - {'error': {'message': 'The model `=  qwen/qwen3-32b` does not exist or you do not have access to it.', 'type': 'invalid_request_error', 'code': 'model_not_found'}}
+2026-03-24 05:37:40,222 [INFO] Generation attempt #3 (model==  qwen/qwen3-32b)
+2026-03-24 05:37:40,301 [WARNING] Attempt 3 failed: Error code: 404 - {'error': {'message': 'The model `=  qwen/qwen3-32b` does not exist or you do not have access to it.', 'type': 'invalid_request_error', 'code': 'model_not_found'}}
+2026-03-24 05:37:48,304 [INFO] Generation attempt #4 (model==  qwen/qwen3-32b)
+2026-03-24 05:37:48,473 [WARNING] Attempt 4 failed: Error code: 404 - {'error': {'message': 'The model `=  qwen/qwen3-32b` does not exist or you do not have access to it.', 'type': 'invalid_request_error', 'code': 'model_not_found'}}
+2026-03-24 05:38:04,476 [INFO] Generation attempt #5 (model==  qwen/qwen3-32b)
+2026-03-24 05:38:04,665 [WARNING] Attempt 5 failed: Error code: 404 - {'error': {'message': 'The model `=  qwen/qwen3-32b` does not exist or you do not have access to it.', 'type': 'invalid_request_error', 'code': 'model_not_found'}}
+2026-03-24 05:38:36,890 [ERROR] Generation failed. Check Groq API key and model.
+2026-03-24 05:39:17,939 [INFO] Loaded config from C:\Users\sheik\OneDrive\Desktop\ytsyspj2_shorts\env\config.ini
+2026-03-24 05:39:19,623 [INFO] =======================================================
+2026-03-24 05:39:19,623 [INFO] Adora Studios — scraper.py starting
+2026-03-24 05:39:19,624 [INFO]   Model   : gemma2-9b-it
+2026-03-24 05:39:19,625 [INFO]   Target  : 30 facts in queue
+2026-03-24 05:39:19,626 [INFO]   Batch   : 25 per run
+2026-03-24 05:39:19,627 [INFO] =======================================================
+2026-03-24 05:39:21,497 [INFO] Active topics in pipeline: 0
+2026-03-24 05:39:21,498 [INFO] Generation attempt #1 (model=gemma2-9b-it)
+2026-03-24 05:39:37,951 [INFO] Loaded config from C:\Users\sheik\OneDrive\Desktop\ytsyspj2_shorts\env\config.ini
+2026-03-24 05:39:39,172 [INFO] =======================================================
+2026-03-24 05:39:39,173 [INFO] Adora Studios — scraper.py starting
+2026-03-24 05:39:39,173 [INFO]   Model   : gemma2-9b-it
+2026-03-24 05:39:39,174 [INFO]   Target  : 30 facts in queue
+2026-03-24 05:39:39,175 [INFO]   Batch   : 25 per run
+2026-03-24 05:39:39,176 [INFO] =======================================================
+2026-03-24 05:39:40,992 [INFO] Active topics in pipeline: 0
+2026-03-24 05:39:40,994 [INFO] Generation attempt #1 (model=gemma2-9b-it)
+2026-03-24 05:39:42,855 [WARNING] Attempt 1 failed: Error code: 400 - {'error': {'message': 'The model `gemma2-9b-it` has been decommissioned and is no longer supported. Please refer to https://console.groq.com/docs/deprecations for a recommendation on which model to use instead.', 'type': 'invalid_request_error', 'code': 'model_decommissioned'}}
+2026-03-24 05:39:44,858 [INFO] Generation attempt #2 (model=gemma2-9b-it)
+2026-03-24 05:39:44,934 [WARNING] Attempt 2 failed: Error code: 400 - {'error': {'message': 'The model `gemma2-9b-it` has been decommissioned and is no longer supported. Please refer to https://console.groq.com/docs/deprecations for a recommendation on which model to use instead.', 'type': 'invalid_request_error', 'code': 'model_decommissioned'}}
+2026-03-24 05:39:48,937 [INFO] Generation attempt #3 (model=gemma2-9b-it)
+2026-03-24 05:39:49,010 [WARNING] Attempt 3 failed: Error code: 400 - {'error': {'message': 'The model `gemma2-9b-it` has been decommissioned and is no longer supported. Please refer to https://console.groq.com/docs/deprecations for a recommendation on which model to use instead.', 'type': 'invalid_request_error', 'code': 'model_decommissioned'}}
+2026-03-24 05:39:57,013 [INFO] Generation attempt #4 (model=gemma2-9b-it)
+2026-03-24 05:39:57,189 [WARNING] Attempt 4 failed: Error code: 400 - {'error': {'message': 'The model `gemma2-9b-it` has been decommissioned and is no longer supported. Please refer to https://console.groq.com/docs/deprecations for a recommendation on which model to use instead.', 'type': 'invalid_request_error', 'code': 'model_decommissioned'}}
+2026-03-24 05:40:13,192 [INFO] Generation attempt #5 (model=gemma2-9b-it)
+2026-03-24 05:46:08,522 [INFO] Loaded config from C:\Users\sheik\OneDrive\Desktop\ytsyspj2_shorts\env\config.ini
+2026-03-24 05:46:09,626 [INFO] =======================================================
+2026-03-24 05:46:09,627 [INFO] Adora Studios — scraper.py starting
+2026-03-24 05:46:09,628 [INFO]   Model   : = qwen/qwen3-32b
+2026-03-24 05:46:09,629 [INFO]   Target  : 30 facts in queue
+2026-03-24 05:46:09,630 [INFO]   Batch   : 25 per run
+2026-03-24 05:46:09,630 [INFO] =======================================================
+2026-03-24 05:46:11,612 [INFO] Active topics in pipeline: 0
+2026-03-24 05:46:11,613 [INFO] Generation attempt #1 (model== qwen/qwen3-32b)
+2026-03-24 05:46:13,164 [WARNING] Attempt 1 failed: Error code: 404 - {'error': {'message': 'The model `= qwen/qwen3-32b` does not exist or you do not have access to it.', 'type': 'invalid_request_error', 'code': 'model_not_found'}}
+2026-03-24 05:46:15,167 [INFO] Generation attempt #2 (model== qwen/qwen3-32b)
+2026-03-24 05:46:15,241 [WARNING] Attempt 2 failed: Error code: 404 - {'error': {'message': 'The model `= qwen/qwen3-32b` does not exist or you do not have access to it.', 'type': 'invalid_request_error', 'code': 'model_not_found'}}
+2026-03-24 05:46:31,121 [INFO] Loaded config from C:\Users\sheik\OneDrive\Desktop\ytsyspj2_shorts\env\config.ini
+2026-03-24 05:46:32,256 [INFO] =======================================================
+2026-03-24 05:46:32,257 [INFO] Adora Studios — scraper.py starting
+2026-03-24 05:46:32,258 [INFO]   Model   : qwen/qwen3-32b
+2026-03-24 05:46:32,258 [INFO]   Target  : 30 facts in queue
+2026-03-24 05:46:32,259 [INFO]   Batch   : 25 per run
+2026-03-24 05:46:32,259 [INFO] =======================================================
+2026-03-24 05:46:34,101 [INFO] Active topics in pipeline: 0
+2026-03-24 05:46:34,103 [INFO] Generation attempt #1 (model=qwen/qwen3-32b)
+2026-03-24 05:46:40,320 [WARNING] Attempt 1: could not parse facts from response
+2026-03-24 05:46:42,322 [INFO] Generation attempt #2 (model=qwen/qwen3-32b)
+2026-03-24 05:46:47,049 [WARNING] Attempt 2: could not parse facts from response
+2026-03-24 05:46:51,051 [INFO] Generation attempt #3 (model=qwen/qwen3-32b)
+2026-03-24 05:46:55,707 [WARNING] Attempt 3: could not parse facts from response
+2026-03-24 05:47:03,710 [INFO] Generation attempt #4 (model=qwen/qwen3-32b)
+2026-03-24 05:47:08,414 [WARNING] Attempt 4: could not parse facts from response
+2026-03-24 05:49:27,527 [INFO] Loaded config from C:\Users\sheik\OneDrive\Desktop\ytsyspj2_shorts\env\config.ini
+2026-03-24 05:49:28,832 [INFO] =======================================================
+2026-03-24 05:49:28,833 [INFO] Adora Studios — scraper.py starting
+2026-03-24 05:49:28,834 [INFO]   Model   : qwen/qwen3-32b
+2026-03-24 05:49:28,835 [INFO]   Target  : 30 facts in queue
+2026-03-24 05:49:28,835 [INFO]   Batch   : 25 per run
+2026-03-24 05:49:28,836 [INFO] =======================================================
+2026-03-24 05:49:30,675 [INFO] Active topics in pipeline: 0
+2026-03-24 05:49:30,677 [INFO] Generation attempt #1 (model=qwen/qwen3-32b)
+2026-03-24 05:49:37,318 [WARNING] Attempt 1: could not parse facts from response
+2026-03-24 05:49:39,321 [INFO] Generation attempt #2 (model=qwen/qwen3-32b)
+2026-03-24 05:49:45,285 [WARNING] Attempt 2: could not parse facts from response
+2026-03-24 05:49:49,287 [INFO] Generation attempt #3 (model=qwen/qwen3-32b)
+2026-03-24 05:49:54,295 [WARNING] Attempt 3: could not parse facts from response
+2026-03-24 05:59:08,652 [INFO] Loaded config from C:\Users\sheik\OneDrive\Desktop\ytsyspj2_shorts\env\config.ini
+2026-03-24 05:59:10,205 [INFO] =======================================================
+2026-03-24 05:59:10,208 [INFO] Adora Studios — scraper.py starting
+2026-03-24 05:59:10,209 [INFO]   Model   : qwen/qwen3-32b
+2026-03-24 05:59:10,211 [INFO]   Target  : 30 facts in queue
+2026-03-24 05:59:10,213 [INFO]   Batch   : 25 per run
+2026-03-24 05:59:10,215 [INFO] =======================================================
+2026-03-24 05:59:12,208 [INFO] Active topics in pipeline: 0
+2026-03-24 05:59:12,217 [INFO] Generation attempt #1 (model=qwen/qwen3-32b)
+2026-03-24 05:59:18,645 [DEBUG] RAW RESPONSE (first 600):
+<think>
+Okay, let's tackle this. The user wants 25 facts for Adora Studios' YouTube Shorts channel focused on Business & Money. The channel has two goals: go viral with broad audiences and attract business owners looking to hire a marketing agency. The facts need to be split into 10 shocking business/money facts, 8 marketing psychology facts, 5 founder/brand origin stories, and 2 consumer behavior facts.
+
+First, I'll start with the shocking business facts. They need to be punchy with specific numbers and real brands. Let me think of some surprising stats. For example, I remember that some comp
+---
+2026-03-24 05:59:18,648 [DEBUG] Parsing response (first 300): {
+  "facts": [
+    {
+      "fact": "Amazon makes more money from its global real estate portfolio than from Amazon Prime subscriptions.",
+      "key_phrase": "real estate money",
+      "mood": "dark",
+      "niche": "business"
+    },
+    {
+      "fact": "Coca-Cola’s secret formula is stored in a vau
+2026-03-24 05:59:18,650 [WARNING] Could not parse JSON. Raw text (first 500):
+{
+  "facts": [
+    {
+      "fact": "Amazon makes more money from its global real estate portfolio than from Amazon Prime subscriptions.",
+      "key_phrase": "real estate money",
+      "mood": "dark",
+      "niche": "business"
+    },
+    {
+      "fact": "Coca-Cola’s secret formula is stored in a vault guarded by a 23-letter password known only to one employee.",
+      "key_phrase": "secret formula",
+      "mood": "dark",
+      "niche": "business"
+    },
+    {
+      "fact": "McDonald’s limits bur
+2026-03-24 05:59:18,651 [WARNING] Attempt 1: could not parse facts from response
+2026-03-24 05:59:18,652 [DEBUG] Raw (first 400): <think>
+Okay, let's tackle this. The user wants 25 facts for Adora Studios' YouTube Shorts channel focused on Business & Money. The channel has two goals: go viral with broad audiences and attract business owners looking to hire a marketing agency. The facts need to be split into 10 shocking business/money facts, 8 marketing psychology facts, 5 founder/brand origin stories, and 2 consumer behavior
+2026-03-24 05:59:20,654 [INFO] Generation attempt #2 (model=qwen/qwen3-32b)
+2026-03-24 05:59:25,189 [DEBUG] RAW RESPONSE (first 600):
+<think>
+Okay, let's tackle this. The user wants 25 facts for Adora Studios' YouTube Shorts. The channel focuses on Business & Money with two main goals: go viral and attract business owners. The facts need to be split into 10 shocking, 8 marketing psychology, 5 founder stories, and 2 consumer behavior facts.
+
+First, for the 10 shocking business or money facts. Need real brands and numbers. Let me brainstorm some. Maybe something about viral products, unexpected revenue streams, or surprising company stats. For example, I remember that LEGO almost went bankrupt but sold their computer division 
+---
+2026-03-24 05:59:25,191 [DEBUG] Parsing response (first 300): {
+  "facts": [
+    {
+      "fact": "Wendy's 'Nuggies' were invented by a chef who had never seen a fast-food chicken recipe before.",
+      "key_phrase": "Never seen recipe",
+      "mood": "neutral",
+      "niche": "founder"
+    },
+    {
+      "fact": "The average person has 17,000 unopened emails i
+2026-03-24 05:59:25,193 [WARNING] Could not parse JSON. Raw text (first 500):
+{
+  "facts": [
+    {
+      "fact": "Wendy's 'Nuggies' were invented by a chef who had never seen a fast-food chicken recipe before.",
+      "key_phrase": "Never seen recipe",
+      "mood": "neutral",
+      "niche": "founder"
+    },
+    {
+      "fact": "The average person has 17,000 unopened emails in their inbox by age 35.",
+      "key_phrase": "17,000 emails",
+      "mood": "dark",
+      "niche": "business"
+    },
+    {
+      "fact": "Dollar Shave Club’s viral video cost $32,000 and acquired 12
+2026-03-24 05:59:25,196 [WARNING] Attempt 2: could not parse facts from response
+2026-03-24 05:59:25,197 [DEBUG] Raw (first 400): <think>
+Okay, let's tackle this. The user wants 25 facts for Adora Studios' YouTube Shorts. The channel focuses on Business & Money with two main goals: go viral and attract business owners. The facts need to be split into 10 shocking, 8 marketing psychology, 5 founder stories, and 2 consumer behavior facts.
+
+First, for the 10 shocking business or money facts. Need real brands and numbers. Let me 
+2026-03-24 05:59:29,200 [INFO] Generation attempt #3 (model=qwen/qwen3-32b)
+2026-03-24 05:59:33,596 [DEBUG] RAW RESPONSE (first 600):
+<think>
+Okay, let's tackle this. The user wants me to generate 25 facts for Adora Studios' YouTube Shorts channel focused on Business & Money. The goals are to go viral with a broad audience and attract business owners who might hire a social media marketing agency.
+
+First, I need to break down the required mix: 10 shocking business/money facts, 8 marketing psychology facts, 5 founder/brand origin stories, and 2 consumer behavior facts. Let me start with the shocking business facts. These need to be punchy, include real brands or numbers, and make people say "Wow."
+
+For example, I remember tha
+---
+2026-03-24 05:59:33,598 [DEBUG] Parsing response (first 300): {
+  "facts": [
+    {
+      "fact": "Coca-Cola's secret formula has been guarded by 2 people in a vault since 1919.",
+      "key_phrase": "Secret Formula",
+      "mood": "dark",
+      "niche": "business"
+    },
+    {
+      "fact": "McDonald's earns more from real estate rentals than it does selling b
+2026-03-24 05:59:33,600 [WARNING] Could not parse JSON. Raw text (first 500):
+{
+  "facts": [
+    {
+      "fact": "Coca-Cola's secret formula has been guarded by 2 people in a vault since 1919.",
+      "key_phrase": "Secret Formula",
+      "mood": "dark",
+      "niche": "business"
+    },
+    {
+      "fact": "McDonald's earns more from real estate rentals than it does selling burgers.",
+      "key_phrase": "Real Estate Money",
+      "mood": "neutral",
+      "niche": "business"
+    },
+    {
+      "fact": "Starbucks pays cities to occupy prime real estate—then charges you mor
+2026-03-24 05:59:33,602 [WARNING] Attempt 3: could not parse facts from response
+2026-03-24 05:59:33,603 [DEBUG] Raw (first 400): <think>
+Okay, let's tackle this. The user wants me to generate 25 facts for Adora Studios' YouTube Shorts channel focused on Business & Money. The goals are to go viral with a broad audience and attract business owners who might hire a social media marketing agency.
+
+First, I need to break down the required mix: 10 shocking business/money facts, 8 marketing psychology facts, 5 founder/brand origin
+2026-03-24 05:59:41,605 [INFO] Generation attempt #4 (model=qwen/qwen3-32b)
+2026-03-24 05:59:46,772 [DEBUG] RAW RESPONSE (first 600):
+<think>
+Okay, I need to generate exactly 25 facts for Adora Studios' YouTube Shorts channel. Let me start by breaking down the requirements. The channel has two goals: go viral with broad audiences and attract business owners looking to hire a social media marketing agency. The facts need to be split into 10 shocking business/money facts, 8 marketing psychology facts, 5 founder/brand origin stories, and 2 consumer behavior facts.
+
+First, I'll tackle the 10 shocking business or money facts. These need to be surprising with specific numbers and real brands. Let me brainstorm some ideas. Maybe so
+---
+2026-03-24 05:59:46,774 [DEBUG] Parsing response (first 300): <think>
+Okay, I need to generate exactly 25 facts for Adora Studios' YouTube Shorts channel. Let me start by breaking down the requirements. The channel has two goals: go viral with broad audiences and attract business owners looking to hire a social media marketing agency. The facts need to be spli
+2026-03-24 05:59:46,774 [WARNING] Could not parse JSON. Raw text (first 500):
+<think>
+Okay, I need to generate exactly 25 facts for Adora Studios' YouTube Shorts channel. Let me start by breaking down the requirements. The channel has two goals: go viral with broad audiences and attract business owners looking to hire a social media marketing agency. The facts need to be split into 10 shocking business/money facts, 8 marketing psychology facts, 5 founder/brand origin stories, and 2 consumer behavior facts.
+
+First, I'll tackle the 10 shocking business or money facts. These
+2026-03-24 05:59:46,775 [WARNING] Attempt 4: could not parse facts from response
+2026-03-24 05:59:46,775 [DEBUG] Raw (first 400): <think>
+Okay, I need to generate exactly 25 facts for Adora Studios' YouTube Shorts channel. Let me start by breaking down the requirements. The channel has two goals: go viral with broad audiences and attract business owners looking to hire a social media marketing agency. The facts need to be split into 10 shocking business/money facts, 8 marketing psychology facts, 5 founder/brand origin storie
+2026-03-24 06:00:02,776 [INFO] Generation attempt #5 (model=qwen/qwen3-32b)
+2026-03-24 06:00:10,723 [DEBUG] RAW RESPONSE (first 600):
+<think>
+Okay, let's tackle this query. The user wants me to generate 25 facts for Adora Studios' YouTube Shorts channel focused on Business & Money. The channel has two main goals: go viral with broad audiences and attract business owners looking to hire a social media marketing agency.
+
+First, I need to break down the 25 facts into the specified categories: 10 shocking business/money facts, 8 marketing psychology facts, 5 founder/brand origin stories, and 2 consumer behavior facts. Each fact must be a punchy one-liner with specific numbers, real brand names, and make the viewer say "wow." 
+
+S
+---
+2026-03-24 06:00:10,726 [DEBUG] Parsing response (first 300): <think>
+Okay, let's tackle this query. The user wants me to generate 25 facts for Adora Studios' YouTube Shorts channel focused on Business & Money. The channel has two main goals: go viral with broad audiences and attract business owners looking to hire a social media marketing agency.
+
+First, I ne
+2026-03-24 06:00:10,727 [WARNING] Could not parse JSON. Raw text (first 500):
+<think>
+Okay, let's tackle this query. The user wants me to generate 25 facts for Adora Studios' YouTube Shorts channel focused on Business & Money. The channel has two main goals: go viral with broad audiences and attract business owners looking to hire a social media marketing agency.
+
+First, I need to break down the 25 facts into the specified categories: 10 shocking business/money facts, 8 marketing psychology facts, 5 founder/brand origin stories, and 2 consumer behavior facts. Each fact mu
+2026-03-24 06:00:10,728 [WARNING] Attempt 5: could not parse facts from response
+2026-03-24 06:00:10,730 [DEBUG] Raw (first 400): <think>
+Okay, let's tackle this query. The user wants me to generate 25 facts for Adora Studios' YouTube Shorts channel focused on Business & Money. The channel has two main goals: go viral with broad audiences and attract business owners looking to hire a social media marketing agency.
+
+First, I need to break down the 25 facts into the specified categories: 10 shocking business/money facts, 8 mar
+2026-03-24 06:00:42,979 [ERROR] Generation failed. Check Groq API key and model.
+2026-03-24 06:01:21,633 [INFO] Loaded config from C:\Users\sheik\OneDrive\Desktop\ytsyspj2_shorts\env\config.ini
+2026-03-24 06:01:22,728 [INFO] =======================================================
+2026-03-24 06:01:22,729 [INFO] Adora Studios — scraper.py starting
+2026-03-24 06:01:22,730 [INFO]   Model   : qwen/qwen3-32b
+2026-03-24 06:01:22,731 [INFO]   Target  : 30 facts in queue
+2026-03-24 06:01:22,731 [INFO]   Batch   : 25 per run
+2026-03-24 06:01:22,732 [INFO] =======================================================
+2026-03-24 06:01:24,624 [INFO] Active topics in pipeline: 0
+2026-03-24 06:01:24,626 [INFO] Generation attempt #1 (model=qwen/qwen3-32b)
+2026-03-24 06:01:31,576 [INFO] Got 26 facts from Groq
+2026-03-24 06:01:31,952 [INFO] After dedup: 25 facts
+2026-03-24 06:01:31,962 [INFO] Cached 25 facts → facts_20260324_060131.json
+2026-03-24 06:01:38,102 [INFO] Inserted 25 new facts into DB
+2026-03-24 06:01:38,104 [INFO] Moods  : {'hype': 8, 'dark': 5, 'neutral': 9, 'uplifting': 3}
+2026-03-24 06:01:38,105 [INFO] Niches : {'business': 9, 'marketing': 7, 'founder': 7, 'consumer': 2}
+2026-03-24 06:01:38,105 [INFO] Done. 25 new facts added to queue.
+2026-03-24 16:28:19,788 [INFO] Loaded config from C:\Users\sheik\OneDrive\Desktop\ytsyspj2_shorts\env\config.ini
+2026-03-24 16:28:20,849 [INFO] =======================================================
+2026-03-24 16:28:20,850 [INFO] Adora Studios — scraper.py starting
+2026-03-24 16:28:20,852 [INFO]   Model   : qwen/qwen3-32b
+2026-03-24 16:28:20,852 [INFO]   Target  : 30 facts in queue
+2026-03-24 16:28:20,853 [INFO]   Batch   : 25 per run
+2026-03-24 16:28:20,853 [INFO] =======================================================
+2026-03-24 16:28:23,966 [INFO] Active topics in pipeline: 25
+2026-03-24 16:28:23,967 [INFO] Generation attempt #1 (model=qwen/qwen3-32b)
+2026-03-24 16:28:28,523 [WARNING] Parser failed. Raw (first 400):
+{
+  "facts": [
+    {
+      "fact": "Nike paid $35 for the iconic Swoosh logo in 1971, designed by a student.",
+      "key_phrase": "Nike Swoosh",
+      "mood": "hype",
+      "niche": "business"
+    },
+    {
+      "fact": "McDonald's real estate profits outweigh its burger sales annually.",
+      "key_phrase": "McDonald's real estate",
+      "mood": "neutral",
+      "niche": "business"
+    },
+    {
+2026-03-24 16:28:28,524 [WARNING] Attempt 1: could not parse facts from response
+2026-03-24 16:28:30,525 [INFO] Generation attempt #2 (model=qwen/qwen3-32b)
+2026-03-24 16:28:34,822 [INFO] Got 25 facts from Groq
+2026-03-24 16:28:35,195 [INFO] After dedup: 25 facts
+2026-03-24 16:28:35,204 [INFO] Cached 25 facts → facts_20260324_162835.json
+2026-03-24 16:28:45,009 [INFO] Inserted 25 new facts into DB
+2026-03-24 16:28:45,009 [INFO] Moods  : {'hype': 8, 'neutral': 9, 'uplifting': 5, 'dark': 3}
+2026-03-24 16:28:45,010 [INFO] Niches : {'business': 9, 'marketing': 7, 'founder': 6, 'consumer': 3}
+2026-03-24 16:28:45,010 [INFO] Done. 25 new facts added to queue.
+2026-03-24 23:45:33,265 [INFO] Loaded config from C:\Users\sheik\OneDrive\Desktop\ytsyspj2_shorts\env\config.ini
+2026-03-24 23:45:34,422 [INFO] =======================================================
+2026-03-24 23:45:34,424 [INFO] Adora Studios — scraper.py starting
+2026-03-24 23:45:34,424 [INFO]   Model   : arcee-ai/trinity-large-preview:free
+2026-03-24 23:45:34,425 [INFO]   Target  : 30 facts in queue
+2026-03-24 23:45:34,426 [INFO]   Batch   : 25 per run
+2026-03-24 23:45:34,426 [INFO] =======================================================
+2026-03-24 23:45:36,311 [INFO] Active topics in pipeline: 0
+2026-03-24 23:45:36,313 [INFO] Generation attempt #1 (model=arcee-ai/trinity-large-preview:free)
+2026-03-24 23:45:48,781 [INFO] Got 25 facts from Groq
+2026-03-24 23:45:48,908 [INFO] After dedup: 24 facts
+2026-03-24 23:45:48,915 [INFO] Cached 24 facts → facts_20260324_234548.json
+2026-03-24 23:45:54,562 [INFO] Inserted 24 new facts into DB
+2026-03-24 23:45:54,564 [INFO] Moods  : {'neutral': 18, 'hype': 5, 'dark': 1}
+2026-03-24 23:45:54,566 [INFO] Niches : {'founder': 8, 'business': 7, 'marketing': 5, 'consumer': 4}
+2026-03-24 23:45:54,567 [INFO] Done. 24 new facts added to queue.
+2026-03-25 00:44:02,944 [INFO] Loaded config from C:\Users\sheik\OneDrive\Desktop\ytsyspj2_shorts\env\config.ini
+2026-03-25 00:44:03,621 [INFO] =======================================================
+2026-03-25 00:44:03,622 [INFO] Adora Studios — scraper.py starting
+2026-03-25 00:44:03,622 [INFO]   Model   : arcee-ai/trinity-large-preview:free
+2026-03-25 00:44:03,622 [INFO]   Target  : 30 facts in queue
+2026-03-25 00:44:03,623 [INFO]   Batch   : 25 per run
+2026-03-25 00:44:03,623 [INFO] =======================================================
+2026-03-25 00:44:05,504 [INFO] Active topics in pipeline: 0
+2026-03-25 00:44:05,505 [INFO] Generation attempt #1 (model=arcee-ai/trinity-large-preview:free)
+2026-03-25 00:44:19,829 [INFO] Got 25 facts from Groq
+2026-03-25 00:44:19,895 [INFO] After dedup: 25 facts
+2026-03-25 00:44:19,906 [INFO] Cached 25 facts → facts_20260325_004419.json
+2026-03-25 00:44:25,724 [INFO] Inserted 25 new facts into DB
+2026-03-25 00:44:25,726 [INFO] Moods  : {'neutral': 12, 'hype': 8, 'uplifting': 4, 'dark': 1}
+2026-03-25 00:44:25,728 [INFO] Niches : {'founder': 8, 'business': 8, 'marketing': 6, 'consumer': 3}
+2026-03-25 00:44:25,729 [INFO] Done. 25 new facts added to queue.
+2026-03-26 02:58:28,816 [INFO] Loaded config from C:\Users\sheik\OneDrive\Desktop\ytsyspj2_shorts\env\config.ini
+2026-03-26 02:58:30,216 [INFO] =======================================================
+2026-03-26 02:58:30,217 [INFO] Adora Studios — scraper.py starting
+2026-03-26 02:58:30,218 [INFO]   Model   : llama-3.3-70b-versatile   # scraper doesn't need reasoning model, saves quota
+2026-03-26 02:58:30,219 [INFO]   Target  : 30 facts in queue
+2026-03-26 02:58:30,219 [INFO]   Batch   : 25 per run
+2026-03-26 02:58:30,220 [INFO] =======================================================
+2026-03-26 02:58:32,293 [INFO] Active topics in pipeline: 25
+2026-03-26 02:58:32,294 [INFO] Generation attempt #1 (model=llama-3.3-70b-versatile   # scraper doesn't need reasoning model, saves quota)
+2026-03-26 02:58:34,510 [WARNING] Attempt 1 failed: Error code: 404 - {'error': {'message': "The model `llama-3.3-70b-versatile   # scraper doesn't need reasoning model, saves quota` does not exist or you do not have access to it.", 'type': 'invalid_request_error', 'code': 'model_not_found'}}
+2026-03-26 02:58:36,511 [INFO] Generation attempt #2 (model=llama-3.3-70b-versatile   # scraper doesn't need reasoning model, saves quota)
+2026-03-26 02:58:36,601 [WARNING] Attempt 2 failed: Error code: 404 - {'error': {'message': "The model `llama-3.3-70b-versatile   # scraper doesn't need reasoning model, saves quota` does not exist or you do not have access to it.", 'type': 'invalid_request_error', 'code': 'model_not_found'}}
+2026-03-26 02:58:40,604 [INFO] Generation attempt #3 (model=llama-3.3-70b-versatile   # scraper doesn't need reasoning model, saves quota)
+2026-03-26 02:58:40,684 [WARNING] Attempt 3 failed: Error code: 404 - {'error': {'message': "The model `llama-3.3-70b-versatile   # scraper doesn't need reasoning model, saves quota` does not exist or you do not have access to it.", 'type': 'invalid_request_error', 'code': 'model_not_found'}}
+2026-03-26 02:58:48,686 [INFO] Generation attempt #4 (model=llama-3.3-70b-versatile   # scraper doesn't need reasoning model, saves quota)
+2026-03-26 02:58:48,855 [WARNING] Attempt 4 failed: Error code: 404 - {'error': {'message': "The model `llama-3.3-70b-versatile   # scraper doesn't need reasoning model, saves quota` does not exist or you do not have access to it.", 'type': 'invalid_request_error', 'code': 'model_not_found'}}
+2026-03-26 02:59:04,856 [INFO] Generation attempt #5 (model=llama-3.3-70b-versatile   # scraper doesn't need reasoning model, saves quota)
+2026-03-26 02:59:05,093 [WARNING] Attempt 5 failed: Error code: 404 - {'error': {'message': "The model `llama-3.3-70b-versatile   # scraper doesn't need reasoning model, saves quota` does not exist or you do not have access to it.", 'type': 'invalid_request_error', 'code': 'model_not_found'}}
+2026-03-26 02:59:37,338 [ERROR] Generation failed. Check Groq API key and model.
+2026-03-26 03:02:32,027 [INFO] Loaded config from C:\Users\sheik\OneDrive\Desktop\ytsyspj2_shorts\env\config.ini
+2026-03-26 03:02:33,283 [INFO] =======================================================
+2026-03-26 03:02:33,283 [INFO] Adora Studios — scraper.py starting
+2026-03-26 03:02:33,284 [INFO]   Model   : llama-3.3-70b-versatile
+2026-03-26 03:02:33,284 [INFO]   Target  : 30 facts in queue
+2026-03-26 03:02:33,284 [INFO]   Batch   : 25 per run
+2026-03-26 03:02:33,285 [INFO] =======================================================
+2026-03-26 03:02:35,134 [INFO] Active topics in pipeline: 25
+2026-03-26 03:02:35,135 [INFO] Generation attempt #1 (model=llama-3.3-70b-versatile)
+2026-03-26 03:02:41,286 [INFO] Got 24 facts from Groq
+2026-03-26 03:02:41,907 [INFO] After dedup: 23 facts
+2026-03-26 03:02:41,923 [INFO] Cached 23 facts → facts_20260326_030241.json
+2026-03-26 03:02:47,288 [INFO] Inserted 23 new facts into DB
+2026-03-26 03:02:47,289 [INFO] Moods  : {'hype': 6, 'dark': 2, 'neutral': 7, 'uplifting': 8}
+2026-03-26 03:02:47,290 [INFO] Niches : {'business': 6, 'founder': 8, 'marketing': 7, 'consumer': 2}
+2026-03-26 03:02:47,290 [INFO] Done. 23 new facts added to queue.

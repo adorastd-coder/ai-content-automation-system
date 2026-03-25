@@ -1,0 +1,140 @@
+[
+  {
+    "fact": "Apple's market value surpassed $2 trillion in 2020, making it the most valuable company in the world.",
+    "key_phrase": "Apple Trillion",
+    "mood": "hype",
+    "niche": "business"
+  },
+  {
+    "fact": "The founders of Google were willing to sell their company to Excite for $1 million in 1999, but the offer was rejected.",
+    "key_phrase": "Google Sale",
+    "mood": "dark",
+    "niche": "founder"
+  },
+  {
+    "fact": "McDonald's sells over 75 burgers every second, generating $75 million in revenue daily.",
+    "key_phrase": "Burger Sales",
+    "mood": "hype",
+    "niche": "business"
+  },
+  {
+    "fact": "The color red increases heart rate and stimulates impulse buying, which is why it's used by brands like Coca-Cola and Nike.",
+    "key_phrase": "Red Marketing",
+    "mood": "neutral",
+    "niche": "marketing"
+  },
+  {
+    "fact": "Amazon's first product was a book called 'Fluid Concepts & Creative Analogies Computer Science' sold in 1995.",
+    "key_phrase": "Amazon Books",
+    "mood": "uplifting",
+    "niche": "founder"
+  },
+  {
+    "fact": "The average person is exposed to over 4,000 ads daily, with only 12 making a lasting impression.",
+    "key_phrase": "Ad Exposure",
+    "mood": "dark",
+    "niche": "marketing"
+  },
+  {
+    "fact": "Procter & Gamble spent $1 billion on advertising in 2020, making it one of the largest ad spenders in the world.",
+    "key_phrase": "P&G Advertising",
+    "mood": "hype",
+    "niche": "business"
+  },
+  {
+    "fact": "Using the word 'limited' in marketing campaigns can increase sales by 25% due to the scarcity principle.",
+    "key_phrase": "Limited Edition",
+    "mood": "neutral",
+    "niche": "marketing"
+  },
+  {
+    "fact": "Walmart generates over $500 billion in revenue annually, making it the world's largest retailer.",
+    "key_phrase": "Walmart Revenue",
+    "mood": "hype",
+    "niche": "business"
+  },
+  {
+    "fact": "The 'price anchoring' technique used by companies like Starbucks can increase customer spending by 10-15%.",
+    "key_phrase": "Price Anchoring",
+    "mood": "neutral",
+    "niche": "marketing"
+  },
+  {
+    "fact": "Facebook's 'like' button was invented by a company called FriendFeed, which Facebook acquired in 2009 for $50 million.",
+    "key_phrase": "Facebook Acquisition",
+    "mood": "uplifting",
+    "niche": "founder"
+  },
+  {
+    "fact": "The top 10% of consumers account for 50% of total spending, making them a crucial target for marketers.",
+    "key_phrase": "Consumer Spending",
+    "mood": "neutral",
+    "niche": "consumer"
+  },
+  {
+    "fact": "Warren Buffett's investment in Coca-Cola in 1988 has generated a 1,000% return, making it one of his most successful investments.",
+    "key_phrase": "Buffett Investment",
+    "mood": "hype",
+    "niche": "business"
+  },
+  {
+    "fact": "The 'foot-in-the-door' technique used by salespeople can increase conversion rates by 20% by starting with small requests.",
+    "key_phrase": "Foot-in-the-Door",
+    "mood": "neutral",
+    "niche": "marketing"
+  },
+  {
+    "fact": "Dell's first computer, the 'Turbo PC', was sold for $795 in 1985 and was made in Michael Dell's dorm room.",
+    "key_phrase": "Dell Founding",
+    "mood": "uplifting",
+    "niche": "founder"
+  },
+  {
+    "fact": "The 'social proof' principle, used by companies like Yelp, can increase trust and conversions by 10-15%.",
+    "key_phrase": "Social Proof",
+    "mood": "neutral",
+    "niche": "marketing"
+  },
+  {
+    "fact": "Alibaba's Singles' Day sales exceeded $75 billion in 2020, making it the largest online shopping event in the world.",
+    "key_phrase": "Alibaba Sales",
+    "mood": "hype",
+    "niche": "business"
+  },
+  {
+    "fact": "Consumers are 50% more likely to purchase a product if it has a story or emotional connection behind it.",
+    "key_phrase": "Emotional Connection",
+    "mood": "uplifting",
+    "niche": "consumer"
+  },
+  {
+    "fact": "Microsoft's first product was a version of the programming language BASIC for the Altair 8800 microcomputer in 1975.",
+    "key_phrase": "Microsoft Founding",
+    "mood": "uplifting",
+    "niche": "founder"
+  },
+  {
+    "fact": "Disney's first successful character, Oswald the Lucky Rabbit, was created in 1927 but was lost due to a contract dispute.",
+    "key_phrase": "Disney Origins",
+    "mood": "uplifting",
+    "niche": "founder"
+  },
+  {
+    "fact": "The use of emojis in marketing campaigns can increase engagement and conversion rates by 20-30%.",
+    "key_phrase": "Emoji Marketing",
+    "mood": "neutral",
+    "niche": "marketing"
+  },
+  {
+    "fact": "The founder of Airbnb, Brian Chesky, was rejected by 8 investors before securing $20,000 in funding in 2009.",
+    "key_phrase": "Airbnb Funding",
+    "mood": "uplifting",
+    "niche": "founder"
+  },
+  {
+    "fact": "IBM's first product was a mechanical tabulating machine called the 'Hollerith Desk' sold in 1890 for $1,250.",
+    "key_phrase": "IBM Origins",
+    "mood": "uplifting",
+    "niche": "founder"
+  }
+]

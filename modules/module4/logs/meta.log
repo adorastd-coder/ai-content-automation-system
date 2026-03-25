@@ -1,0 +1,81 @@
+2026-03-26 02:01:34,119 [INFO] ============================================================
+2026-03-26 02:01:34,119 [INFO] Adora Studios — meta.py starting
+2026-03-26 02:01:34,120 [INFO]   META_OUT_DIR : C:\Users\sheik\OneDrive\Desktop\ytsyspj2_shorts\modules\module4\meta
+2026-03-26 02:01:34,120 [INFO]   FINAL_DIR    : C:\Users\sheik\OneDrive\Desktop\ytsyspj2_shorts\modules\module4\final_videos
+2026-03-26 02:01:34,121 [INFO]   Batch size   : 10
+2026-03-26 02:01:34,121 [INFO] ============================================================
+2026-03-26 02:01:36,007 [INFO] Found 9 topics to process
+2026-03-26 02:01:36,008 [INFO]   Processing id=1 | mood=neutral | niche=founder
+2026-03-26 02:01:36,010 [INFO]     fact: Nike paid a design student $35 for their swoosh logo in 1971.
+2026-03-26 02:01:36,258 [INFO]   ✅ id=1 — "$35 — Mind-Blowing Business Fact #Shorts"
+2026-03-26 02:01:36,259 [INFO]   Processing id=2 | mood=hype | niche=business
+2026-03-26 02:01:36,259 [INFO]     fact: McDonald's makes more money from real estate than from selling burgers
+2026-03-26 02:01:36,491 [INFO]   ✅ id=2 — "$5.5: The Business Fact That Changed Everything #Shorts"
+2026-03-26 02:01:36,492 [INFO]   Processing id=3 | mood=neutral | niche=business
+2026-03-26 02:01:36,492 [INFO]     fact: Coca-Cola's secret formula has been kept in a vault since 1919.
+2026-03-26 02:01:36,720 [INFO]   ✅ id=3 — "1919 #BusinessFacts #Shorts"
+2026-03-26 02:01:36,721 [INFO]   Processing id=4 | mood=uplifting | niche=founder
+2026-03-26 02:01:36,721 [INFO]     fact: Amazon was almost called Cadabra until a lawyer misheard it as Cadaver
+2026-03-26 02:01:36,954 [INFO]   ✅ id=4 — "How 1994 Built an Empire #Shorts"
+2026-03-26 02:01:36,954 [INFO]   Processing id=5 | mood=hype | niche=marketing
+2026-03-26 02:01:36,955 [INFO]     fact: The word 'free' increases click-through rates by 25%.
+2026-03-26 02:01:37,185 [INFO]   ✅ id=5 — "25 — Marketing Psychology Fact #Shorts"
+2026-03-26 02:01:37,186 [INFO]   Processing id=6 | mood=dark | niche=business
+2026-03-26 02:01:37,186 [INFO]     fact: Red Bull gives you wings? The company lost $4 billion on the slogan.
+2026-03-26 02:01:37,417 [INFO]   ✅ id=6 — "The $4 Secret Nobody Talks About #Shorts"
+2026-03-26 02:01:37,418 [INFO]   Processing id=7 | mood=neutral | niche=founder
+2026-03-26 02:01:37,418 [INFO]     fact: Apple's first computer, the Apple I, sold for $666.66 in 1976.
+2026-03-26 02:01:37,650 [INFO]   ✅ id=7 — "How $666.66 Built an Empire #Shorts"
+2026-03-26 02:01:37,652 [INFO]   Processing id=8 | mood=neutral | niche=business
+2026-03-26 02:01:37,655 [INFO]     fact: Starbucks spends more on health insurance for employees than on coffee
+2026-03-26 02:01:37,885 [INFO]   ✅ id=8 — "Did you know Health insurance? #Shorts"
+2026-03-26 02:01:37,886 [INFO]   Processing id=9 | mood=hype | niche=consumer
+2026-03-26 02:01:37,887 [INFO]     fact: The average person sees 4,000 to 10,000 ads per day.
+2026-03-26 02:01:38,119 [INFO]   ✅ id=9 — "10,000 — Mind-Blowing Business Fact #Shorts"
+2026-03-26 02:01:38,120 [INFO] ============================================================
+2026-03-26 02:01:38,121 [INFO] Done. written=9  skipped=0  errors=0
+2026-03-26 02:08:23,175 [INFO] ============================================================
+2026-03-26 02:08:23,176 [INFO] Adora Studios — meta.py (AI-powered SEO)
+2026-03-26 02:08:23,176 [INFO]   Model      : llama-3.3-70b-versatile
+2026-03-26 02:08:23,177 [INFO]   Batch      : 10
+2026-03-26 02:08:23,177 [INFO]   META_DIR   : C:\Users\sheik\OneDrive\Desktop\ytsyspj2_shorts\modules\module4\meta
+2026-03-26 02:08:23,178 [INFO] ============================================================
+2026-03-26 02:08:25,329 [INFO] No video-ready topics. Run videng.py first.
+2026-03-26 02:08:42,309 [INFO] ============================================================
+2026-03-26 02:08:42,311 [INFO] Adora Studios — meta.py (AI-powered SEO)
+2026-03-26 02:08:42,312 [INFO]   Model      : llama-3.3-70b-versatile
+2026-03-26 02:08:42,318 [INFO]   Batch      : 10
+2026-03-26 02:08:42,320 [INFO]   META_DIR   : C:\Users\sheik\OneDrive\Desktop\ytsyspj2_shorts\modules\module4\meta
+2026-03-26 02:08:42,321 [INFO] ============================================================
+2026-03-26 02:08:44,031 [INFO] No video-ready topics. Run videng.py first.
+2026-03-26 02:55:56,301 [INFO] ============================================================
+2026-03-26 02:55:56,304 [INFO] Adora Studios — meta.py (AI-powered SEO)
+2026-03-26 02:55:56,305 [INFO]   Model      : llama-3.3-70b-versatile
+2026-03-26 02:55:56,307 [INFO]   Batch      : 10
+2026-03-26 02:55:56,308 [INFO]   META_DIR   : C:\Users\sheik\OneDrive\Desktop\ytsyspj2_shorts\modules\module4\meta
+2026-03-26 02:55:56,309 [INFO] ============================================================
+2026-03-26 02:55:58,116 [INFO] No video-ready topics. Run videng.py first.
+2026-03-26 03:23:38,107 [INFO] ============================================================
+2026-03-26 03:23:38,111 [INFO] Adora Studios — meta.py (AI-powered SEO)
+2026-03-26 03:23:38,115 [INFO]   Model      : llama-3.3-70b-versatile
+2026-03-26 03:23:38,117 [INFO]   Batch      : 10
+2026-03-26 03:23:38,120 [INFO]   META_DIR   : C:\Users\sheik\OneDrive\Desktop\ytsyspj2_shorts\modules\module4\meta
+2026-03-26 03:23:38,122 [INFO] ============================================================
+2026-03-26 03:23:40,191 [INFO] Found 3 topics to process
+2026-03-26 03:23:40,194 [INFO]   id=10 | uplifting | Google's original name was Backrub, inspired by its backlink anal
+2026-03-26 03:23:44,141 [WARNING]   AI meta attempt 1 failed: Expecting ',' delimiter: line 1 column 69 (char 68)
+2026-03-26 03:23:46,945 [WARNING]   AI meta attempt 2 failed: Expecting ',' delimiter: line 1 column 69 (char 68)
+2026-03-26 03:23:51,687 [WARNING]   AI meta attempt 3 failed: Expecting ',' delimiter: line 1 column 69 (char 68)
+2026-03-26 03:23:57,688 [WARNING]   AI meta failed all retries — using rule-based fallback
+2026-03-26 03:23:57,955 [INFO]   ✅ id=10 — "world's top Will Change How You See Money #Shorts"
+2026-03-26 03:23:57,958 [INFO]   id=11 | neutral | The 'halo effect' makes people assume a good-looking product is a
+2026-03-26 03:23:58,731 [INFO]   AI meta OK | 40% More Sales for Attractive Products #Shorts
+2026-03-26 03:23:58,974 [INFO]   ✅ id=11 — "40% More Sales for Attractive Products #Shorts"
+2026-03-26 03:23:58,976 [INFO]   id=12 | hype | Walmart's net income in 2023 was over $13 billion.
+2026-03-26 03:23:59,765 [WARNING]   AI meta attempt 1 failed: Expecting ',' delimiter: line 1 column 131 (char 130)
+2026-03-26 03:24:02,601 [WARNING]   AI meta attempt 2 failed: Expecting ',' delimiter: line 1 column 130 (char 129)
+2026-03-26 03:24:07,398 [WARNING]   AI meta attempt 3 failed: Expecting ',' delimiter: line 1 column 130 (char 129)
+2026-03-26 03:24:13,400 [WARNING]   AI meta failed all retries — using rule-based fallback
+2026-03-26 03:24:13,639 [INFO]   ✅ id=12 — "$13 Will Change How You See Money #Shorts"
+2026-03-26 03:24:13,641 [INFO] ============================================================
+2026-03-26 03:24:13,642 [INFO] Done. written=3 skipped=0 errors=0 ai_ok=1 fallback=2

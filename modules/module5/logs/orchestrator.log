@@ -1,0 +1,171 @@
+2025-09-26 23:20:04,271 [INFO] Loaded config from /home/os1/ytsys/config/config.ini
+2025-09-26 23:20:04,359 [INFO] Inventory: No topics in DB (seed via scraper).
+2025-09-26 23:20:04,360 [INFO] RUN: /home/os1/ytsys/.venv/bin/python /home/os1/ytsys/modules/module1/scraper.py
+2025-09-26 23:21:23,927 [INFO] Script candidates (new): 0
+2025-09-26 23:21:23,928 [INFO] No 'new' topics to script.
+2025-09-26 23:21:23,929 [INFO] Audio candidates (scripted): 0
+2025-09-26 23:21:23,929 [INFO] No 'scripted' topics for audio.
+2025-09-26 23:21:23,929 [INFO] RUN: /home/os1/ytsys/.venv/bin/python /home/os1/ytsys/modules/module3/clip_ret.py --tags gratitude
+2025-09-26 23:25:05,353 [INFO] RUN: /home/os1/ytsys/.venv/bin/python /home/os1/ytsys/modules/module3/clip_ret.py --tags faith
+2025-09-26 23:51:01,510 [INFO] Loaded config from /home/os1/ytsys/config/config.ini
+2025-09-26 23:51:01,538 [INFO] Inventory: new:30
+2025-09-26 23:51:01,539 [INFO] RUN: /home/os1/ytsys/.venv/bin/python /home/os1/ytsys/modules/module1/scraper.py
+2025-09-26 23:51:02,645 [INFO] Script candidates (new): 30
+2025-09-26 23:51:02,646 [INFO] RUN: /home/os1/ytsys/.venv/bin/python /home/os1/ytsys/modules/module1/script.py
+2025-09-26 23:53:25,801 [INFO] Audio candidates (scripted): 9
+2025-09-26 23:53:25,803 [INFO] RUN: /home/os1/ytsys/.venv/bin/python /home/os1/ytsys/modules/module2/audio.py
+2025-09-26 23:53:52,648 [INFO] Loaded config from /home/os1/ytsys/config/config.ini
+2025-09-26 23:53:52,673 [INFO] Inventory: new:21 | scripted:9
+2025-09-26 23:53:52,673 [INFO] RUN: /home/os1/ytsys/.venv/bin/python /home/os1/ytsys/modules/module1/scraper.py
+2025-09-26 23:54:04,402 [INFO] Script candidates (new): 51
+2025-09-26 23:54:04,402 [INFO] RUN: /home/os1/ytsys/.venv/bin/python /home/os1/ytsys/modules/module1/script.py
+2025-09-26 23:55:44,622 [INFO] Audio candidates (scripted): 19
+2025-09-26 23:55:44,623 [INFO] RUN: /home/os1/ytsys/.venv/bin/python /home/os1/ytsys/modules/module2/audio.py
+2025-09-26 23:57:23,308 [INFO] RUN: /home/os1/ytsys/.venv/bin/python /home/os1/ytsys/modules/module3/clip_ret.py --tags gratitude
+2025-09-26 23:57:28,326 [INFO] RUN: /home/os1/ytsys/.venv/bin/python /home/os1/ytsys/modules/module3/clip_ret.py --tags faith
+2025-09-27 00:25:14,377 [INFO] Loaded config from /home/os1/ytsys/config/config.ini
+2025-09-27 00:25:14,495 [INFO] Inventory: audio:19 | new:41
+2025-09-27 00:25:28,869 [INFO] RUN: /home/os1/ytsys/.venv/bin/python /home/os1/ytsys/modules/module3/videng.py
+2025-09-27 00:44:35,598 [INFO] Loaded config from /home/os1/ytsys/config/config.ini
+2025-09-27 00:44:35,753 [INFO] Inventory: audio:19 | new:41
+2025-09-27 00:44:48,753 [INFO] RUN: /home/os1/ytsys/.venv/bin/python /home/os1/ytsys/modules/module3/videng.py
+2025-09-27 01:35:17,759 [INFO] Loaded config from /home/os1/ytsys/config/config.ini
+2025-09-27 01:35:17,997 [INFO] Inventory: audio:19 | new:41
+2025-09-27 01:35:29,105 [INFO] RUN: /home/os1/ytsys/.venv/bin/python /home/os1/ytsys/modules/module3/videng.py
+2025-09-27 01:52:44,979 [INFO] Loaded config from /home/os1/ytsys/config/config.ini
+2025-09-27 01:52:45,108 [INFO] Inventory: audio:19 | new:41
+2025-09-27 01:52:52,744 [INFO] RUN: /home/os1/ytsys/.venv/bin/python /home/os1/ytsys/modules/module3/videng.py
+2025-09-27 02:03:38,279 [INFO] Loaded config from /home/os1/ytsys/config/config.ini
+2025-09-27 02:03:38,530 [INFO] Inventory: audio:19 | new:41
+2025-09-27 02:03:48,087 [INFO] RUN: /home/os1/ytsys/.venv/bin/python /home/os1/ytsys/modules/module3/videng.py
+2025-09-27 03:42:32,877 [INFO] Loaded config from /home/os1/ytsys/config/config.ini
+2025-09-27 03:42:33,128 [INFO] Inventory: audio:19 | new:41
+2025-09-27 03:42:41,338 [INFO] RUN: /home/os1/ytsys/.venv/bin/python /home/os1/ytsys/modules/module3/videng.py
+2025-09-27 05:42:23,292 [INFO] Loaded config from /home/os1/ytsys/config/config.ini
+2025-09-27 05:42:23,432 [INFO] Inventory: audio:19 | new:41
+2025-09-27 05:42:30,540 [INFO] RUN: /home/os1/ytsys/.venv/bin/python /home/os1/ytsys/modules/module4/meta.py
+2025-09-27 05:42:35,688 [INFO] RUN: /home/os1/ytsys/.venv/bin/python /home/os1/ytsys/modules/module4/uploader.py
+2025-09-27 05:42:37,028 [INFO] Run completed OK
+2025-09-27 05:46:00,025 [INFO] Loaded config from /home/os1/ytsys/config/config.ini
+2025-09-27 05:46:00,050 [INFO] Inventory: audio:19 | new:41
+2025-09-27 05:46:11,018 [INFO] RUN: /home/os1/ytsys/.venv/bin/python /home/os1/ytsys/modules/module4/uploader.py
+2025-09-27 05:46:11,395 [INFO] upload completed OK
+2025-09-27 05:46:11,395 [INFO] Run completed OK
+2025-09-27 05:52:33,646 [INFO] Loaded config from /home/os1/ytsys/config/config.ini
+2025-09-27 05:52:33,672 [INFO] Inventory: audio:19 | new:41
+2025-09-27 05:52:41,588 [INFO] RUN: /home/os1/ytsys/.venv/bin/python /home/os1/ytsys/modules/module4/uploader.py
+2025-09-27 05:52:41,954 [INFO] upload completed OK
+2025-09-27 05:52:41,955 [INFO] Run completed OK
+2025-09-27 06:00:07,870 [INFO] Loaded config from /home/os1/ytsys/config/config.ini
+2025-09-27 06:00:07,968 [INFO] Inventory: audio:19 | new:41
+2025-09-27 06:00:15,542 [INFO] RUN: /home/os1/ytsys/.venv/bin/python /home/os1/ytsys/modules/module4/uploader.py
+2025-09-27 06:00:16,265 [INFO] upload completed OK
+2025-09-27 06:00:16,266 [INFO] Run completed OK
+2025-09-27 06:04:16,639 [INFO] Loaded config from /home/os1/ytsys/config/config.ini
+2025-09-27 06:04:16,730 [INFO] Inventory: audio:19 | new:41
+2025-09-27 06:04:23,641 [INFO] RUN: /home/os1/ytsys/.venv/bin/python /home/os1/ytsys/modules/module4/uploader.py
+2025-09-27 06:04:24,406 [INFO] upload completed OK
+2025-09-27 06:04:24,407 [INFO] Run completed OK
+2025-09-28 23:45:29,322 [INFO] Loaded config from /home/os1/ytsys/config/config.ini
+2025-09-28 23:45:30,277 [INFO] Loaded config from /home/os1/ytsys/config/config.ini
+2025-09-29 12:45:49,573 [INFO] Loaded config from /home/os1/ytsys/config/config.ini
+2025-09-29 12:45:49,973 [INFO] Loaded config from /home/os1/ytsys/config/config.ini
+2025-09-29 12:45:57,851 [INFO] RUN: /home/os1/ytsys/.venv/bin/python /home/os1/ytsys/modules/module1/scraper.py
+2025-09-29 12:46:23,624 [INFO] scraper completed OK
+2025-09-29 12:46:49,474 [INFO] RUN: /home/os1/ytsys/.venv/bin/python /home/os1/ytsys/modules/module1/script.py
+2025-09-29 12:48:28,364 [INFO] script completed OK
+2025-09-29 12:49:16,418 [INFO] RUN: /home/os1/ytsys/.venv/bin/python /home/os1/ytsys/modules/module2/audio.py
+2025-09-29 12:50:00,770 [INFO] audio completed OK
+2025-09-29 12:51:34,350 [INFO] RUN: /home/os1/ytsys/.venv/bin/python /home/os1/ytsys/modules/module2/audio.py
+2025-09-29 12:52:02,634 [INFO] audio completed OK
+2025-09-29 12:52:14,565 [INFO] RUN: /home/os1/ytsys/.venv/bin/python /home/os1/ytsys/modules/module3/clip_ret.py --tags gratitude
+2025-09-29 12:52:22,245 [INFO] clips completed OK
+2025-09-29 13:08:53,124 [INFO] Loaded config from /home/os1/ytsys/config/config.ini
+2025-09-29 13:08:53,466 [INFO] Loaded config from /home/os1/ytsys/config/config.ini
+2025-09-29 13:09:18,393 [INFO] Loaded config from /home/os1/ytsys/config/config.ini
+2025-09-29 13:09:18,672 [INFO] Loaded config from /home/os1/ytsys/config/config.ini
+2025-09-29 13:09:27,024 [INFO] Loaded config from /home/os1/ytsys/config/config.ini
+2025-09-29 13:09:35,770 [INFO] Loaded config from /home/os1/ytsys/config/config.ini
+2025-09-29 13:09:49,232 [INFO] Loaded config from /home/os1/ytsys/config/config.ini
+2025-09-29 13:09:49,559 [INFO] Loaded config from /home/os1/ytsys/config/config.ini
+2025-09-29 18:58:38,158 [INFO] Loaded config from /home/os1/ytsys/config/config.ini
+2025-09-29 18:58:38,543 [INFO] Loaded config from /home/os1/ytsys/config/config.ini
+2025-09-29 18:58:48,504 [INFO] RUN: /home/os1/ytsys/.venv/bin/python /home/os1/ytsys/modules/module3/videng.py
+2025-09-29 19:06:44,045 [INFO] video completed OK
+2025-09-29 19:16:01,382 [INFO] Loaded config from /home/os1/ytsys/config/config.ini
+2025-09-29 19:16:13,087 [INFO] Loaded config from /home/os1/ytsys/config/config.ini
+2025-09-29 19:16:18,612 [INFO] Loaded config from /home/os1/ytsys/config/config.ini
+2025-09-29 19:16:26,795 [INFO] Loaded config from /home/os1/ytsys/config/config.ini
+2025-09-29 19:16:27,288 [INFO] Loaded config from /home/os1/ytsys/config/config.ini
+2025-09-29 19:24:36,203 [INFO] Loaded config from /home/os1/ytsys/config/config.ini
+2025-09-29 19:24:48,859 [INFO] Loaded config from /home/os1/ytsys/config/config.ini
+2025-09-29 19:24:49,157 [INFO] Loaded config from /home/os1/ytsys/config/config.ini
+2025-10-01 09:27:18,364 [INFO] Loaded config from /home/os1/ytsys_shrt/config/config.ini
+2025-10-01 09:27:18,749 [INFO] Loaded config from /home/os1/ytsys_shrt/config/config.ini
+2025-10-01 09:27:49,160 [INFO] RUN: /home/os1/ytsys_shrt/.venv/bin/python /home/os1/ytsys_shrt/modules/module1/script.py
+2025-10-01 09:30:06,934 [INFO] script completed OK
+2025-10-01 09:32:43,818 [INFO] RUN: /home/os1/ytsys_shrt/.venv/bin/python /home/os1/ytsys_shrt/modules/module2/audio.py
+2025-10-01 09:34:02,640 [INFO] audio completed OK
+2025-10-01 09:35:09,884 [INFO] RUN: /home/os1/ytsys_shrt/.venv/bin/python /home/os1/ytsys_shrt/modules/module2/audio.py
+2025-10-01 09:36:09,627 [INFO] audio completed OK
+2025-10-01 09:38:31,041 [INFO] RUN: /home/os1/ytsys_shrt/.venv/bin/python /home/os1/ytsys_shrt/modules/module3/videng.py
+2025-10-01 09:47:49,740 [INFO] video completed OK
+2025-10-01 09:49:48,019 [INFO] RUN: /home/os1/ytsys_shrt/.venv/bin/python /home/os1/ytsys_shrt/modules/module3/videng.py
+2025-10-01 09:59:29,539 [INFO] video completed OK
+2025-10-01 09:59:53,261 [INFO] RUN: /home/os1/ytsys_shrt/.venv/bin/python /home/os1/ytsys_shrt/modules/module4/meta.py
+2025-10-01 09:59:53,629 [INFO] meta completed OK
+2025-10-01 09:59:55,313 [INFO] RUN: /home/os1/ytsys_shrt/.venv/bin/python /home/os1/ytsys_shrt/modules/module4/uploader.py
+2025-10-01 10:00:00,693 [INFO] upload completed OK
+2025-10-01 10:00:29,024 [INFO] RUN: /home/os1/ytsys_shrt/.venv/bin/python /home/os1/ytsys_shrt/modules/module4/uploader.py
+2025-10-01 10:00:32,809 [INFO] upload completed OK
+2025-10-03 20:39:33,486 [INFO] Loaded config from /home/os1/ytsys_shrt/config/config.ini
+2025-10-03 20:43:30,058 [INFO] Loaded config from /home/os1/ytsys_shrt/config/config.ini
+2025-10-03 20:43:41,687 [INFO] Loaded config from /home/os1/ytsys_shrt/config/config.ini
+2025-10-03 20:43:50,543 [INFO] Loaded config from /home/os1/ytsys_shrt/config/config.ini
+2025-10-03 20:44:32,760 [INFO] Loaded config from /home/os1/ytsys_shrt/config/config.ini
+2025-10-03 20:44:48,685 [INFO] Loaded config from /home/os1/ytsys_shrt/config/config.ini
+2025-10-03 20:54:55,267 [INFO] Loaded config from /home/os1/ytsys_shrt/config/config.ini
+2025-10-03 20:55:05,395 [INFO] Loaded config from /home/os1/ytsys_shrt/config/config.ini
+2025-10-03 20:55:15,576 [INFO] Loaded config from /home/os1/ytsys_shrt/config/config.ini
+2025-10-03 20:55:25,566 [INFO] Loaded config from /home/os1/ytsys_shrt/config/config.ini
+2025-10-03 20:55:41,127 [INFO] Loaded config from /home/os1/ytsys_shrt/config/config.ini
+2025-10-03 20:55:46,499 [INFO] Loaded config from /home/os1/ytsys_shrt/config/config.ini
+2025-10-03 20:55:57,739 [INFO] Loaded config from /home/os1/ytsys_shrt/config/config.ini
+2025-10-03 20:57:06,871 [INFO] Loaded config from /home/os1/ytsys_shrt/config/config.ini
+2025-10-03 20:58:04,910 [INFO] RUN: /home/os1/ytsys_shrt/.venv/bin/python /home/os1/ytsys_shrt/modules/module1/scraper.py
+2025-10-03 20:58:23,098 [INFO] scraper completed OK
+2025-10-03 20:58:23,099 [INFO] RUN: /home/os1/ytsys_shrt/.venv/bin/python /home/os1/ytsys_shrt/modules/module1/script.py
+2025-10-03 21:00:03,677 [INFO] script completed OK
+2025-10-03 21:00:03,678 [INFO] RUN: /home/os1/ytsys_shrt/.venv/bin/python /home/os1/ytsys_shrt/modules/module2/audio.py
+2025-10-03 21:01:02,045 [INFO] audio completed OK
+2025-10-03 21:01:02,046 [INFO] RUN: /home/os1/ytsys_shrt/.venv/bin/python /home/os1/ytsys_shrt/modules/module3/clip_ret.py --tags gratitude
+2025-10-03 21:01:49,466 [INFO] clips completed OK
+2025-10-03 21:01:49,467 [INFO] RUN: /home/os1/ytsys_shrt/.venv/bin/python /home/os1/ytsys_shrt/modules/module3/videng.py
+2025-10-03 21:05:19,906 [INFO] video completed OK
+2025-10-03 21:05:19,909 [INFO] RUN: /home/os1/ytsys_shrt/.venv/bin/python /home/os1/ytsys_shrt/modules/module4/meta.py
+2025-10-03 21:05:20,390 [INFO] meta completed OK
+2025-10-03 21:05:20,391 [INFO] RUN: /home/os1/ytsys_shrt/.venv/bin/python /home/os1/ytsys_shrt/modules/module4/uploader.py
+2025-10-03 21:25:04,741 [INFO] upload completed OK
+2025-10-03 21:49:27,648 [INFO] RUN: /home/os1/ytsys_shrt/.venv/bin/python /home/os1/ytsys_shrt/modules/module3/videng.py
+2025-10-03 21:49:28,040 [INFO] video completed OK
+2025-10-03 22:12:49,187 [INFO] Loaded config from /home/os1/ytsys_shrt/config/config.ini
+2025-10-03 22:12:59,556 [INFO] Loaded config from /home/os1/ytsys_shrt/config/config.ini
+2025-10-03 22:13:11,154 [INFO] Loaded config from /home/os1/ytsys_shrt/config/config.ini
+2025-10-03 22:13:33,111 [INFO] RUN: /home/os1/ytsys_shrt/.venv/bin/python /home/os1/ytsys_shrt/modules/module1/script.py
+2025-10-03 22:15:13,342 [INFO] script completed OK
+2025-10-05 20:29:54,554 [INFO] Loaded config from /home/os1/ytsys_shrt/config/config.ini
+2025-10-05 20:30:19,010 [INFO] Loaded config from /home/os1/ytsys_shrt/config/config.ini
+2025-10-05 20:30:26,493 [INFO] RUN: /home/os1/ytsys_shrt/.venv/bin/python /home/os1/ytsys_shrt/modules/module1/scraper.py
+2025-10-05 20:30:51,785 [INFO] scraper completed OK
+2025-10-05 20:30:51,785 [INFO] RUN: /home/os1/ytsys_shrt/.venv/bin/python /home/os1/ytsys_shrt/modules/module1/script.py
+2025-10-05 20:32:26,552 [INFO] script completed OK
+2025-10-05 20:32:26,553 [INFO] RUN: /home/os1/ytsys_shrt/.venv/bin/python /home/os1/ytsys_shrt/modules/module2/audio.py
+2025-10-05 20:32:57,159 [INFO] audio completed OK
+2025-10-05 20:32:57,160 [INFO] RUN: /home/os1/ytsys_shrt/.venv/bin/python /home/os1/ytsys_shrt/modules/module3/clip_ret.py --tags gratitude
+2025-10-05 20:34:37,460 [INFO] clips completed OK
+2025-10-05 20:34:37,461 [INFO] RUN: /home/os1/ytsys_shrt/.venv/bin/python /home/os1/ytsys_shrt/modules/module3/videng.py
+2025-10-05 20:38:02,660 [INFO] video completed OK
+2025-10-05 20:38:02,662 [INFO] RUN: /home/os1/ytsys_shrt/.venv/bin/python /home/os1/ytsys_shrt/modules/module4/meta.py
+2025-10-05 20:38:02,969 [INFO] meta completed OK
+2025-10-05 20:38:02,970 [INFO] RUN: /home/os1/ytsys_shrt/.venv/bin/python /home/os1/ytsys_shrt/modules/module4/uploader.py
+2025-10-05 20:41:21,150 [INFO] upload completed OK

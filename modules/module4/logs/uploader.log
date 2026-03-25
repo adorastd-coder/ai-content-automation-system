@@ -1,0 +1,1011 @@
+2025-09-24 02:02:07,526 [INFO] No videos found in /ytsys/final_videos
+2025-09-24 02:39:32,826 [INFO] No videos in /ytsys/final_videos
+2025-09-25 21:31:42,768 [INFO] No videos in /ytsys/final_videos
+2025-09-25 21:54:08,461 [INFO] Scanning FINAL_VIDEOS at /home/os1/ytsys/final_videos
+2025-09-25 21:54:08,463 [INFO] Files present: ['29_short_fast.mp4', '13_short_fast.mp4', '24_short_fast.mp4', '26_short_fast.mp4', '28_short_fast.mp4', '20_short_fast.mp4', '25_short_fast.mp4', '21_short_fast.mp4']
+2025-09-25 22:36:55,507 [INFO] Scanning FINAL_VIDEOS at /home/os1/ytsys/final_videos
+2025-09-25 22:36:55,510 [INFO] Files present: ['29_short_fast.mp4', '13_short_fast.mp4', '24_short_fast.mp4', '26_short_fast.mp4', '28_short_fast.mp4', '20_short_fast.mp4', '25_short_fast.mp4', '21_short_fast.mp4']
+2025-09-25 22:37:39,293 [INFO] ✅ Uploaded 13_short_fast.mp4 → idAgLjMbUVc
+2025-09-25 22:37:55,759 [INFO] ✅ Uploaded 20_short_fast.mp4 → kAoEh8O6L5E
+2025-09-25 22:38:12,750 [INFO] ✅ Uploaded 21_short_fast.mp4 → _KTQuJzmkbo
+2025-09-25 22:38:34,957 [INFO] ✅ Uploaded 24_short_fast.mp4 → sL7HQHtlpnc
+2025-09-25 22:38:51,450 [INFO] ✅ Uploaded 25_short_fast.mp4 → tcF1Sn74bkE
+2025-09-25 22:38:56,323 [INFO] ✅ Uploaded 26_short_fast.mp4 → sBo8i43OtUY
+2025-09-25 22:39:01,677 [INFO] ✅ Uploaded 28_short_fast.mp4 → sXXnI_wdQFo
+2025-09-25 22:39:07,470 [INFO] ✅ Uploaded 29_short_fast.mp4 → zi5y_VrxpZ4
+2025-09-25 23:12:17,780 [INFO] Scanning FINAL_VIDEOS at /home/os1/ytsys/final_videos
+2025-09-25 23:12:17,782 [INFO] Files present: ['13_short_fast.mp4']
+2025-09-25 23:12:17,889 [INFO] Skipping already-uploaded: 13_short_fast.mp4
+2025-09-26 18:41:48,711 [INFO] Scanning META_DIR at /home/os1/ytsys/meta
+2025-09-26 18:41:48,715 [INFO] No metadata JSONs to upload.
+2025-09-27 05:42:36,439 [INFO] Scanning META_DIR at /home/os1/ytsys/meta
+2025-09-27 05:42:36,956 [WARNING] Missing video file for meta /home/os1/ytsys/meta/1.json
+2025-09-27 05:42:36,956 [WARNING] Missing video file for meta /home/os1/ytsys/meta/10.json
+2025-09-27 05:42:36,956 [WARNING] Missing video file for meta /home/os1/ytsys/meta/11.json
+2025-09-27 05:42:36,957 [WARNING] Missing video file for meta /home/os1/ytsys/meta/12.json
+2025-09-27 05:42:36,957 [WARNING] Missing video file for meta /home/os1/ytsys/meta/13.json
+2025-09-27 05:42:36,957 [WARNING] Missing video file for meta /home/os1/ytsys/meta/14.json
+2025-09-27 05:42:36,957 [WARNING] Missing video file for meta /home/os1/ytsys/meta/15.json
+2025-09-27 05:42:36,957 [WARNING] Missing video file for meta /home/os1/ytsys/meta/16.json
+2025-09-27 05:42:36,958 [WARNING] Missing video file for meta /home/os1/ytsys/meta/17.json
+2025-09-27 05:42:36,958 [WARNING] Missing video file for meta /home/os1/ytsys/meta/18.json
+2025-09-27 05:42:36,958 [WARNING] Missing video file for meta /home/os1/ytsys/meta/19.json
+2025-09-27 05:42:36,958 [WARNING] Missing video file for meta /home/os1/ytsys/meta/2.json
+2025-09-27 05:42:36,958 [WARNING] Missing video file for meta /home/os1/ytsys/meta/20.json
+2025-09-27 05:42:36,959 [WARNING] Missing video file for meta /home/os1/ytsys/meta/3.json
+2025-09-27 05:42:36,959 [WARNING] Missing video file for meta /home/os1/ytsys/meta/4.json
+2025-09-27 05:42:36,959 [WARNING] Missing video file for meta /home/os1/ytsys/meta/6.json
+2025-09-27 05:42:36,959 [WARNING] Missing video file for meta /home/os1/ytsys/meta/7.json
+2025-09-27 05:42:36,959 [WARNING] Missing video file for meta /home/os1/ytsys/meta/8.json
+2025-09-27 05:42:36,960 [WARNING] Missing video file for meta /home/os1/ytsys/meta/9.json
+2025-09-27 05:46:11,304 [INFO] Scanning META_DIR at /home/os1/ytsys/meta
+2025-09-27 05:46:11,324 [WARNING] Missing video file for meta /home/os1/ytsys/meta/1.json
+2025-09-27 05:46:11,325 [WARNING] Missing video file for meta /home/os1/ytsys/meta/10.json
+2025-09-27 05:46:11,325 [WARNING] Missing video file for meta /home/os1/ytsys/meta/11.json
+2025-09-27 05:46:11,325 [WARNING] Missing video file for meta /home/os1/ytsys/meta/12.json
+2025-09-27 05:46:11,325 [WARNING] Missing video file for meta /home/os1/ytsys/meta/13.json
+2025-09-27 05:46:11,326 [WARNING] Missing video file for meta /home/os1/ytsys/meta/14.json
+2025-09-27 05:46:11,326 [WARNING] Missing video file for meta /home/os1/ytsys/meta/15.json
+2025-09-27 05:46:11,326 [WARNING] Missing video file for meta /home/os1/ytsys/meta/16.json
+2025-09-27 05:46:11,326 [WARNING] Missing video file for meta /home/os1/ytsys/meta/17.json
+2025-09-27 05:46:11,326 [WARNING] Missing video file for meta /home/os1/ytsys/meta/18.json
+2025-09-27 05:46:11,326 [WARNING] Missing video file for meta /home/os1/ytsys/meta/19.json
+2025-09-27 05:46:11,327 [WARNING] Missing video file for meta /home/os1/ytsys/meta/2.json
+2025-09-27 05:46:11,327 [WARNING] Missing video file for meta /home/os1/ytsys/meta/20.json
+2025-09-27 05:46:11,327 [WARNING] Missing video file for meta /home/os1/ytsys/meta/3.json
+2025-09-27 05:46:11,327 [WARNING] Missing video file for meta /home/os1/ytsys/meta/4.json
+2025-09-27 05:46:11,327 [WARNING] Missing video file for meta /home/os1/ytsys/meta/6.json
+2025-09-27 05:46:11,328 [WARNING] Missing video file for meta /home/os1/ytsys/meta/7.json
+2025-09-27 05:46:11,328 [WARNING] Missing video file for meta /home/os1/ytsys/meta/8.json
+2025-09-27 05:46:11,328 [WARNING] Missing video file for meta /home/os1/ytsys/meta/9.json
+2025-09-27 05:52:41,851 [INFO] Scanning META_DIR at /home/os1/ytsys/meta
+2025-09-27 05:52:41,875 [WARNING] Missing video for topic 'The time my youngest sibling taught me the importance of imagination.' (expected /home/os1/ytsys/final_videos/The time my youngest sibling taught me the importance of imagination._final.mp4)
+2025-09-27 05:52:41,875 [WARNING] Missing video for topic 'An unexpected compliment from my child taught me to see myself differently.' (expected /home/os1/ytsys/final_videos/An unexpected compliment from my child taught me to see myself differently._final.mp4)
+2025-09-27 05:52:41,876 [WARNING] Missing video for topic 'The school project on family history connected me to ancestors I never knew.' (expected /home/os1/ytsys/final_videos/The school project on family history connected me to ancestors I never knew._final.mp4)
+2025-09-27 05:52:41,876 [WARNING] Missing video for topic 'My pet's loyalty reminded me of the beauty in unconditional love.' (expected /home/os1/ytsys/final_videos/My pet's loyalty reminded me of the beauty in unconditional love._final.mp4)
+2025-09-27 05:52:41,876 [WARNING] Missing video for topic 'A simple game night revealed the hidden talents of my family members.' (expected /home/os1/ytsys/final_videos/A simple game night revealed the hidden talents of my family members._final.mp4)
+2025-09-27 05:52:41,876 [WARNING] Missing video for topic 'The time I volunteered at a local soup kitchen opened my eyes to gratitude.' (expected /home/os1/ytsys/final_videos/The time I volunteered at a local soup kitchen opened my eyes to gratitude._final.mp4)
+2025-09-27 05:52:41,876 [WARNING] Missing video for topic 'The letters from my pen pal taught me the value of friendship across miles.' (expected /home/os1/ytsys/final_videos/The letters from my pen pal taught me the value of friendship across miles._final.mp4)
+2025-09-27 05:52:41,877 [WARNING] Missing video for topic 'A family road trip turned into a journey of self-discovery and laughter.' (expected /home/os1/ytsys/final_videos/A family road trip turned into a journey of self-discovery and laughter._final.mp4)
+2025-09-27 05:52:41,877 [WARNING] Missing video for topic 'The kindness of a teacher helped me realize my own potential.' (expected /home/os1/ytsys/final_videos/The kindness of a teacher helped me realize my own potential._final.mp4)
+2025-09-27 05:52:41,877 [WARNING] Missing video for topic 'Finding my father's old guitar inspired me to share music with my kids.' (expected /home/os1/ytsys/final_videos/Finding my father's old guitar inspired me to share music with my kids._final.mp4)
+2025-09-27 05:52:41,877 [WARNING] Missing video for topic 'Helping my neighbor with her garden taught me patience and nurturing.' (expected /home/os1/ytsys/final_videos/Helping my neighbor with her garden taught me patience and nurturing._final.mp4)
+2025-09-27 05:52:41,877 [WARNING] Missing video for topic 'When I found a letter from my past self, I couldn’t believe my eyes.' (expected /home/os1/ytsys/final_videos/When I found a letter from my past self, I couldn’t believe my eyes._final.mp4)
+2025-09-27 05:52:41,878 [WARNING] Missing video for topic 'My childhood journal revealed the dreams I had forgotten to pursue.' (expected /home/os1/ytsys/final_videos/My childhood journal revealed the dreams I had forgotten to pursue._final.mp4)
+2025-09-27 05:52:41,878 [WARNING] Missing video for topic 'My grandmother's recipes revealed more than just flavors of our family.' (expected /home/os1/ytsys/final_videos/My grandmother's recipes revealed more than just flavors of our family._final.mp4)
+2025-09-27 05:52:41,878 [WARNING] Missing video for topic 'The kindness of a neighbor inspired me to start a community garden.' (expected /home/os1/ytsys/final_videos/The kindness of a neighbor inspired me to start a community garden._final.mp4)
+2025-09-27 05:52:41,878 [WARNING] Missing video for topic 'The old photo album showed me the true meaning of family.' (expected /home/os1/ytsys/final_videos/The old photo album showed me the true meaning of family._final.mp4)
+2025-09-27 05:52:41,878 [WARNING] Missing video for topic 'During a storm, a stranger's words reminded me of hope and resilience.' (expected /home/os1/ytsys/final_videos/During a storm, a stranger's words reminded me of hope and resilience._final.mp4)
+2025-09-27 05:52:41,878 [WARNING] Missing video for topic 'My family's old tradition of storytelling helped me find my voice.' (expected /home/os1/ytsys/final_videos/My family's old tradition of storytelling helped me find my voice._final.mp4)
+2025-09-27 05:52:41,879 [WARNING] Missing video for topic 'The day I decided to help at the local shelter changed my perspective forever.' (expected /home/os1/ytsys/final_videos/The day I decided to help at the local shelter changed my perspective forever._final.mp4)
+2025-09-27 06:00:16,135 [INFO] Scanning META_DIR at /home/os1/ytsys/meta
+2025-09-27 06:00:16,168 [WARNING] Missing video file for meta /home/os1/ytsys/meta/1.json (topic=The time my youngest sibling taught me the importance of imagination.)
+2025-09-27 06:00:16,169 [WARNING] Missing video file for meta /home/os1/ytsys/meta/10.json (topic=An unexpected compliment from my child taught me to see myself differently.)
+2025-09-27 06:00:16,171 [WARNING] Missing video file for meta /home/os1/ytsys/meta/11.json (topic=The school project on family history connected me to ancestors I never knew.)
+2025-09-27 06:00:16,172 [WARNING] Missing video file for meta /home/os1/ytsys/meta/12.json (topic=My pet's loyalty reminded me of the beauty in unconditional love.)
+2025-09-27 06:00:16,173 [WARNING] Missing video file for meta /home/os1/ytsys/meta/13.json (topic=A simple game night revealed the hidden talents of my family members.)
+2025-09-27 06:00:16,174 [WARNING] Missing video file for meta /home/os1/ytsys/meta/14.json (topic=The time I volunteered at a local soup kitchen opened my eyes to gratitude.)
+2025-09-27 06:00:16,174 [WARNING] Missing video file for meta /home/os1/ytsys/meta/15.json (topic=The letters from my pen pal taught me the value of friendship across miles.)
+2025-09-27 06:00:16,175 [WARNING] Missing video file for meta /home/os1/ytsys/meta/16.json (topic=A family road trip turned into a journey of self-discovery and laughter.)
+2025-09-27 06:00:16,176 [WARNING] Missing video file for meta /home/os1/ytsys/meta/17.json (topic=The kindness of a teacher helped me realize my own potential.)
+2025-09-27 06:00:16,178 [WARNING] Missing video file for meta /home/os1/ytsys/meta/18.json (topic=Finding my father's old guitar inspired me to share music with my kids.)
+2025-09-27 06:00:16,179 [WARNING] Missing video file for meta /home/os1/ytsys/meta/19.json (topic=Helping my neighbor with her garden taught me patience and nurturing.)
+2025-09-27 06:00:16,180 [WARNING] Missing video file for meta /home/os1/ytsys/meta/2.json (topic=When I found a letter from my past self, I couldn’t believe my eyes.)
+2025-09-27 06:00:16,181 [WARNING] Missing video file for meta /home/os1/ytsys/meta/20.json (topic=My childhood journal revealed the dreams I had forgotten to pursue.)
+2025-09-27 06:00:16,182 [WARNING] Missing video file for meta /home/os1/ytsys/meta/3.json (topic=My grandmother's recipes revealed more than just flavors of our family.)
+2025-09-27 06:00:16,184 [WARNING] Missing video file for meta /home/os1/ytsys/meta/4.json (topic=The kindness of a neighbor inspired me to start a community garden.)
+2025-09-27 06:00:16,185 [WARNING] Missing video file for meta /home/os1/ytsys/meta/6.json (topic=The old photo album showed me the true meaning of family.)
+2025-09-27 06:00:16,187 [WARNING] Missing video file for meta /home/os1/ytsys/meta/7.json (topic=During a storm, a stranger's words reminded me of hope and resilience.)
+2025-09-27 06:00:16,189 [WARNING] Missing video file for meta /home/os1/ytsys/meta/8.json (topic=My family's old tradition of storytelling helped me find my voice.)
+2025-09-27 06:00:16,190 [WARNING] Missing video file for meta /home/os1/ytsys/meta/9.json (topic=The day I decided to help at the local shelter changed my perspective forever.)
+2025-09-27 06:04:24,272 [INFO] Scanning META_DIR at /home/os1/ytsys/meta
+2025-09-27 06:04:24,304 [WARNING] Missing video file for meta /home/os1/ytsys/meta/1.json (topic=The time my youngest sibling taught me the importance of imagination., slug=the_time_my_youngest_sibling_taught_me_the_importance_of_imagination)
+2025-09-27 06:04:24,306 [WARNING] Missing video file for meta /home/os1/ytsys/meta/10.json (topic=An unexpected compliment from my child taught me to see myself differently., slug=an_unexpected_compliment_from_my_child_taught_me_to_see_myself_differently)
+2025-09-27 06:04:24,307 [WARNING] Missing video file for meta /home/os1/ytsys/meta/11.json (topic=The school project on family history connected me to ancestors I never knew., slug=the_school_project_on_family_history_connected_me_to_ancestors_i_never_knew)
+2025-09-27 06:04:24,308 [WARNING] Missing video file for meta /home/os1/ytsys/meta/12.json (topic=My pet's loyalty reminded me of the beauty in unconditional love., slug=my_pet_s_loyalty_reminded_me_of_the_beauty_in_unconditional_love)
+2025-09-27 06:04:24,309 [WARNING] Missing video file for meta /home/os1/ytsys/meta/13.json (topic=A simple game night revealed the hidden talents of my family members., slug=a_simple_game_night_revealed_the_hidden_talents_of_my_family_members)
+2025-09-27 06:04:24,310 [WARNING] Missing video file for meta /home/os1/ytsys/meta/14.json (topic=The time I volunteered at a local soup kitchen opened my eyes to gratitude., slug=the_time_i_volunteered_at_a_local_soup_kitchen_opened_my_eyes_to_gratitude)
+2025-09-27 06:04:24,311 [WARNING] Missing video file for meta /home/os1/ytsys/meta/15.json (topic=The letters from my pen pal taught me the value of friendship across miles., slug=the_letters_from_my_pen_pal_taught_me_the_value_of_friendship_across_miles)
+2025-09-27 06:04:24,312 [WARNING] Missing video file for meta /home/os1/ytsys/meta/16.json (topic=A family road trip turned into a journey of self-discovery and laughter., slug=a_family_road_trip_turned_into_a_journey_of_self_discovery_and_laughter)
+2025-09-27 06:04:24,313 [WARNING] Missing video file for meta /home/os1/ytsys/meta/17.json (topic=The kindness of a teacher helped me realize my own potential., slug=the_kindness_of_a_teacher_helped_me_realize_my_own_potential)
+2025-09-27 06:04:24,314 [WARNING] Missing video file for meta /home/os1/ytsys/meta/18.json (topic=Finding my father's old guitar inspired me to share music with my kids., slug=finding_my_father_s_old_guitar_inspired_me_to_share_music_with_my_kids)
+2025-09-27 06:04:24,316 [WARNING] Missing video file for meta /home/os1/ytsys/meta/19.json (topic=Helping my neighbor with her garden taught me patience and nurturing., slug=helping_my_neighbor_with_her_garden_taught_me_patience_and_nurturing)
+2025-09-27 06:04:24,317 [WARNING] Missing video file for meta /home/os1/ytsys/meta/2.json (topic=When I found a letter from my past self, I couldn’t believe my eyes., slug=when_i_found_a_letter_from_my_past_self_i_couldn_t_believe_my_eyes)
+2025-09-27 06:04:24,318 [WARNING] Missing video file for meta /home/os1/ytsys/meta/20.json (topic=My childhood journal revealed the dreams I had forgotten to pursue., slug=my_childhood_journal_revealed_the_dreams_i_had_forgotten_to_pursue)
+2025-09-27 06:04:24,320 [WARNING] Missing video file for meta /home/os1/ytsys/meta/3.json (topic=My grandmother's recipes revealed more than just flavors of our family., slug=my_grandmother_s_recipes_revealed_more_than_just_flavors_of_our_family)
+2025-09-27 06:04:24,323 [WARNING] Missing video file for meta /home/os1/ytsys/meta/4.json (topic=The kindness of a neighbor inspired me to start a community garden., slug=the_kindness_of_a_neighbor_inspired_me_to_start_a_community_garden)
+2025-09-27 06:04:24,325 [WARNING] Missing video file for meta /home/os1/ytsys/meta/6.json (topic=The old photo album showed me the true meaning of family., slug=the_old_photo_album_showed_me_the_true_meaning_of_family)
+2025-09-27 06:04:24,327 [WARNING] Missing video file for meta /home/os1/ytsys/meta/7.json (topic=During a storm, a stranger's words reminded me of hope and resilience., slug=during_a_storm_a_stranger_s_words_reminded_me_of_hope_and_resilience)
+2025-09-27 06:04:24,329 [WARNING] Missing video file for meta /home/os1/ytsys/meta/8.json (topic=My family's old tradition of storytelling helped me find my voice., slug=my_family_s_old_tradition_of_storytelling_helped_me_find_my_voice)
+2025-09-27 06:04:24,330 [WARNING] Missing video file for meta /home/os1/ytsys/meta/9.json (topic=The day I decided to help at the local shelter changed my perspective forever., slug=the_day_i_decided_to_help_at_the_local_shelter_changed_my_perspective_forever)
+2025-09-27 06:04:34,551 [INFO] Scanning META_DIR at /home/os1/ytsys/meta
+2025-09-27 06:04:34,574 [WARNING] Missing video file for meta /home/os1/ytsys/meta/1.json (topic=The time my youngest sibling taught me the importance of imagination., slug=the_time_my_youngest_sibling_taught_me_the_importance_of_imagination)
+2025-09-27 06:04:34,575 [WARNING] Missing video file for meta /home/os1/ytsys/meta/10.json (topic=An unexpected compliment from my child taught me to see myself differently., slug=an_unexpected_compliment_from_my_child_taught_me_to_see_myself_differently)
+2025-09-27 06:04:34,575 [WARNING] Missing video file for meta /home/os1/ytsys/meta/11.json (topic=The school project on family history connected me to ancestors I never knew., slug=the_school_project_on_family_history_connected_me_to_ancestors_i_never_knew)
+2025-09-27 06:04:34,576 [WARNING] Missing video file for meta /home/os1/ytsys/meta/12.json (topic=My pet's loyalty reminded me of the beauty in unconditional love., slug=my_pet_s_loyalty_reminded_me_of_the_beauty_in_unconditional_love)
+2025-09-27 06:04:34,576 [WARNING] Missing video file for meta /home/os1/ytsys/meta/13.json (topic=A simple game night revealed the hidden talents of my family members., slug=a_simple_game_night_revealed_the_hidden_talents_of_my_family_members)
+2025-09-27 06:04:34,577 [WARNING] Missing video file for meta /home/os1/ytsys/meta/14.json (topic=The time I volunteered at a local soup kitchen opened my eyes to gratitude., slug=the_time_i_volunteered_at_a_local_soup_kitchen_opened_my_eyes_to_gratitude)
+2025-09-27 06:04:34,578 [WARNING] Missing video file for meta /home/os1/ytsys/meta/15.json (topic=The letters from my pen pal taught me the value of friendship across miles., slug=the_letters_from_my_pen_pal_taught_me_the_value_of_friendship_across_miles)
+2025-09-27 06:04:34,578 [WARNING] Missing video file for meta /home/os1/ytsys/meta/16.json (topic=A family road trip turned into a journey of self-discovery and laughter., slug=a_family_road_trip_turned_into_a_journey_of_self_discovery_and_laughter)
+2025-09-27 06:04:34,579 [WARNING] Missing video file for meta /home/os1/ytsys/meta/17.json (topic=The kindness of a teacher helped me realize my own potential., slug=the_kindness_of_a_teacher_helped_me_realize_my_own_potential)
+2025-09-27 06:04:34,579 [WARNING] Missing video file for meta /home/os1/ytsys/meta/18.json (topic=Finding my father's old guitar inspired me to share music with my kids., slug=finding_my_father_s_old_guitar_inspired_me_to_share_music_with_my_kids)
+2025-09-27 06:04:34,580 [WARNING] Missing video file for meta /home/os1/ytsys/meta/19.json (topic=Helping my neighbor with her garden taught me patience and nurturing., slug=helping_my_neighbor_with_her_garden_taught_me_patience_and_nurturing)
+2025-09-27 06:04:34,581 [WARNING] Missing video file for meta /home/os1/ytsys/meta/2.json (topic=When I found a letter from my past self, I couldn’t believe my eyes., slug=when_i_found_a_letter_from_my_past_self_i_couldn_t_believe_my_eyes)
+2025-09-27 06:04:34,581 [WARNING] Missing video file for meta /home/os1/ytsys/meta/20.json (topic=My childhood journal revealed the dreams I had forgotten to pursue., slug=my_childhood_journal_revealed_the_dreams_i_had_forgotten_to_pursue)
+2025-09-27 06:04:34,582 [WARNING] Missing video file for meta /home/os1/ytsys/meta/3.json (topic=My grandmother's recipes revealed more than just flavors of our family., slug=my_grandmother_s_recipes_revealed_more_than_just_flavors_of_our_family)
+2025-09-27 06:04:34,584 [WARNING] Missing video file for meta /home/os1/ytsys/meta/4.json (topic=The kindness of a neighbor inspired me to start a community garden., slug=the_kindness_of_a_neighbor_inspired_me_to_start_a_community_garden)
+2025-09-27 06:04:34,585 [WARNING] Missing video file for meta /home/os1/ytsys/meta/6.json (topic=The old photo album showed me the true meaning of family., slug=the_old_photo_album_showed_me_the_true_meaning_of_family)
+2025-09-27 06:04:34,586 [WARNING] Missing video file for meta /home/os1/ytsys/meta/7.json (topic=During a storm, a stranger's words reminded me of hope and resilience., slug=during_a_storm_a_stranger_s_words_reminded_me_of_hope_and_resilience)
+2025-09-27 06:04:34,586 [WARNING] Missing video file for meta /home/os1/ytsys/meta/8.json (topic=My family's old tradition of storytelling helped me find my voice., slug=my_family_s_old_tradition_of_storytelling_helped_me_find_my_voice)
+2025-09-27 06:04:34,587 [WARNING] Missing video file for meta /home/os1/ytsys/meta/9.json (topic=The day I decided to help at the local shelter changed my perspective forever., slug=the_day_i_decided_to_help_at_the_local_shelter_changed_my_perspective_forever)
+2025-09-27 06:06:53,691 [INFO] Resolved The time my youngest sibling taught me the importance of imagination. via prefix match → the_time_my_youngest_sibling_taught_me_the_importa_final.mp4
+2025-09-27 06:07:33,724 [INFO] Scanning META_DIR at /home/os1/ytsys/meta
+2025-09-27 06:07:33,792 [INFO] Resolved The time my youngest sibling taught me the importance of imagination. via prefix match → the_time_my_youngest_sibling_taught_me_the_importa_final.mp4
+2025-09-27 06:08:53,998 [ERROR] Upload failed for the_time_my_youngest_sibling_taught_me_the_importa_final.mp4: tuple index out of range
+2025-09-27 06:08:53,999 [INFO] Resolved An unexpected compliment from my child taught me to see myself differently. via prefix match → an_unexpected_compliment_from_my_child_taught_me_t_final.mp4
+2025-09-27 06:08:54,379 [WARNING] Upload attempt 1 failed for /home/os1/ytsys/final_videos/an_unexpected_compliment_from_my_child_taught_me_t_final.mp4: <HttpError 400 when requesting None returned "The request metadata specifies an invalid or empty video title.". Details: "[{'message': 'The request metadata specifies an invalid or empty video title.', 'domain': 'youtube.video', 'reason': 'invalidTitle', 'location': 'body.snippet.title', 'locationType': 'other'}]"> (retrying in 5s)
+2025-09-27 06:08:59,647 [WARNING] Upload attempt 2 failed for /home/os1/ytsys/final_videos/an_unexpected_compliment_from_my_child_taught_me_t_final.mp4: <HttpError 400 when requesting None returned "The request metadata specifies an invalid or empty video title.". Details: "[{'message': 'The request metadata specifies an invalid or empty video title.', 'domain': 'youtube.video', 'reason': 'invalidTitle', 'location': 'body.snippet.title', 'locationType': 'other'}]"> (retrying in 10s)
+2025-09-27 06:09:09,917 [WARNING] Upload attempt 3 failed for /home/os1/ytsys/final_videos/an_unexpected_compliment_from_my_child_taught_me_t_final.mp4: <HttpError 400 when requesting None returned "The request metadata specifies an invalid or empty video title.". Details: "[{'message': 'The request metadata specifies an invalid or empty video title.', 'domain': 'youtube.video', 'reason': 'invalidTitle', 'location': 'body.snippet.title', 'locationType': 'other'}]"> (retrying in 15s)
+2025-09-27 06:09:27,808 [ERROR] Upload failed for an_unexpected_compliment_from_my_child_taught_me_t_final.mp4: Upload failed after retries for /home/os1/ytsys/final_videos/an_unexpected_compliment_from_my_child_taught_me_t_final.mp4
+2025-09-27 06:09:27,814 [INFO] Resolved The school project on family history connected me to ancestors I never knew. via prefix match → the_school_project_on_family_history_connected_me_final.mp4
+2025-09-27 06:09:28,329 [WARNING] Upload attempt 1 failed for /home/os1/ytsys/final_videos/the_school_project_on_family_history_connected_me_final.mp4: <HttpError 400 when requesting None returned "The request metadata specifies an invalid or empty video title.". Details: "[{'message': 'The request metadata specifies an invalid or empty video title.', 'domain': 'youtube.video', 'reason': 'invalidTitle', 'location': 'body.snippet.title', 'locationType': 'other'}]"> (retrying in 5s)
+2025-09-27 06:09:33,597 [WARNING] Upload attempt 2 failed for /home/os1/ytsys/final_videos/the_school_project_on_family_history_connected_me_final.mp4: <HttpError 400 when requesting None returned "The request metadata specifies an invalid or empty video title.". Details: "[{'message': 'The request metadata specifies an invalid or empty video title.', 'domain': 'youtube.video', 'reason': 'invalidTitle', 'location': 'body.snippet.title', 'locationType': 'other'}]"> (retrying in 10s)
+2025-09-27 06:09:43,867 [WARNING] Upload attempt 3 failed for /home/os1/ytsys/final_videos/the_school_project_on_family_history_connected_me_final.mp4: <HttpError 400 when requesting None returned "The request metadata specifies an invalid or empty video title.". Details: "[{'message': 'The request metadata specifies an invalid or empty video title.', 'domain': 'youtube.video', 'reason': 'invalidTitle', 'location': 'body.snippet.title', 'locationType': 'other'}]"> (retrying in 15s)
+2025-09-27 06:10:01,804 [ERROR] Upload failed for the_school_project_on_family_history_connected_me_final.mp4: Upload failed after retries for /home/os1/ytsys/final_videos/the_school_project_on_family_history_connected_me_final.mp4
+2025-09-27 06:10:01,808 [INFO] Resolved My pet's loyalty reminded me of the beauty in unconditional love. via prefix match → my_pet_s_loyalty_reminded_me_of_the_beauty_in_unco_final.mp4
+2025-09-27 06:10:18,691 [ERROR] Upload failed for my_pet_s_loyalty_reminded_me_of_the_beauty_in_unco_final.mp4: tuple index out of range
+2025-09-27 06:10:18,693 [INFO] Resolved A simple game night revealed the hidden talents of my family members. via prefix match → a_simple_game_night_revealed_the_hidden_talents_of_final.mp4
+2025-09-27 06:10:33,036 [ERROR] Upload failed for a_simple_game_night_revealed_the_hidden_talents_of_final.mp4: tuple index out of range
+2025-09-27 06:10:33,037 [INFO] Resolved The time I volunteered at a local soup kitchen opened my eyes to gratitude. via prefix match → the_time_i_volunteered_at_a_local_soup_kitchen_ope_final.mp4
+2025-09-27 06:10:33,439 [WARNING] Upload attempt 1 failed for /home/os1/ytsys/final_videos/the_time_i_volunteered_at_a_local_soup_kitchen_ope_final.mp4: <HttpError 400 when requesting None returned "The request metadata specifies an invalid or empty video title.". Details: "[{'message': 'The request metadata specifies an invalid or empty video title.', 'domain': 'youtube.video', 'reason': 'invalidTitle', 'location': 'body.snippet.title', 'locationType': 'other'}]"> (retrying in 5s)
+2025-09-27 06:10:38,717 [WARNING] Upload attempt 2 failed for /home/os1/ytsys/final_videos/the_time_i_volunteered_at_a_local_soup_kitchen_ope_final.mp4: <HttpError 400 when requesting None returned "The request metadata specifies an invalid or empty video title.". Details: "[{'message': 'The request metadata specifies an invalid or empty video title.', 'domain': 'youtube.video', 'reason': 'invalidTitle', 'location': 'body.snippet.title', 'locationType': 'other'}]"> (retrying in 10s)
+2025-09-27 06:10:48,990 [WARNING] Upload attempt 3 failed for /home/os1/ytsys/final_videos/the_time_i_volunteered_at_a_local_soup_kitchen_ope_final.mp4: <HttpError 400 when requesting None returned "The request metadata specifies an invalid or empty video title.". Details: "[{'message': 'The request metadata specifies an invalid or empty video title.', 'domain': 'youtube.video', 'reason': 'invalidTitle', 'location': 'body.snippet.title', 'locationType': 'other'}]"> (retrying in 15s)
+2025-09-27 06:11:06,920 [ERROR] Upload failed for the_time_i_volunteered_at_a_local_soup_kitchen_ope_final.mp4: Upload failed after retries for /home/os1/ytsys/final_videos/the_time_i_volunteered_at_a_local_soup_kitchen_ope_final.mp4
+2025-09-27 06:11:06,927 [INFO] Resolved The letters from my pen pal taught me the value of friendship across miles. via prefix match → the_letters_from_my_pen_pal_taught_me_the_value_of_final.mp4
+2025-09-27 06:11:07,312 [WARNING] Upload attempt 1 failed for /home/os1/ytsys/final_videos/the_letters_from_my_pen_pal_taught_me_the_value_of_final.mp4: <HttpError 400 when requesting None returned "The request metadata specifies an invalid or empty video title.". Details: "[{'message': 'The request metadata specifies an invalid or empty video title.', 'domain': 'youtube.video', 'reason': 'invalidTitle', 'location': 'body.snippet.title', 'locationType': 'other'}]"> (retrying in 5s)
+2025-09-27 06:11:12,572 [WARNING] Upload attempt 2 failed for /home/os1/ytsys/final_videos/the_letters_from_my_pen_pal_taught_me_the_value_of_final.mp4: <HttpError 400 when requesting None returned "The request metadata specifies an invalid or empty video title.". Details: "[{'message': 'The request metadata specifies an invalid or empty video title.', 'domain': 'youtube.video', 'reason': 'invalidTitle', 'location': 'body.snippet.title', 'locationType': 'other'}]"> (retrying in 10s)
+2025-09-27 06:11:22,850 [WARNING] Upload attempt 3 failed for /home/os1/ytsys/final_videos/the_letters_from_my_pen_pal_taught_me_the_value_of_final.mp4: <HttpError 400 when requesting None returned "The request metadata specifies an invalid or empty video title.". Details: "[{'message': 'The request metadata specifies an invalid or empty video title.', 'domain': 'youtube.video', 'reason': 'invalidTitle', 'location': 'body.snippet.title', 'locationType': 'other'}]"> (retrying in 15s)
+2025-09-27 06:11:40,775 [ERROR] Upload failed for the_letters_from_my_pen_pal_taught_me_the_value_of_final.mp4: Upload failed after retries for /home/os1/ytsys/final_videos/the_letters_from_my_pen_pal_taught_me_the_value_of_final.mp4
+2025-09-27 06:11:40,777 [INFO] Resolved A family road trip turned into a journey of self-discovery and laughter. via prefix match → a_family_road_trip_turned_into_a_journey_of_self_d_final.mp4
+2025-09-27 06:12:04,850 [ERROR] Upload failed for a_family_road_trip_turned_into_a_journey_of_self_d_final.mp4: tuple index out of range
+2025-09-27 06:12:04,852 [INFO] Resolved The kindness of a teacher helped me realize my own potential. via prefix match → the_kindness_of_a_teacher_helped_me_realize_my_own_final.mp4
+2025-09-27 06:12:20,025 [ERROR] Upload failed for the_kindness_of_a_teacher_helped_me_realize_my_own_final.mp4: tuple index out of range
+2025-09-27 06:12:20,029 [INFO] Resolved Finding my father's old guitar inspired me to share music with my kids. via prefix match → finding_my_father_s_old_guitar_inspired_me_to_shar_final.mp4
+2025-09-27 06:12:52,979 [ERROR] Upload failed for finding_my_father_s_old_guitar_inspired_me_to_shar_final.mp4: tuple index out of range
+2025-09-27 06:12:52,981 [INFO] Resolved Helping my neighbor with her garden taught me patience and nurturing. via prefix match → helping_my_neighbor_with_her_garden_taught_me_pati_final.mp4
+2025-09-27 06:13:35,839 [ERROR] Upload failed for helping_my_neighbor_with_her_garden_taught_me_pati_final.mp4: tuple index out of range
+2025-09-27 06:13:35,843 [INFO] Resolved When I found a letter from my past self, I couldn’t believe my eyes. via prefix match → when_i_found_a_letter_from_my_past_self_i_couldn_t_final.mp4
+2025-09-27 06:13:56,417 [ERROR] Upload failed for when_i_found_a_letter_from_my_past_self_i_couldn_t_final.mp4: tuple index out of range
+2025-09-27 06:13:56,418 [INFO] Resolved My childhood journal revealed the dreams I had forgotten to pursue. via prefix match → my_childhood_journal_revealed_the_dreams_i_had_for_final.mp4
+2025-09-27 06:14:13,761 [ERROR] Upload failed for my_childhood_journal_revealed_the_dreams_i_had_for_final.mp4: tuple index out of range
+2025-09-27 06:14:13,763 [INFO] Resolved My grandmother's recipes revealed more than just flavors of our family. via prefix match → my_grandmother_s_recipes_revealed_more_than_just_f_final.mp4
+2025-09-27 06:14:48,781 [ERROR] Upload failed for my_grandmother_s_recipes_revealed_more_than_just_f_final.mp4: tuple index out of range
+2025-09-27 06:14:48,785 [INFO] Resolved The kindness of a neighbor inspired me to start a community garden. via prefix match → the_kindness_of_a_neighbor_inspired_me_to_start_a_final.mp4
+2025-09-27 06:14:49,342 [WARNING] Upload attempt 1 failed for /home/os1/ytsys/final_videos/the_kindness_of_a_neighbor_inspired_me_to_start_a_final.mp4: <HttpError 400 when requesting None returned "The user has exceeded the number of videos they may upload.". Details: "[{'message': 'The user has exceeded the number of videos they may upload.', 'domain': 'youtube.video', 'reason': 'uploadLimitExceeded'}]"> (retrying in 5s)
+2025-09-27 06:14:54,748 [WARNING] Upload attempt 2 failed for /home/os1/ytsys/final_videos/the_kindness_of_a_neighbor_inspired_me_to_start_a_final.mp4: <HttpError 400 when requesting None returned "The user has exceeded the number of videos they may upload.". Details: "[{'message': 'The user has exceeded the number of videos they may upload.', 'domain': 'youtube.video', 'reason': 'uploadLimitExceeded'}]"> (retrying in 10s)
+2025-09-27 06:15:05,173 [WARNING] Upload attempt 3 failed for /home/os1/ytsys/final_videos/the_kindness_of_a_neighbor_inspired_me_to_start_a_final.mp4: <HttpError 400 when requesting None returned "The user has exceeded the number of videos they may upload.". Details: "[{'message': 'The user has exceeded the number of videos they may upload.', 'domain': 'youtube.video', 'reason': 'uploadLimitExceeded'}]"> (retrying in 15s)
+2025-09-27 06:15:23,140 [ERROR] Upload failed for the_kindness_of_a_neighbor_inspired_me_to_start_a_final.mp4: Upload failed after retries for /home/os1/ytsys/final_videos/the_kindness_of_a_neighbor_inspired_me_to_start_a_final.mp4
+2025-09-27 06:15:23,142 [INFO] Resolved The old photo album showed me the true meaning of family. via prefix match → the_old_photo_album_showed_me_the_true_meaning_of_final.mp4
+2025-09-27 06:15:23,682 [WARNING] Upload attempt 1 failed for /home/os1/ytsys/final_videos/the_old_photo_album_showed_me_the_true_meaning_of_final.mp4: <HttpError 400 when requesting None returned "The user has exceeded the number of videos they may upload.". Details: "[{'message': 'The user has exceeded the number of videos they may upload.', 'domain': 'youtube.video', 'reason': 'uploadLimitExceeded'}]"> (retrying in 5s)
+2025-09-27 06:15:29,076 [WARNING] Upload attempt 2 failed for /home/os1/ytsys/final_videos/the_old_photo_album_showed_me_the_true_meaning_of_final.mp4: <HttpError 400 when requesting None returned "The user has exceeded the number of videos they may upload.". Details: "[{'message': 'The user has exceeded the number of videos they may upload.', 'domain': 'youtube.video', 'reason': 'uploadLimitExceeded'}]"> (retrying in 10s)
+2025-09-27 06:15:39,567 [WARNING] Upload attempt 3 failed for /home/os1/ytsys/final_videos/the_old_photo_album_showed_me_the_true_meaning_of_final.mp4: <HttpError 400 when requesting None returned "The user has exceeded the number of videos they may upload.". Details: "[{'message': 'The user has exceeded the number of videos they may upload.', 'domain': 'youtube.video', 'reason': 'uploadLimitExceeded'}]"> (retrying in 15s)
+2025-09-27 06:15:57,466 [ERROR] Upload failed for the_old_photo_album_showed_me_the_true_meaning_of_final.mp4: Upload failed after retries for /home/os1/ytsys/final_videos/the_old_photo_album_showed_me_the_true_meaning_of_final.mp4
+2025-09-27 06:15:57,470 [INFO] Resolved During a storm, a stranger's words reminded me of hope and resilience. via prefix match → during_a_storm_a_stranger_s_words_reminded_me_of_h_final.mp4
+2025-09-27 06:15:57,997 [WARNING] Upload attempt 1 failed for /home/os1/ytsys/final_videos/during_a_storm_a_stranger_s_words_reminded_me_of_h_final.mp4: <HttpError 400 when requesting None returned "The user has exceeded the number of videos they may upload.". Details: "[{'message': 'The user has exceeded the number of videos they may upload.', 'domain': 'youtube.video', 'reason': 'uploadLimitExceeded'}]"> (retrying in 5s)
+2025-09-27 06:16:03,427 [WARNING] Upload attempt 2 failed for /home/os1/ytsys/final_videos/during_a_storm_a_stranger_s_words_reminded_me_of_h_final.mp4: <HttpError 400 when requesting None returned "The user has exceeded the number of videos they may upload.". Details: "[{'message': 'The user has exceeded the number of videos they may upload.', 'domain': 'youtube.video', 'reason': 'uploadLimitExceeded'}]"> (retrying in 10s)
+2025-09-27 06:16:13,853 [WARNING] Upload attempt 3 failed for /home/os1/ytsys/final_videos/during_a_storm_a_stranger_s_words_reminded_me_of_h_final.mp4: <HttpError 400 when requesting None returned "The user has exceeded the number of videos they may upload.". Details: "[{'message': 'The user has exceeded the number of videos they may upload.', 'domain': 'youtube.video', 'reason': 'uploadLimitExceeded'}]"> (retrying in 15s)
+2025-09-27 06:16:31,786 [ERROR] Upload failed for during_a_storm_a_stranger_s_words_reminded_me_of_h_final.mp4: Upload failed after retries for /home/os1/ytsys/final_videos/during_a_storm_a_stranger_s_words_reminded_me_of_h_final.mp4
+2025-09-27 06:16:31,795 [INFO] Resolved My family's old tradition of storytelling helped me find my voice. via prefix match → my_family_s_old_tradition_of_storytelling_helped_m_final.mp4
+2025-09-27 06:16:32,326 [WARNING] Upload attempt 1 failed for /home/os1/ytsys/final_videos/my_family_s_old_tradition_of_storytelling_helped_m_final.mp4: <HttpError 400 when requesting None returned "The user has exceeded the number of videos they may upload.". Details: "[{'message': 'The user has exceeded the number of videos they may upload.', 'domain': 'youtube.video', 'reason': 'uploadLimitExceeded'}]"> (retrying in 5s)
+2025-09-27 06:16:37,740 [WARNING] Upload attempt 2 failed for /home/os1/ytsys/final_videos/my_family_s_old_tradition_of_storytelling_helped_m_final.mp4: <HttpError 400 when requesting None returned "The user has exceeded the number of videos they may upload.". Details: "[{'message': 'The user has exceeded the number of videos they may upload.', 'domain': 'youtube.video', 'reason': 'uploadLimitExceeded'}]"> (retrying in 10s)
+2025-09-27 06:16:48,104 [WARNING] Upload attempt 3 failed for /home/os1/ytsys/final_videos/my_family_s_old_tradition_of_storytelling_helped_m_final.mp4: <HttpError 400 when requesting None returned "The user has exceeded the number of videos they may upload.". Details: "[{'message': 'The user has exceeded the number of videos they may upload.', 'domain': 'youtube.video', 'reason': 'uploadLimitExceeded'}]"> (retrying in 15s)
+2025-09-27 06:17:06,073 [ERROR] Upload failed for my_family_s_old_tradition_of_storytelling_helped_m_final.mp4: Upload failed after retries for /home/os1/ytsys/final_videos/my_family_s_old_tradition_of_storytelling_helped_m_final.mp4
+2025-09-27 06:17:06,077 [INFO] Resolved The day I decided to help at the local shelter changed my perspective forever. via prefix match → the_day_i_decided_to_help_at_the_local_shelter_cha_final.mp4
+2025-09-27 06:17:06,444 [WARNING] Upload attempt 1 failed for /home/os1/ytsys/final_videos/the_day_i_decided_to_help_at_the_local_shelter_cha_final.mp4: <HttpError 400 when requesting None returned "The request metadata specifies an invalid or empty video title.". Details: "[{'message': 'The request metadata specifies an invalid or empty video title.', 'domain': 'youtube.video', 'reason': 'invalidTitle', 'location': 'body.snippet.title', 'locationType': 'other'}]"> (retrying in 5s)
+2025-09-27 06:17:11,709 [WARNING] Upload attempt 2 failed for /home/os1/ytsys/final_videos/the_day_i_decided_to_help_at_the_local_shelter_cha_final.mp4: <HttpError 400 when requesting None returned "The request metadata specifies an invalid or empty video title.". Details: "[{'message': 'The request metadata specifies an invalid or empty video title.', 'domain': 'youtube.video', 'reason': 'invalidTitle', 'location': 'body.snippet.title', 'locationType': 'other'}]"> (retrying in 10s)
+2025-09-27 06:17:21,985 [WARNING] Upload attempt 3 failed for /home/os1/ytsys/final_videos/the_day_i_decided_to_help_at_the_local_shelter_cha_final.mp4: <HttpError 400 when requesting None returned "The request metadata specifies an invalid or empty video title.". Details: "[{'message': 'The request metadata specifies an invalid or empty video title.', 'domain': 'youtube.video', 'reason': 'invalidTitle', 'location': 'body.snippet.title', 'locationType': 'other'}]"> (retrying in 15s)
+2025-09-27 06:17:39,918 [ERROR] Upload failed for the_day_i_decided_to_help_at_the_local_shelter_cha_final.mp4: Upload failed after retries for /home/os1/ytsys/final_videos/the_day_i_decided_to_help_at_the_local_shelter_cha_final.mp4
+2025-09-27 06:29:33,225 [INFO] Scanning META_DIR at /home/os1/ytsys/meta
+2025-09-27 06:29:33,320 [INFO] Skipping already-uploaded: the_time_my_youngest_sibling_taught_me_the_importa_final.mp4
+2025-09-27 06:29:34,842 [WARNING] Upload attempt 1 failed for /home/os1/ytsys/final_videos/an_unexpected_compliment_from_my_child_taught_me_t_final.mp4: <HttpError 400 when requesting None returned "The request metadata specifies an invalid or empty video title.". Details: "[{'message': 'The request metadata specifies an invalid or empty video title.', 'domain': 'youtube.video', 'reason': 'invalidTitle', 'location': 'body.snippet.title', 'locationType': 'other'}]"> (retrying in 5s)
+2025-09-27 06:29:40,108 [WARNING] Upload attempt 2 failed for /home/os1/ytsys/final_videos/an_unexpected_compliment_from_my_child_taught_me_t_final.mp4: <HttpError 400 when requesting None returned "The request metadata specifies an invalid or empty video title.". Details: "[{'message': 'The request metadata specifies an invalid or empty video title.', 'domain': 'youtube.video', 'reason': 'invalidTitle', 'location': 'body.snippet.title', 'locationType': 'other'}]"> (retrying in 10s)
+2025-09-27 06:29:53,355 [WARNING] Upload attempt 3 failed for /home/os1/ytsys/final_videos/an_unexpected_compliment_from_my_child_taught_me_t_final.mp4: <HttpError 400 when requesting None returned "The request metadata specifies an invalid or empty video title.". Details: "[{'message': 'The request metadata specifies an invalid or empty video title.', 'domain': 'youtube.video', 'reason': 'invalidTitle', 'location': 'body.snippet.title', 'locationType': 'other'}]"> (retrying in 15s)
+2025-09-27 06:30:08,355 [ERROR] Upload failed for an_unexpected_compliment_from_my_child_taught_me_t_final.mp4: Upload failed after retries for /home/os1/ytsys/final_videos/an_unexpected_compliment_from_my_child_taught_me_t_final.mp4
+2025-09-27 06:30:08,744 [WARNING] Upload attempt 1 failed for /home/os1/ytsys/final_videos/the_school_project_on_family_history_connected_me_final.mp4: <HttpError 400 when requesting None returned "The request metadata specifies an invalid or empty video title.". Details: "[{'message': 'The request metadata specifies an invalid or empty video title.', 'domain': 'youtube.video', 'reason': 'invalidTitle', 'location': 'body.snippet.title', 'locationType': 'other'}]"> (retrying in 5s)
+2025-09-27 06:30:14,010 [WARNING] Upload attempt 2 failed for /home/os1/ytsys/final_videos/the_school_project_on_family_history_connected_me_final.mp4: <HttpError 400 when requesting None returned "The request metadata specifies an invalid or empty video title.". Details: "[{'message': 'The request metadata specifies an invalid or empty video title.', 'domain': 'youtube.video', 'reason': 'invalidTitle', 'location': 'body.snippet.title', 'locationType': 'other'}]"> (retrying in 10s)
+2025-09-27 06:30:27,163 [WARNING] Upload attempt 3 failed for /home/os1/ytsys/final_videos/the_school_project_on_family_history_connected_me_final.mp4: <HttpError 400 when requesting None returned "The request metadata specifies an invalid or empty video title.". Details: "[{'message': 'The request metadata specifies an invalid or empty video title.', 'domain': 'youtube.video', 'reason': 'invalidTitle', 'location': 'body.snippet.title', 'locationType': 'other'}]"> (retrying in 15s)
+2025-09-27 06:30:42,164 [ERROR] Upload failed for the_school_project_on_family_history_connected_me_final.mp4: Upload failed after retries for /home/os1/ytsys/final_videos/the_school_project_on_family_history_connected_me_final.mp4
+2025-09-27 06:30:42,166 [INFO] Skipping already-uploaded: my_pet_s_loyalty_reminded_me_of_the_beauty_in_unco_final.mp4
+2025-09-27 06:30:42,167 [INFO] Skipping already-uploaded: a_simple_game_night_revealed_the_hidden_talents_of_final.mp4
+2025-09-27 06:30:42,909 [WARNING] Upload attempt 1 failed for /home/os1/ytsys/final_videos/the_time_i_volunteered_at_a_local_soup_kitchen_ope_final.mp4: <HttpError 400 when requesting None returned "The request metadata specifies an invalid or empty video title.". Details: "[{'message': 'The request metadata specifies an invalid or empty video title.', 'domain': 'youtube.video', 'reason': 'invalidTitle', 'location': 'body.snippet.title', 'locationType': 'other'}]"> (retrying in 5s)
+2025-09-27 06:30:48,179 [WARNING] Upload attempt 2 failed for /home/os1/ytsys/final_videos/the_time_i_volunteered_at_a_local_soup_kitchen_ope_final.mp4: <HttpError 400 when requesting None returned "The request metadata specifies an invalid or empty video title.". Details: "[{'message': 'The request metadata specifies an invalid or empty video title.', 'domain': 'youtube.video', 'reason': 'invalidTitle', 'location': 'body.snippet.title', 'locationType': 'other'}]"> (retrying in 10s)
+2025-09-27 06:31:01,387 [WARNING] Upload attempt 3 failed for /home/os1/ytsys/final_videos/the_time_i_volunteered_at_a_local_soup_kitchen_ope_final.mp4: <HttpError 400 when requesting None returned "The request metadata specifies an invalid or empty video title.". Details: "[{'message': 'The request metadata specifies an invalid or empty video title.', 'domain': 'youtube.video', 'reason': 'invalidTitle', 'location': 'body.snippet.title', 'locationType': 'other'}]"> (retrying in 15s)
+2025-09-27 06:31:16,388 [ERROR] Upload failed for the_time_i_volunteered_at_a_local_soup_kitchen_ope_final.mp4: Upload failed after retries for /home/os1/ytsys/final_videos/the_time_i_volunteered_at_a_local_soup_kitchen_ope_final.mp4
+2025-09-27 06:31:16,746 [WARNING] Upload attempt 1 failed for /home/os1/ytsys/final_videos/the_letters_from_my_pen_pal_taught_me_the_value_of_final.mp4: <HttpError 400 when requesting None returned "The request metadata specifies an invalid or empty video title.". Details: "[{'message': 'The request metadata specifies an invalid or empty video title.', 'domain': 'youtube.video', 'reason': 'invalidTitle', 'location': 'body.snippet.title', 'locationType': 'other'}]"> (retrying in 5s)
+2025-09-27 06:31:22,006 [WARNING] Upload attempt 2 failed for /home/os1/ytsys/final_videos/the_letters_from_my_pen_pal_taught_me_the_value_of_final.mp4: <HttpError 400 when requesting None returned "The request metadata specifies an invalid or empty video title.". Details: "[{'message': 'The request metadata specifies an invalid or empty video title.', 'domain': 'youtube.video', 'reason': 'invalidTitle', 'location': 'body.snippet.title', 'locationType': 'other'}]"> (retrying in 10s)
+2025-09-27 06:31:32,273 [WARNING] Upload attempt 3 failed for /home/os1/ytsys/final_videos/the_letters_from_my_pen_pal_taught_me_the_value_of_final.mp4: <HttpError 400 when requesting None returned "The request metadata specifies an invalid or empty video title.". Details: "[{'message': 'The request metadata specifies an invalid or empty video title.', 'domain': 'youtube.video', 'reason': 'invalidTitle', 'location': 'body.snippet.title', 'locationType': 'other'}]"> (retrying in 15s)
+2025-09-27 06:31:50,240 [ERROR] Upload failed for the_letters_from_my_pen_pal_taught_me_the_value_of_final.mp4: Upload failed after retries for /home/os1/ytsys/final_videos/the_letters_from_my_pen_pal_taught_me_the_value_of_final.mp4
+2025-09-27 06:31:50,245 [INFO] Skipping already-uploaded: a_family_road_trip_turned_into_a_journey_of_self_d_final.mp4
+2025-09-27 06:31:50,818 [WARNING] Upload attempt 1 failed for /home/os1/ytsys/final_videos/the_kindness_of_a_neighbor_inspired_me_to_start_a_final.mp4: <HttpError 400 when requesting None returned "The user has exceeded the number of videos they may upload.". Details: "[{'message': 'The user has exceeded the number of videos they may upload.', 'domain': 'youtube.video', 'reason': 'uploadLimitExceeded'}]"> (retrying in 5s)
+2025-09-27 06:31:56,562 [WARNING] Upload attempt 2 failed for /home/os1/ytsys/final_videos/the_kindness_of_a_neighbor_inspired_me_to_start_a_final.mp4: <HttpError 400 when requesting None returned "The user has exceeded the number of videos they may upload.". Details: "[{'message': 'The user has exceeded the number of videos they may upload.', 'domain': 'youtube.video', 'reason': 'uploadLimitExceeded'}]"> (retrying in 10s)
+2025-09-27 06:32:06,971 [WARNING] Upload attempt 3 failed for /home/os1/ytsys/final_videos/the_kindness_of_a_neighbor_inspired_me_to_start_a_final.mp4: <HttpError 400 when requesting None returned "The user has exceeded the number of videos they may upload.". Details: "[{'message': 'The user has exceeded the number of videos they may upload.', 'domain': 'youtube.video', 'reason': 'uploadLimitExceeded'}]"> (retrying in 15s)
+2025-09-27 06:32:24,869 [ERROR] Upload failed for the_kindness_of_a_neighbor_inspired_me_to_start_a_final.mp4: Upload failed after retries for /home/os1/ytsys/final_videos/the_kindness_of_a_neighbor_inspired_me_to_start_a_final.mp4
+2025-09-27 06:32:25,413 [WARNING] Upload attempt 1 failed for /home/os1/ytsys/final_videos/the_kindness_of_a_neighbor_inspired_me_to_start_a_final.mp4: <HttpError 400 when requesting None returned "The user has exceeded the number of videos they may upload.". Details: "[{'message': 'The user has exceeded the number of videos they may upload.', 'domain': 'youtube.video', 'reason': 'uploadLimitExceeded'}]"> (retrying in 5s)
+2025-09-27 06:32:30,814 [WARNING] Upload attempt 2 failed for /home/os1/ytsys/final_videos/the_kindness_of_a_neighbor_inspired_me_to_start_a_final.mp4: <HttpError 400 when requesting None returned "The user has exceeded the number of videos they may upload.". Details: "[{'message': 'The user has exceeded the number of videos they may upload.', 'domain': 'youtube.video', 'reason': 'uploadLimitExceeded'}]"> (retrying in 10s)
+2025-09-27 06:32:41,226 [WARNING] Upload attempt 3 failed for /home/os1/ytsys/final_videos/the_kindness_of_a_neighbor_inspired_me_to_start_a_final.mp4: <HttpError 400 when requesting None returned "The user has exceeded the number of videos they may upload.". Details: "[{'message': 'The user has exceeded the number of videos they may upload.', 'domain': 'youtube.video', 'reason': 'uploadLimitExceeded'}]"> (retrying in 15s)
+2025-09-27 06:32:59,159 [ERROR] Upload failed for the_kindness_of_a_neighbor_inspired_me_to_start_a_final.mp4: Upload failed after retries for /home/os1/ytsys/final_videos/the_kindness_of_a_neighbor_inspired_me_to_start_a_final.mp4
+2025-09-27 06:32:59,668 [WARNING] Upload attempt 1 failed for /home/os1/ytsys/final_videos/the_old_photo_album_showed_me_the_true_meaning_of_final.mp4: <HttpError 400 when requesting None returned "The user has exceeded the number of videos they may upload.". Details: "[{'message': 'The user has exceeded the number of videos they may upload.', 'domain': 'youtube.video', 'reason': 'uploadLimitExceeded'}]"> (retrying in 5s)
+2025-09-27 06:33:05,080 [WARNING] Upload attempt 2 failed for /home/os1/ytsys/final_videos/the_old_photo_album_showed_me_the_true_meaning_of_final.mp4: <HttpError 400 when requesting None returned "The user has exceeded the number of videos they may upload.". Details: "[{'message': 'The user has exceeded the number of videos they may upload.', 'domain': 'youtube.video', 'reason': 'uploadLimitExceeded'}]"> (retrying in 10s)
+2025-09-27 06:33:15,483 [WARNING] Upload attempt 3 failed for /home/os1/ytsys/final_videos/the_old_photo_album_showed_me_the_true_meaning_of_final.mp4: <HttpError 400 when requesting None returned "The user has exceeded the number of videos they may upload.". Details: "[{'message': 'The user has exceeded the number of videos they may upload.', 'domain': 'youtube.video', 'reason': 'uploadLimitExceeded'}]"> (retrying in 15s)
+2025-09-27 06:33:33,449 [ERROR] Upload failed for the_old_photo_album_showed_me_the_true_meaning_of_final.mp4: Upload failed after retries for /home/os1/ytsys/final_videos/the_old_photo_album_showed_me_the_true_meaning_of_final.mp4
+2025-09-27 06:33:33,974 [WARNING] Upload attempt 1 failed for /home/os1/ytsys/final_videos/during_a_storm_a_stranger_s_words_reminded_me_of_h_final.mp4: <HttpError 400 when requesting None returned "The user has exceeded the number of videos they may upload.". Details: "[{'message': 'The user has exceeded the number of videos they may upload.', 'domain': 'youtube.video', 'reason': 'uploadLimitExceeded'}]"> (retrying in 5s)
+2025-09-27 06:33:39,386 [WARNING] Upload attempt 2 failed for /home/os1/ytsys/final_videos/during_a_storm_a_stranger_s_words_reminded_me_of_h_final.mp4: <HttpError 400 when requesting None returned "The user has exceeded the number of videos they may upload.". Details: "[{'message': 'The user has exceeded the number of videos they may upload.', 'domain': 'youtube.video', 'reason': 'uploadLimitExceeded'}]"> (retrying in 10s)
+2025-09-27 06:33:49,824 [WARNING] Upload attempt 3 failed for /home/os1/ytsys/final_videos/during_a_storm_a_stranger_s_words_reminded_me_of_h_final.mp4: <HttpError 400 when requesting None returned "The user has exceeded the number of videos they may upload.". Details: "[{'message': 'The user has exceeded the number of videos they may upload.', 'domain': 'youtube.video', 'reason': 'uploadLimitExceeded'}]"> (retrying in 15s)
+2025-09-27 06:34:07,756 [ERROR] Upload failed for during_a_storm_a_stranger_s_words_reminded_me_of_h_final.mp4: Upload failed after retries for /home/os1/ytsys/final_videos/during_a_storm_a_stranger_s_words_reminded_me_of_h_final.mp4
+2025-09-27 06:34:08,702 [WARNING] Upload attempt 1 failed for /home/os1/ytsys/final_videos/my_family_s_old_tradition_of_storytelling_helped_m_final.mp4: <HttpError 400 when requesting None returned "The user has exceeded the number of videos they may upload.". Details: "[{'message': 'The user has exceeded the number of videos they may upload.', 'domain': 'youtube.video', 'reason': 'uploadLimitExceeded'}]"> (retrying in 5s)
+2025-09-27 06:34:14,100 [WARNING] Upload attempt 2 failed for /home/os1/ytsys/final_videos/my_family_s_old_tradition_of_storytelling_helped_m_final.mp4: <HttpError 400 when requesting None returned "The user has exceeded the number of videos they may upload.". Details: "[{'message': 'The user has exceeded the number of videos they may upload.', 'domain': 'youtube.video', 'reason': 'uploadLimitExceeded'}]"> (retrying in 10s)
+2025-09-27 06:34:24,519 [WARNING] Upload attempt 3 failed for /home/os1/ytsys/final_videos/my_family_s_old_tradition_of_storytelling_helped_m_final.mp4: <HttpError 400 when requesting None returned "The user has exceeded the number of videos they may upload.". Details: "[{'message': 'The user has exceeded the number of videos they may upload.', 'domain': 'youtube.video', 'reason': 'uploadLimitExceeded'}]"> (retrying in 15s)
+2025-09-27 06:34:42,416 [ERROR] Upload failed for my_family_s_old_tradition_of_storytelling_helped_m_final.mp4: Upload failed after retries for /home/os1/ytsys/final_videos/my_family_s_old_tradition_of_storytelling_helped_m_final.mp4
+2025-09-27 06:34:42,791 [WARNING] Upload attempt 1 failed for /home/os1/ytsys/final_videos/the_day_i_decided_to_help_at_the_local_shelter_cha_final.mp4: <HttpError 400 when requesting None returned "The request metadata specifies an invalid or empty video title.". Details: "[{'message': 'The request metadata specifies an invalid or empty video title.', 'domain': 'youtube.video', 'reason': 'invalidTitle', 'location': 'body.snippet.title', 'locationType': 'other'}]"> (retrying in 5s)
+2025-09-27 06:34:48,066 [WARNING] Upload attempt 2 failed for /home/os1/ytsys/final_videos/the_day_i_decided_to_help_at_the_local_shelter_cha_final.mp4: <HttpError 400 when requesting None returned "The request metadata specifies an invalid or empty video title.". Details: "[{'message': 'The request metadata specifies an invalid or empty video title.', 'domain': 'youtube.video', 'reason': 'invalidTitle', 'location': 'body.snippet.title', 'locationType': 'other'}]"> (retrying in 10s)
+2025-09-27 06:34:58,326 [WARNING] Upload attempt 3 failed for /home/os1/ytsys/final_videos/the_day_i_decided_to_help_at_the_local_shelter_cha_final.mp4: <HttpError 400 when requesting None returned "The request metadata specifies an invalid or empty video title.". Details: "[{'message': 'The request metadata specifies an invalid or empty video title.', 'domain': 'youtube.video', 'reason': 'invalidTitle', 'location': 'body.snippet.title', 'locationType': 'other'}]"> (retrying in 15s)
+2025-09-27 06:35:16,293 [ERROR] Upload failed for the_day_i_decided_to_help_at_the_local_shelter_cha_final.mp4: Upload failed after retries for /home/os1/ytsys/final_videos/the_day_i_decided_to_help_at_the_local_shelter_cha_final.mp4
+2025-09-28 00:53:12,185 [INFO] Scanning META_DIR at /home/os1/ytsys/meta
+2025-09-28 00:53:14,788 [WARNING] Upload attempt 1 failed for /home/os1/ytsys/final_videos/the_letters_from_my_pen_pal_taught_me_the_value_of_final.mp4: <HttpError 400 when requesting None returned "The user has exceeded the number of videos they may upload.". Details: "[{'message': 'The user has exceeded the number of videos they may upload.', 'domain': 'youtube.video', 'reason': 'uploadLimitExceeded'}]"> (retrying in 5s)
+2025-09-28 00:53:20,267 [WARNING] Upload attempt 2 failed for /home/os1/ytsys/final_videos/the_letters_from_my_pen_pal_taught_me_the_value_of_final.mp4: <HttpError 400 when requesting None returned "The user has exceeded the number of videos they may upload.". Details: "[{'message': 'The user has exceeded the number of videos they may upload.', 'domain': 'youtube.video', 'reason': 'uploadLimitExceeded'}]"> (retrying in 10s)
+2025-09-28 00:53:30,715 [WARNING] Upload attempt 3 failed for /home/os1/ytsys/final_videos/the_letters_from_my_pen_pal_taught_me_the_value_of_final.mp4: <HttpError 400 when requesting None returned "The user has exceeded the number of videos they may upload.". Details: "[{'message': 'The user has exceeded the number of videos they may upload.', 'domain': 'youtube.video', 'reason': 'uploadLimitExceeded'}]"> (retrying in 15s)
+2025-09-28 00:53:45,716 [ERROR] Upload failed for the_letters_from_my_pen_pal_taught_me_the_value_of_final.mp4: Upload failed after retries for /home/os1/ytsys/final_videos/the_letters_from_my_pen_pal_taught_me_the_value_of_final.mp4
+2025-09-28 00:53:46,280 [WARNING] Upload attempt 1 failed for /home/os1/ytsys/final_videos/an_unexpected_compliment_from_my_child_taught_me_t_final.mp4: <HttpError 400 when requesting None returned "The request metadata specifies an invalid or empty video title.". Details: "[{'message': 'The request metadata specifies an invalid or empty video title.', 'domain': 'youtube.video', 'reason': 'invalidTitle', 'location': 'body.snippet.title', 'locationType': 'other'}]"> (retrying in 5s)
+2025-09-28 00:53:51,565 [WARNING] Upload attempt 2 failed for /home/os1/ytsys/final_videos/an_unexpected_compliment_from_my_child_taught_me_t_final.mp4: <HttpError 400 when requesting None returned "The request metadata specifies an invalid or empty video title.". Details: "[{'message': 'The request metadata specifies an invalid or empty video title.', 'domain': 'youtube.video', 'reason': 'invalidTitle', 'location': 'body.snippet.title', 'locationType': 'other'}]"> (retrying in 10s)
+2025-09-28 00:54:01,854 [WARNING] Upload attempt 3 failed for /home/os1/ytsys/final_videos/an_unexpected_compliment_from_my_child_taught_me_t_final.mp4: <HttpError 400 when requesting None returned "The request metadata specifies an invalid or empty video title.". Details: "[{'message': 'The request metadata specifies an invalid or empty video title.', 'domain': 'youtube.video', 'reason': 'invalidTitle', 'location': 'body.snippet.title', 'locationType': 'other'}]"> (retrying in 15s)
+2025-09-28 00:54:16,856 [ERROR] Upload failed for an_unexpected_compliment_from_my_child_taught_me_t_final.mp4: Upload failed after retries for /home/os1/ytsys/final_videos/an_unexpected_compliment_from_my_child_taught_me_t_final.mp4
+2025-09-28 00:54:17,295 [WARNING] Upload attempt 1 failed for /home/os1/ytsys/final_videos/the_school_project_on_family_history_connected_me_final.mp4: <HttpError 400 when requesting None returned "The request metadata specifies an invalid or empty video title.". Details: "[{'message': 'The request metadata specifies an invalid or empty video title.', 'domain': 'youtube.video', 'reason': 'invalidTitle', 'location': 'body.snippet.title', 'locationType': 'other'}]"> (retrying in 5s)
+2025-09-28 00:54:22,584 [WARNING] Upload attempt 2 failed for /home/os1/ytsys/final_videos/the_school_project_on_family_history_connected_me_final.mp4: <HttpError 400 when requesting None returned "The request metadata specifies an invalid or empty video title.". Details: "[{'message': 'The request metadata specifies an invalid or empty video title.', 'domain': 'youtube.video', 'reason': 'invalidTitle', 'location': 'body.snippet.title', 'locationType': 'other'}]"> (retrying in 10s)
+2025-09-28 00:54:32,874 [WARNING] Upload attempt 3 failed for /home/os1/ytsys/final_videos/the_school_project_on_family_history_connected_me_final.mp4: <HttpError 400 when requesting None returned "The request metadata specifies an invalid or empty video title.". Details: "[{'message': 'The request metadata specifies an invalid or empty video title.', 'domain': 'youtube.video', 'reason': 'invalidTitle', 'location': 'body.snippet.title', 'locationType': 'other'}]"> (retrying in 15s)
+2025-09-28 00:54:47,876 [ERROR] Upload failed for the_school_project_on_family_history_connected_me_final.mp4: Upload failed after retries for /home/os1/ytsys/final_videos/the_school_project_on_family_history_connected_me_final.mp4
+2025-09-28 00:54:48,358 [WARNING] Upload attempt 1 failed for /home/os1/ytsys/final_videos/the_time_i_volunteered_at_a_local_soup_kitchen_ope_final.mp4: <HttpError 400 when requesting None returned "The request metadata specifies an invalid or empty video title.". Details: "[{'message': 'The request metadata specifies an invalid or empty video title.', 'domain': 'youtube.video', 'reason': 'invalidTitle', 'location': 'body.snippet.title', 'locationType': 'other'}]"> (retrying in 5s)
+2025-09-28 00:54:53,645 [WARNING] Upload attempt 2 failed for /home/os1/ytsys/final_videos/the_time_i_volunteered_at_a_local_soup_kitchen_ope_final.mp4: <HttpError 400 when requesting None returned "The request metadata specifies an invalid or empty video title.". Details: "[{'message': 'The request metadata specifies an invalid or empty video title.', 'domain': 'youtube.video', 'reason': 'invalidTitle', 'location': 'body.snippet.title', 'locationType': 'other'}]"> (retrying in 10s)
+2025-09-28 00:55:03,972 [WARNING] Upload attempt 3 failed for /home/os1/ytsys/final_videos/the_time_i_volunteered_at_a_local_soup_kitchen_ope_final.mp4: <HttpError 400 when requesting None returned "The request metadata specifies an invalid or empty video title.". Details: "[{'message': 'The request metadata specifies an invalid or empty video title.', 'domain': 'youtube.video', 'reason': 'invalidTitle', 'location': 'body.snippet.title', 'locationType': 'other'}]"> (retrying in 15s)
+2025-09-28 00:55:18,973 [ERROR] Upload failed for the_time_i_volunteered_at_a_local_soup_kitchen_ope_final.mp4: Upload failed after retries for /home/os1/ytsys/final_videos/the_time_i_volunteered_at_a_local_soup_kitchen_ope_final.mp4
+2025-09-28 00:55:19,454 [WARNING] Upload attempt 1 failed for /home/os1/ytsys/final_videos/the_letters_from_my_pen_pal_taught_me_the_value_of_final.mp4: <HttpError 400 when requesting None returned "The request metadata specifies an invalid or empty video title.". Details: "[{'message': 'The request metadata specifies an invalid or empty video title.', 'domain': 'youtube.video', 'reason': 'invalidTitle', 'location': 'body.snippet.title', 'locationType': 'other'}]"> (retrying in 5s)
+2025-09-28 00:55:25,526 [WARNING] Upload attempt 2 failed for /home/os1/ytsys/final_videos/the_letters_from_my_pen_pal_taught_me_the_value_of_final.mp4: <HttpError 400 when requesting None returned "The request metadata specifies an invalid or empty video title.". Details: "[{'message': 'The request metadata specifies an invalid or empty video title.', 'domain': 'youtube.video', 'reason': 'invalidTitle', 'location': 'body.snippet.title', 'locationType': 'other'}]"> (retrying in 10s)
+2025-09-28 00:55:35,811 [WARNING] Upload attempt 3 failed for /home/os1/ytsys/final_videos/the_letters_from_my_pen_pal_taught_me_the_value_of_final.mp4: <HttpError 400 when requesting None returned "The request metadata specifies an invalid or empty video title.". Details: "[{'message': 'The request metadata specifies an invalid or empty video title.', 'domain': 'youtube.video', 'reason': 'invalidTitle', 'location': 'body.snippet.title', 'locationType': 'other'}]"> (retrying in 15s)
+2025-09-28 00:55:50,813 [ERROR] Upload failed for the_letters_from_my_pen_pal_taught_me_the_value_of_final.mp4: Upload failed after retries for /home/os1/ytsys/final_videos/the_letters_from_my_pen_pal_taught_me_the_value_of_final.mp4
+2025-09-28 00:55:51,453 [WARNING] Upload attempt 1 failed for /home/os1/ytsys/final_videos/the_kindness_of_a_neighbor_inspired_me_to_start_a_final.mp4: <HttpError 400 when requesting None returned "The user has exceeded the number of videos they may upload.". Details: "[{'message': 'The user has exceeded the number of videos they may upload.', 'domain': 'youtube.video', 'reason': 'uploadLimitExceeded'}]"> (retrying in 5s)
+2025-09-28 00:55:56,847 [WARNING] Upload attempt 2 failed for /home/os1/ytsys/final_videos/the_kindness_of_a_neighbor_inspired_me_to_start_a_final.mp4: <HttpError 400 when requesting None returned "The user has exceeded the number of videos they may upload.". Details: "[{'message': 'The user has exceeded the number of videos they may upload.', 'domain': 'youtube.video', 'reason': 'uploadLimitExceeded'}]"> (retrying in 10s)
+2025-09-28 00:56:07,271 [WARNING] Upload attempt 3 failed for /home/os1/ytsys/final_videos/the_kindness_of_a_neighbor_inspired_me_to_start_a_final.mp4: <HttpError 400 when requesting None returned "The user has exceeded the number of videos they may upload.". Details: "[{'message': 'The user has exceeded the number of videos they may upload.', 'domain': 'youtube.video', 'reason': 'uploadLimitExceeded'}]"> (retrying in 15s)
+2025-09-28 00:56:22,273 [ERROR] Upload failed for the_kindness_of_a_neighbor_inspired_me_to_start_a_final.mp4: Upload failed after retries for /home/os1/ytsys/final_videos/the_kindness_of_a_neighbor_inspired_me_to_start_a_final.mp4
+2025-09-28 00:56:22,847 [WARNING] Upload attempt 1 failed for /home/os1/ytsys/final_videos/the_kindness_of_a_neighbor_inspired_me_to_start_a_final.mp4: <HttpError 400 when requesting None returned "The user has exceeded the number of videos they may upload.". Details: "[{'message': 'The user has exceeded the number of videos they may upload.', 'domain': 'youtube.video', 'reason': 'uploadLimitExceeded'}]"> (retrying in 5s)
+2025-09-28 00:56:28,284 [WARNING] Upload attempt 2 failed for /home/os1/ytsys/final_videos/the_kindness_of_a_neighbor_inspired_me_to_start_a_final.mp4: <HttpError 400 when requesting None returned "The user has exceeded the number of videos they may upload.". Details: "[{'message': 'The user has exceeded the number of videos they may upload.', 'domain': 'youtube.video', 'reason': 'uploadLimitExceeded'}]"> (retrying in 10s)
+2025-09-28 00:56:38,722 [WARNING] Upload attempt 3 failed for /home/os1/ytsys/final_videos/the_kindness_of_a_neighbor_inspired_me_to_start_a_final.mp4: <HttpError 400 when requesting None returned "The user has exceeded the number of videos they may upload.". Details: "[{'message': 'The user has exceeded the number of videos they may upload.', 'domain': 'youtube.video', 'reason': 'uploadLimitExceeded'}]"> (retrying in 15s)
+2025-09-28 00:56:53,723 [ERROR] Upload failed for the_kindness_of_a_neighbor_inspired_me_to_start_a_final.mp4: Upload failed after retries for /home/os1/ytsys/final_videos/the_kindness_of_a_neighbor_inspired_me_to_start_a_final.mp4
+2025-09-28 00:56:54,343 [WARNING] Upload attempt 1 failed for /home/os1/ytsys/final_videos/the_old_photo_album_showed_me_the_true_meaning_of_final.mp4: <HttpError 400 when requesting None returned "The user has exceeded the number of videos they may upload.". Details: "[{'message': 'The user has exceeded the number of videos they may upload.', 'domain': 'youtube.video', 'reason': 'uploadLimitExceeded'}]"> (retrying in 5s)
+2025-09-28 00:57:00,547 [WARNING] Upload attempt 2 failed for /home/os1/ytsys/final_videos/the_old_photo_album_showed_me_the_true_meaning_of_final.mp4: <HttpError 400 when requesting None returned "The user has exceeded the number of videos they may upload.". Details: "[{'message': 'The user has exceeded the number of videos they may upload.', 'domain': 'youtube.video', 'reason': 'uploadLimitExceeded'}]"> (retrying in 10s)
+2025-09-28 00:57:11,049 [WARNING] Upload attempt 3 failed for /home/os1/ytsys/final_videos/the_old_photo_album_showed_me_the_true_meaning_of_final.mp4: <HttpError 400 when requesting None returned "The user has exceeded the number of videos they may upload.". Details: "[{'message': 'The user has exceeded the number of videos they may upload.', 'domain': 'youtube.video', 'reason': 'uploadLimitExceeded'}]"> (retrying in 15s)
+2025-09-28 00:57:26,050 [ERROR] Upload failed for the_old_photo_album_showed_me_the_true_meaning_of_final.mp4: Upload failed after retries for /home/os1/ytsys/final_videos/the_old_photo_album_showed_me_the_true_meaning_of_final.mp4
+2025-09-28 00:57:26,660 [WARNING] Upload attempt 1 failed for /home/os1/ytsys/final_videos/during_a_storm_a_stranger_s_words_reminded_me_of_h_final.mp4: <HttpError 400 when requesting None returned "The user has exceeded the number of videos they may upload.". Details: "[{'message': 'The user has exceeded the number of videos they may upload.', 'domain': 'youtube.video', 'reason': 'uploadLimitExceeded'}]"> (retrying in 5s)
+2025-09-28 00:57:33,053 [WARNING] Upload attempt 2 failed for /home/os1/ytsys/final_videos/during_a_storm_a_stranger_s_words_reminded_me_of_h_final.mp4: <HttpError 400 when requesting None returned "The user has exceeded the number of videos they may upload.". Details: "[{'message': 'The user has exceeded the number of videos they may upload.', 'domain': 'youtube.video', 'reason': 'uploadLimitExceeded'}]"> (retrying in 10s)
+2025-09-28 00:57:43,511 [WARNING] Upload attempt 3 failed for /home/os1/ytsys/final_videos/during_a_storm_a_stranger_s_words_reminded_me_of_h_final.mp4: <HttpError 400 when requesting None returned "The user has exceeded the number of videos they may upload.". Details: "[{'message': 'The user has exceeded the number of videos they may upload.', 'domain': 'youtube.video', 'reason': 'uploadLimitExceeded'}]"> (retrying in 15s)
+2025-09-28 00:57:58,512 [ERROR] Upload failed for during_a_storm_a_stranger_s_words_reminded_me_of_h_final.mp4: Upload failed after retries for /home/os1/ytsys/final_videos/during_a_storm_a_stranger_s_words_reminded_me_of_h_final.mp4
+2025-09-28 00:57:59,082 [WARNING] Upload attempt 1 failed for /home/os1/ytsys/final_videos/my_family_s_old_tradition_of_storytelling_helped_m_final.mp4: <HttpError 400 when requesting None returned "The user has exceeded the number of videos they may upload.". Details: "[{'message': 'The user has exceeded the number of videos they may upload.', 'domain': 'youtube.video', 'reason': 'uploadLimitExceeded'}]"> (retrying in 5s)
+2025-09-28 00:58:04,511 [WARNING] Upload attempt 2 failed for /home/os1/ytsys/final_videos/my_family_s_old_tradition_of_storytelling_helped_m_final.mp4: <HttpError 400 when requesting None returned "The user has exceeded the number of videos they may upload.". Details: "[{'message': 'The user has exceeded the number of videos they may upload.', 'domain': 'youtube.video', 'reason': 'uploadLimitExceeded'}]"> (retrying in 10s)
+2025-09-28 00:58:14,927 [WARNING] Upload attempt 3 failed for /home/os1/ytsys/final_videos/my_family_s_old_tradition_of_storytelling_helped_m_final.mp4: <HttpError 400 when requesting None returned "The user has exceeded the number of videos they may upload.". Details: "[{'message': 'The user has exceeded the number of videos they may upload.', 'domain': 'youtube.video', 'reason': 'uploadLimitExceeded'}]"> (retrying in 15s)
+2025-09-28 00:58:29,928 [ERROR] Upload failed for my_family_s_old_tradition_of_storytelling_helped_m_final.mp4: Upload failed after retries for /home/os1/ytsys/final_videos/my_family_s_old_tradition_of_storytelling_helped_m_final.mp4
+2025-09-28 00:58:30,364 [WARNING] Upload attempt 1 failed for /home/os1/ytsys/final_videos/the_day_i_decided_to_help_at_the_local_shelter_cha_final.mp4: <HttpError 400 when requesting None returned "The request metadata specifies an invalid or empty video title.". Details: "[{'message': 'The request metadata specifies an invalid or empty video title.', 'domain': 'youtube.video', 'reason': 'invalidTitle', 'location': 'body.snippet.title', 'locationType': 'other'}]"> (retrying in 5s)
+2025-09-28 00:58:35,653 [WARNING] Upload attempt 2 failed for /home/os1/ytsys/final_videos/the_day_i_decided_to_help_at_the_local_shelter_cha_final.mp4: <HttpError 400 when requesting None returned "The request metadata specifies an invalid or empty video title.". Details: "[{'message': 'The request metadata specifies an invalid or empty video title.', 'domain': 'youtube.video', 'reason': 'invalidTitle', 'location': 'body.snippet.title', 'locationType': 'other'}]"> (retrying in 10s)
+2025-09-28 00:58:45,946 [WARNING] Upload attempt 3 failed for /home/os1/ytsys/final_videos/the_day_i_decided_to_help_at_the_local_shelter_cha_final.mp4: <HttpError 400 when requesting None returned "The request metadata specifies an invalid or empty video title.". Details: "[{'message': 'The request metadata specifies an invalid or empty video title.', 'domain': 'youtube.video', 'reason': 'invalidTitle', 'location': 'body.snippet.title', 'locationType': 'other'}]"> (retrying in 15s)
+2025-09-28 00:59:00,946 [ERROR] Upload failed for the_day_i_decided_to_help_at_the_local_shelter_cha_final.mp4: Upload failed after retries for /home/os1/ytsys/final_videos/the_day_i_decided_to_help_at_the_local_shelter_cha_final.mp4
+2025-09-28 00:59:01,881 [INFO] Scanning META_DIR at /home/os1/ytsys/meta
+2025-09-28 00:59:02,866 [WARNING] Upload attempt 1 failed for /home/os1/ytsys/final_videos/the_letters_from_my_pen_pal_taught_me_the_value_of_final.mp4: <HttpError 400 when requesting None returned "The user has exceeded the number of videos they may upload.". Details: "[{'message': 'The user has exceeded the number of videos they may upload.', 'domain': 'youtube.video', 'reason': 'uploadLimitExceeded'}]"> (retrying in 5s)
+2025-09-28 00:59:08,314 [WARNING] Upload attempt 2 failed for /home/os1/ytsys/final_videos/the_letters_from_my_pen_pal_taught_me_the_value_of_final.mp4: <HttpError 400 when requesting None returned "The user has exceeded the number of videos they may upload.". Details: "[{'message': 'The user has exceeded the number of videos they may upload.', 'domain': 'youtube.video', 'reason': 'uploadLimitExceeded'}]"> (retrying in 10s)
+2025-09-28 00:59:18,736 [WARNING] Upload attempt 3 failed for /home/os1/ytsys/final_videos/the_letters_from_my_pen_pal_taught_me_the_value_of_final.mp4: <HttpError 400 when requesting None returned "The user has exceeded the number of videos they may upload.". Details: "[{'message': 'The user has exceeded the number of videos they may upload.', 'domain': 'youtube.video', 'reason': 'uploadLimitExceeded'}]"> (retrying in 15s)
+2025-09-28 00:59:34,519 [ERROR] Upload failed for the_letters_from_my_pen_pal_taught_me_the_value_of_final.mp4: Upload failed after retries for /home/os1/ytsys/final_videos/the_letters_from_my_pen_pal_taught_me_the_value_of_final.mp4
+2025-09-28 00:59:35,022 [WARNING] Upload attempt 1 failed for /home/os1/ytsys/final_videos/an_unexpected_compliment_from_my_child_taught_me_t_final.mp4: <HttpError 400 when requesting None returned "The request metadata specifies an invalid or empty video title.". Details: "[{'message': 'The request metadata specifies an invalid or empty video title.', 'domain': 'youtube.video', 'reason': 'invalidTitle', 'location': 'body.snippet.title', 'locationType': 'other'}]"> (retrying in 5s)
+2025-09-28 00:59:40,311 [WARNING] Upload attempt 2 failed for /home/os1/ytsys/final_videos/an_unexpected_compliment_from_my_child_taught_me_t_final.mp4: <HttpError 400 when requesting None returned "The request metadata specifies an invalid or empty video title.". Details: "[{'message': 'The request metadata specifies an invalid or empty video title.', 'domain': 'youtube.video', 'reason': 'invalidTitle', 'location': 'body.snippet.title', 'locationType': 'other'}]"> (retrying in 10s)
+2025-09-28 00:59:50,595 [WARNING] Upload attempt 3 failed for /home/os1/ytsys/final_videos/an_unexpected_compliment_from_my_child_taught_me_t_final.mp4: <HttpError 400 when requesting None returned "The request metadata specifies an invalid or empty video title.". Details: "[{'message': 'The request metadata specifies an invalid or empty video title.', 'domain': 'youtube.video', 'reason': 'invalidTitle', 'location': 'body.snippet.title', 'locationType': 'other'}]"> (retrying in 15s)
+2025-09-28 01:00:05,597 [ERROR] Upload failed for an_unexpected_compliment_from_my_child_taught_me_t_final.mp4: Upload failed after retries for /home/os1/ytsys/final_videos/an_unexpected_compliment_from_my_child_taught_me_t_final.mp4
+2025-09-28 01:00:06,098 [WARNING] Upload attempt 1 failed for /home/os1/ytsys/final_videos/the_school_project_on_family_history_connected_me_final.mp4: <HttpError 400 when requesting None returned "The request metadata specifies an invalid or empty video title.". Details: "[{'message': 'The request metadata specifies an invalid or empty video title.', 'domain': 'youtube.video', 'reason': 'invalidTitle', 'location': 'body.snippet.title', 'locationType': 'other'}]"> (retrying in 5s)
+2025-09-28 01:00:12,259 [WARNING] Upload attempt 2 failed for /home/os1/ytsys/final_videos/the_school_project_on_family_history_connected_me_final.mp4: <HttpError 400 when requesting None returned "The request metadata specifies an invalid or empty video title.". Details: "[{'message': 'The request metadata specifies an invalid or empty video title.', 'domain': 'youtube.video', 'reason': 'invalidTitle', 'location': 'body.snippet.title', 'locationType': 'other'}]"> (retrying in 10s)
+2025-09-28 01:00:22,641 [WARNING] Upload attempt 3 failed for /home/os1/ytsys/final_videos/the_school_project_on_family_history_connected_me_final.mp4: <HttpError 400 when requesting None returned "The request metadata specifies an invalid or empty video title.". Details: "[{'message': 'The request metadata specifies an invalid or empty video title.', 'domain': 'youtube.video', 'reason': 'invalidTitle', 'location': 'body.snippet.title', 'locationType': 'other'}]"> (retrying in 15s)
+2025-09-28 01:00:37,643 [ERROR] Upload failed for the_school_project_on_family_history_connected_me_final.mp4: Upload failed after retries for /home/os1/ytsys/final_videos/the_school_project_on_family_history_connected_me_final.mp4
+2025-09-28 01:00:38,109 [WARNING] Upload attempt 1 failed for /home/os1/ytsys/final_videos/the_time_i_volunteered_at_a_local_soup_kitchen_ope_final.mp4: <HttpError 400 when requesting None returned "The request metadata specifies an invalid or empty video title.". Details: "[{'message': 'The request metadata specifies an invalid or empty video title.', 'domain': 'youtube.video', 'reason': 'invalidTitle', 'location': 'body.snippet.title', 'locationType': 'other'}]"> (retrying in 5s)
+2025-09-28 01:00:44,347 [WARNING] Upload attempt 2 failed for /home/os1/ytsys/final_videos/the_time_i_volunteered_at_a_local_soup_kitchen_ope_final.mp4: <HttpError 400 when requesting None returned "The request metadata specifies an invalid or empty video title.". Details: "[{'message': 'The request metadata specifies an invalid or empty video title.', 'domain': 'youtube.video', 'reason': 'invalidTitle', 'location': 'body.snippet.title', 'locationType': 'other'}]"> (retrying in 10s)
+2025-09-28 01:00:54,635 [WARNING] Upload attempt 3 failed for /home/os1/ytsys/final_videos/the_time_i_volunteered_at_a_local_soup_kitchen_ope_final.mp4: <HttpError 400 when requesting None returned "The request metadata specifies an invalid or empty video title.". Details: "[{'message': 'The request metadata specifies an invalid or empty video title.', 'domain': 'youtube.video', 'reason': 'invalidTitle', 'location': 'body.snippet.title', 'locationType': 'other'}]"> (retrying in 15s)
+2025-09-28 01:01:09,636 [ERROR] Upload failed for the_time_i_volunteered_at_a_local_soup_kitchen_ope_final.mp4: Upload failed after retries for /home/os1/ytsys/final_videos/the_time_i_volunteered_at_a_local_soup_kitchen_ope_final.mp4
+2025-09-28 01:01:10,054 [WARNING] Upload attempt 1 failed for /home/os1/ytsys/final_videos/the_letters_from_my_pen_pal_taught_me_the_value_of_final.mp4: <HttpError 400 when requesting None returned "The request metadata specifies an invalid or empty video title.". Details: "[{'message': 'The request metadata specifies an invalid or empty video title.', 'domain': 'youtube.video', 'reason': 'invalidTitle', 'location': 'body.snippet.title', 'locationType': 'other'}]"> (retrying in 5s)
+2025-09-28 01:01:15,343 [WARNING] Upload attempt 2 failed for /home/os1/ytsys/final_videos/the_letters_from_my_pen_pal_taught_me_the_value_of_final.mp4: <HttpError 400 when requesting None returned "The request metadata specifies an invalid or empty video title.". Details: "[{'message': 'The request metadata specifies an invalid or empty video title.', 'domain': 'youtube.video', 'reason': 'invalidTitle', 'location': 'body.snippet.title', 'locationType': 'other'}]"> (retrying in 10s)
+2025-09-28 01:01:25,632 [WARNING] Upload attempt 3 failed for /home/os1/ytsys/final_videos/the_letters_from_my_pen_pal_taught_me_the_value_of_final.mp4: <HttpError 400 when requesting None returned "The request metadata specifies an invalid or empty video title.". Details: "[{'message': 'The request metadata specifies an invalid or empty video title.', 'domain': 'youtube.video', 'reason': 'invalidTitle', 'location': 'body.snippet.title', 'locationType': 'other'}]"> (retrying in 15s)
+2025-09-28 01:01:40,634 [ERROR] Upload failed for the_letters_from_my_pen_pal_taught_me_the_value_of_final.mp4: Upload failed after retries for /home/os1/ytsys/final_videos/the_letters_from_my_pen_pal_taught_me_the_value_of_final.mp4
+2025-09-28 01:01:41,268 [WARNING] Upload attempt 1 failed for /home/os1/ytsys/final_videos/the_kindness_of_a_neighbor_inspired_me_to_start_a_final.mp4: <HttpError 400 when requesting None returned "The user has exceeded the number of videos they may upload.". Details: "[{'message': 'The user has exceeded the number of videos they may upload.', 'domain': 'youtube.video', 'reason': 'uploadLimitExceeded'}]"> (retrying in 5s)
+2025-09-28 01:01:46,740 [WARNING] Upload attempt 2 failed for /home/os1/ytsys/final_videos/the_kindness_of_a_neighbor_inspired_me_to_start_a_final.mp4: <HttpError 400 when requesting None returned "The user has exceeded the number of videos they may upload.". Details: "[{'message': 'The user has exceeded the number of videos they may upload.', 'domain': 'youtube.video', 'reason': 'uploadLimitExceeded'}]"> (retrying in 10s)
+2025-09-28 01:01:57,926 [WARNING] Upload attempt 3 failed for /home/os1/ytsys/final_videos/the_kindness_of_a_neighbor_inspired_me_to_start_a_final.mp4: <HttpError 400 when requesting None returned "The user has exceeded the number of videos they may upload.". Details: "[{'message': 'The user has exceeded the number of videos they may upload.', 'domain': 'youtube.video', 'reason': 'uploadLimitExceeded'}]"> (retrying in 15s)
+2025-09-28 01:02:12,928 [ERROR] Upload failed for the_kindness_of_a_neighbor_inspired_me_to_start_a_final.mp4: Upload failed after retries for /home/os1/ytsys/final_videos/the_kindness_of_a_neighbor_inspired_me_to_start_a_final.mp4
+2025-09-28 01:02:13,998 [WARNING] Upload attempt 1 failed for /home/os1/ytsys/final_videos/the_kindness_of_a_neighbor_inspired_me_to_start_a_final.mp4: <HttpError 400 when requesting None returned "The user has exceeded the number of videos they may upload.". Details: "[{'message': 'The user has exceeded the number of videos they may upload.', 'domain': 'youtube.video', 'reason': 'uploadLimitExceeded'}]"> (retrying in 5s)
+2025-09-28 01:02:19,436 [WARNING] Upload attempt 2 failed for /home/os1/ytsys/final_videos/the_kindness_of_a_neighbor_inspired_me_to_start_a_final.mp4: <HttpError 400 when requesting None returned "The user has exceeded the number of videos they may upload.". Details: "[{'message': 'The user has exceeded the number of videos they may upload.', 'domain': 'youtube.video', 'reason': 'uploadLimitExceeded'}]"> (retrying in 10s)
+2025-09-28 01:02:29,862 [WARNING] Upload attempt 3 failed for /home/os1/ytsys/final_videos/the_kindness_of_a_neighbor_inspired_me_to_start_a_final.mp4: <HttpError 400 when requesting None returned "The user has exceeded the number of videos they may upload.". Details: "[{'message': 'The user has exceeded the number of videos they may upload.', 'domain': 'youtube.video', 'reason': 'uploadLimitExceeded'}]"> (retrying in 15s)
+2025-09-28 01:02:44,864 [ERROR] Upload failed for the_kindness_of_a_neighbor_inspired_me_to_start_a_final.mp4: Upload failed after retries for /home/os1/ytsys/final_videos/the_kindness_of_a_neighbor_inspired_me_to_start_a_final.mp4
+2025-09-28 01:02:45,538 [WARNING] Upload attempt 1 failed for /home/os1/ytsys/final_videos/the_old_photo_album_showed_me_the_true_meaning_of_final.mp4: <HttpError 400 when requesting None returned "The user has exceeded the number of videos they may upload.". Details: "[{'message': 'The user has exceeded the number of videos they may upload.', 'domain': 'youtube.video', 'reason': 'uploadLimitExceeded'}]"> (retrying in 5s)
+2025-09-28 01:02:50,977 [WARNING] Upload attempt 2 failed for /home/os1/ytsys/final_videos/the_old_photo_album_showed_me_the_true_meaning_of_final.mp4: <HttpError 400 when requesting None returned "The user has exceeded the number of videos they may upload.". Details: "[{'message': 'The user has exceeded the number of videos they may upload.', 'domain': 'youtube.video', 'reason': 'uploadLimitExceeded'}]"> (retrying in 10s)
+2025-09-28 01:03:01,384 [WARNING] Upload attempt 3 failed for /home/os1/ytsys/final_videos/the_old_photo_album_showed_me_the_true_meaning_of_final.mp4: <HttpError 400 when requesting None returned "The user has exceeded the number of videos they may upload.". Details: "[{'message': 'The user has exceeded the number of videos they may upload.', 'domain': 'youtube.video', 'reason': 'uploadLimitExceeded'}]"> (retrying in 15s)
+2025-09-28 01:03:16,386 [ERROR] Upload failed for the_old_photo_album_showed_me_the_true_meaning_of_final.mp4: Upload failed after retries for /home/os1/ytsys/final_videos/the_old_photo_album_showed_me_the_true_meaning_of_final.mp4
+2025-09-28 01:03:17,005 [WARNING] Upload attempt 1 failed for /home/os1/ytsys/final_videos/during_a_storm_a_stranger_s_words_reminded_me_of_h_final.mp4: <HttpError 400 when requesting None returned "The user has exceeded the number of videos they may upload.". Details: "[{'message': 'The user has exceeded the number of videos they may upload.', 'domain': 'youtube.video', 'reason': 'uploadLimitExceeded'}]"> (retrying in 5s)
+2025-09-28 01:03:22,448 [WARNING] Upload attempt 2 failed for /home/os1/ytsys/final_videos/during_a_storm_a_stranger_s_words_reminded_me_of_h_final.mp4: <HttpError 400 when requesting None returned "The user has exceeded the number of videos they may upload.". Details: "[{'message': 'The user has exceeded the number of videos they may upload.', 'domain': 'youtube.video', 'reason': 'uploadLimitExceeded'}]"> (retrying in 10s)
+2025-09-28 01:03:33,683 [WARNING] Upload attempt 3 failed for /home/os1/ytsys/final_videos/during_a_storm_a_stranger_s_words_reminded_me_of_h_final.mp4: <HttpError 400 when requesting None returned "The user has exceeded the number of videos they may upload.". Details: "[{'message': 'The user has exceeded the number of videos they may upload.', 'domain': 'youtube.video', 'reason': 'uploadLimitExceeded'}]"> (retrying in 15s)
+2025-09-28 01:03:48,685 [ERROR] Upload failed for during_a_storm_a_stranger_s_words_reminded_me_of_h_final.mp4: Upload failed after retries for /home/os1/ytsys/final_videos/during_a_storm_a_stranger_s_words_reminded_me_of_h_final.mp4
+2025-09-28 01:03:49,379 [WARNING] Upload attempt 1 failed for /home/os1/ytsys/final_videos/my_family_s_old_tradition_of_storytelling_helped_m_final.mp4: <HttpError 400 when requesting None returned "The user has exceeded the number of videos they may upload.". Details: "[{'message': 'The user has exceeded the number of videos they may upload.', 'domain': 'youtube.video', 'reason': 'uploadLimitExceeded'}]"> (retrying in 5s)
+2025-09-28 01:03:54,821 [WARNING] Upload attempt 2 failed for /home/os1/ytsys/final_videos/my_family_s_old_tradition_of_storytelling_helped_m_final.mp4: <HttpError 400 when requesting None returned "The user has exceeded the number of videos they may upload.". Details: "[{'message': 'The user has exceeded the number of videos they may upload.', 'domain': 'youtube.video', 'reason': 'uploadLimitExceeded'}]"> (retrying in 10s)
+2025-09-28 01:04:05,220 [WARNING] Upload attempt 3 failed for /home/os1/ytsys/final_videos/my_family_s_old_tradition_of_storytelling_helped_m_final.mp4: <HttpError 400 when requesting None returned "The user has exceeded the number of videos they may upload.". Details: "[{'message': 'The user has exceeded the number of videos they may upload.', 'domain': 'youtube.video', 'reason': 'uploadLimitExceeded'}]"> (retrying in 15s)
+2025-09-28 01:04:20,223 [ERROR] Upload failed for my_family_s_old_tradition_of_storytelling_helped_m_final.mp4: Upload failed after retries for /home/os1/ytsys/final_videos/my_family_s_old_tradition_of_storytelling_helped_m_final.mp4
+2025-09-28 01:04:20,730 [WARNING] Upload attempt 1 failed for /home/os1/ytsys/final_videos/the_day_i_decided_to_help_at_the_local_shelter_cha_final.mp4: <HttpError 400 when requesting None returned "The request metadata specifies an invalid or empty video title.". Details: "[{'message': 'The request metadata specifies an invalid or empty video title.', 'domain': 'youtube.video', 'reason': 'invalidTitle', 'location': 'body.snippet.title', 'locationType': 'other'}]"> (retrying in 5s)
+2025-09-28 01:04:26,030 [WARNING] Upload attempt 2 failed for /home/os1/ytsys/final_videos/the_day_i_decided_to_help_at_the_local_shelter_cha_final.mp4: <HttpError 400 when requesting None returned "The request metadata specifies an invalid or empty video title.". Details: "[{'message': 'The request metadata specifies an invalid or empty video title.', 'domain': 'youtube.video', 'reason': 'invalidTitle', 'location': 'body.snippet.title', 'locationType': 'other'}]"> (retrying in 10s)
+2025-09-28 01:04:36,322 [WARNING] Upload attempt 3 failed for /home/os1/ytsys/final_videos/the_day_i_decided_to_help_at_the_local_shelter_cha_final.mp4: <HttpError 400 when requesting None returned "The request metadata specifies an invalid or empty video title.". Details: "[{'message': 'The request metadata specifies an invalid or empty video title.', 'domain': 'youtube.video', 'reason': 'invalidTitle', 'location': 'body.snippet.title', 'locationType': 'other'}]"> (retrying in 15s)
+2025-09-28 01:04:52,105 [ERROR] Upload failed for the_day_i_decided_to_help_at_the_local_shelter_cha_final.mp4: Upload failed after retries for /home/os1/ytsys/final_videos/the_day_i_decided_to_help_at_the_local_shelter_cha_final.mp4
+2025-09-28 23:27:52,802 [INFO] Scanning META_DIR at /home/os1/ytsys/meta
+2025-09-28 23:28:11,214 [ERROR] Upload failed for the_letters_from_my_pen_pal_taught_me_the_value_of_final.mp4: tuple index out of range
+2025-09-28 23:28:11,666 [WARNING] Upload attempt 1 failed for /home/os1/ytsys/final_videos/an_unexpected_compliment_from_my_child_taught_me_t_final.mp4: <HttpError 400 when requesting None returned "The request metadata specifies an invalid or empty video title.". Details: "[{'message': 'The request metadata specifies an invalid or empty video title.', 'domain': 'youtube.video', 'reason': 'invalidTitle', 'location': 'body.snippet.title', 'locationType': 'other'}]"> (retrying in 5s)
+2025-09-28 23:28:16,969 [WARNING] Upload attempt 2 failed for /home/os1/ytsys/final_videos/an_unexpected_compliment_from_my_child_taught_me_t_final.mp4: <HttpError 400 when requesting None returned "The request metadata specifies an invalid or empty video title.". Details: "[{'message': 'The request metadata specifies an invalid or empty video title.', 'domain': 'youtube.video', 'reason': 'invalidTitle', 'location': 'body.snippet.title', 'locationType': 'other'}]"> (retrying in 10s)
+2025-09-28 23:28:27,272 [WARNING] Upload attempt 3 failed for /home/os1/ytsys/final_videos/an_unexpected_compliment_from_my_child_taught_me_t_final.mp4: <HttpError 400 when requesting None returned "The request metadata specifies an invalid or empty video title.". Details: "[{'message': 'The request metadata specifies an invalid or empty video title.', 'domain': 'youtube.video', 'reason': 'invalidTitle', 'location': 'body.snippet.title', 'locationType': 'other'}]"> (retrying in 15s)
+2025-09-28 23:28:42,870 [ERROR] Upload failed for an_unexpected_compliment_from_my_child_taught_me_t_final.mp4: Upload failed after retries for /home/os1/ytsys/final_videos/an_unexpected_compliment_from_my_child_taught_me_t_final.mp4
+2025-09-28 23:28:43,320 [WARNING] Upload attempt 1 failed for /home/os1/ytsys/final_videos/the_school_project_on_family_history_connected_me_final.mp4: <HttpError 400 when requesting None returned "The request metadata specifies an invalid or empty video title.". Details: "[{'message': 'The request metadata specifies an invalid or empty video title.', 'domain': 'youtube.video', 'reason': 'invalidTitle', 'location': 'body.snippet.title', 'locationType': 'other'}]"> (retrying in 5s)
+2025-09-28 23:28:48,618 [WARNING] Upload attempt 2 failed for /home/os1/ytsys/final_videos/the_school_project_on_family_history_connected_me_final.mp4: <HttpError 400 when requesting None returned "The request metadata specifies an invalid or empty video title.". Details: "[{'message': 'The request metadata specifies an invalid or empty video title.', 'domain': 'youtube.video', 'reason': 'invalidTitle', 'location': 'body.snippet.title', 'locationType': 'other'}]"> (retrying in 10s)
+2025-09-28 23:28:58,915 [WARNING] Upload attempt 3 failed for /home/os1/ytsys/final_videos/the_school_project_on_family_history_connected_me_final.mp4: <HttpError 400 when requesting None returned "The request metadata specifies an invalid or empty video title.". Details: "[{'message': 'The request metadata specifies an invalid or empty video title.', 'domain': 'youtube.video', 'reason': 'invalidTitle', 'location': 'body.snippet.title', 'locationType': 'other'}]"> (retrying in 15s)
+2025-09-28 23:29:13,916 [ERROR] Upload failed for the_school_project_on_family_history_connected_me_final.mp4: Upload failed after retries for /home/os1/ytsys/final_videos/the_school_project_on_family_history_connected_me_final.mp4
+2025-09-28 23:29:14,321 [WARNING] Upload attempt 1 failed for /home/os1/ytsys/final_videos/the_time_i_volunteered_at_a_local_soup_kitchen_ope_final.mp4: <HttpError 400 when requesting None returned "The request metadata specifies an invalid or empty video title.". Details: "[{'message': 'The request metadata specifies an invalid or empty video title.', 'domain': 'youtube.video', 'reason': 'invalidTitle', 'location': 'body.snippet.title', 'locationType': 'other'}]"> (retrying in 5s)
+2025-09-28 23:29:19,623 [WARNING] Upload attempt 2 failed for /home/os1/ytsys/final_videos/the_time_i_volunteered_at_a_local_soup_kitchen_ope_final.mp4: <HttpError 400 when requesting None returned "The request metadata specifies an invalid or empty video title.". Details: "[{'message': 'The request metadata specifies an invalid or empty video title.', 'domain': 'youtube.video', 'reason': 'invalidTitle', 'location': 'body.snippet.title', 'locationType': 'other'}]"> (retrying in 10s)
+2025-09-28 23:29:29,913 [WARNING] Upload attempt 3 failed for /home/os1/ytsys/final_videos/the_time_i_volunteered_at_a_local_soup_kitchen_ope_final.mp4: <HttpError 400 when requesting None returned "The request metadata specifies an invalid or empty video title.". Details: "[{'message': 'The request metadata specifies an invalid or empty video title.', 'domain': 'youtube.video', 'reason': 'invalidTitle', 'location': 'body.snippet.title', 'locationType': 'other'}]"> (retrying in 15s)
+2025-09-28 23:29:44,914 [ERROR] Upload failed for the_time_i_volunteered_at_a_local_soup_kitchen_ope_final.mp4: Upload failed after retries for /home/os1/ytsys/final_videos/the_time_i_volunteered_at_a_local_soup_kitchen_ope_final.mp4
+2025-09-28 23:29:44,920 [INFO] Skipping already-uploaded: the_letters_from_my_pen_pal_taught_me_the_value_of_final.mp4
+2025-09-28 23:30:00,212 [ERROR] Upload failed for the_kindness_of_a_neighbor_inspired_me_to_start_a_final.mp4: tuple index out of range
+2025-09-28 23:30:00,231 [INFO] Skipping already-uploaded: the_kindness_of_a_neighbor_inspired_me_to_start_a_final.mp4
+2025-09-28 23:30:20,648 [ERROR] Upload failed for the_old_photo_album_showed_me_the_true_meaning_of_final.mp4: tuple index out of range
+2025-09-28 23:31:06,781 [ERROR] Upload failed for during_a_storm_a_stranger_s_words_reminded_me_of_h_final.mp4: tuple index out of range
+2025-09-28 23:32:06,030 [ERROR] Upload failed for my_family_s_old_tradition_of_storytelling_helped_m_final.mp4: tuple index out of range
+2025-09-28 23:32:06,451 [WARNING] Upload attempt 1 failed for /home/os1/ytsys/final_videos/the_day_i_decided_to_help_at_the_local_shelter_cha_final.mp4: <HttpError 400 when requesting None returned "The request metadata specifies an invalid or empty video title.". Details: "[{'message': 'The request metadata specifies an invalid or empty video title.', 'domain': 'youtube.video', 'reason': 'invalidTitle', 'location': 'body.snippet.title', 'locationType': 'other'}]"> (retrying in 5s)
+2025-09-28 23:32:11,761 [WARNING] Upload attempt 2 failed for /home/os1/ytsys/final_videos/the_day_i_decided_to_help_at_the_local_shelter_cha_final.mp4: <HttpError 400 when requesting None returned "The request metadata specifies an invalid or empty video title.". Details: "[{'message': 'The request metadata specifies an invalid or empty video title.', 'domain': 'youtube.video', 'reason': 'invalidTitle', 'location': 'body.snippet.title', 'locationType': 'other'}]"> (retrying in 10s)
+2025-09-28 23:32:22,639 [WARNING] Upload attempt 3 failed for /home/os1/ytsys/final_videos/the_day_i_decided_to_help_at_the_local_shelter_cha_final.mp4: <HttpError 400 when requesting None returned "The request metadata specifies an invalid or empty video title.". Details: "[{'message': 'The request metadata specifies an invalid or empty video title.', 'domain': 'youtube.video', 'reason': 'invalidTitle', 'location': 'body.snippet.title', 'locationType': 'other'}]"> (retrying in 15s)
+2025-09-28 23:32:37,639 [ERROR] Upload failed for the_day_i_decided_to_help_at_the_local_shelter_cha_final.mp4: Upload failed after retries for /home/os1/ytsys/final_videos/the_day_i_decided_to_help_at_the_local_shelter_cha_final.mp4
+2025-09-28 23:32:38,332 [INFO] Scanning META_DIR at /home/os1/ytsys/meta
+2025-09-28 23:32:38,357 [INFO] Skipping already-uploaded: the_letters_from_my_pen_pal_taught_me_the_value_of_final.mp4
+2025-09-28 23:32:39,097 [WARNING] Upload attempt 1 failed for /home/os1/ytsys/final_videos/an_unexpected_compliment_from_my_child_taught_me_t_final.mp4: <HttpError 400 when requesting None returned "The request metadata specifies an invalid or empty video title.". Details: "[{'message': 'The request metadata specifies an invalid or empty video title.', 'domain': 'youtube.video', 'reason': 'invalidTitle', 'location': 'body.snippet.title', 'locationType': 'other'}]"> (retrying in 5s)
+2025-09-28 23:32:44,391 [WARNING] Upload attempt 2 failed for /home/os1/ytsys/final_videos/an_unexpected_compliment_from_my_child_taught_me_t_final.mp4: <HttpError 400 when requesting None returned "The request metadata specifies an invalid or empty video title.". Details: "[{'message': 'The request metadata specifies an invalid or empty video title.', 'domain': 'youtube.video', 'reason': 'invalidTitle', 'location': 'body.snippet.title', 'locationType': 'other'}]"> (retrying in 10s)
+2025-09-28 23:32:55,535 [WARNING] Upload attempt 3 failed for /home/os1/ytsys/final_videos/an_unexpected_compliment_from_my_child_taught_me_t_final.mp4: <HttpError 400 when requesting None returned "The request metadata specifies an invalid or empty video title.". Details: "[{'message': 'The request metadata specifies an invalid or empty video title.', 'domain': 'youtube.video', 'reason': 'invalidTitle', 'location': 'body.snippet.title', 'locationType': 'other'}]"> (retrying in 15s)
+2025-09-28 23:33:10,536 [ERROR] Upload failed for an_unexpected_compliment_from_my_child_taught_me_t_final.mp4: Upload failed after retries for /home/os1/ytsys/final_videos/an_unexpected_compliment_from_my_child_taught_me_t_final.mp4
+2025-09-28 23:33:11,015 [WARNING] Upload attempt 1 failed for /home/os1/ytsys/final_videos/the_school_project_on_family_history_connected_me_final.mp4: <HttpError 400 when requesting None returned "The request metadata specifies an invalid or empty video title.". Details: "[{'message': 'The request metadata specifies an invalid or empty video title.', 'domain': 'youtube.video', 'reason': 'invalidTitle', 'location': 'body.snippet.title', 'locationType': 'other'}]"> (retrying in 5s)
+2025-09-28 23:33:16,358 [WARNING] Upload attempt 2 failed for /home/os1/ytsys/final_videos/the_school_project_on_family_history_connected_me_final.mp4: <HttpError 400 when requesting None returned "The request metadata specifies an invalid or empty video title.". Details: "[{'message': 'The request metadata specifies an invalid or empty video title.', 'domain': 'youtube.video', 'reason': 'invalidTitle', 'location': 'body.snippet.title', 'locationType': 'other'}]"> (retrying in 10s)
+2025-09-28 23:33:27,398 [WARNING] Upload attempt 3 failed for /home/os1/ytsys/final_videos/the_school_project_on_family_history_connected_me_final.mp4: <HttpError 400 when requesting None returned "The request metadata specifies an invalid or empty video title.". Details: "[{'message': 'The request metadata specifies an invalid or empty video title.', 'domain': 'youtube.video', 'reason': 'invalidTitle', 'location': 'body.snippet.title', 'locationType': 'other'}]"> (retrying in 15s)
+2025-09-28 23:33:42,399 [ERROR] Upload failed for the_school_project_on_family_history_connected_me_final.mp4: Upload failed after retries for /home/os1/ytsys/final_videos/the_school_project_on_family_history_connected_me_final.mp4
+2025-09-28 23:33:42,869 [WARNING] Upload attempt 1 failed for /home/os1/ytsys/final_videos/the_time_i_volunteered_at_a_local_soup_kitchen_ope_final.mp4: <HttpError 400 when requesting None returned "The request metadata specifies an invalid or empty video title.". Details: "[{'message': 'The request metadata specifies an invalid or empty video title.', 'domain': 'youtube.video', 'reason': 'invalidTitle', 'location': 'body.snippet.title', 'locationType': 'other'}]"> (retrying in 5s)
+2025-09-28 23:33:48,150 [WARNING] Upload attempt 2 failed for /home/os1/ytsys/final_videos/the_time_i_volunteered_at_a_local_soup_kitchen_ope_final.mp4: <HttpError 400 when requesting None returned "The request metadata specifies an invalid or empty video title.". Details: "[{'message': 'The request metadata specifies an invalid or empty video title.', 'domain': 'youtube.video', 'reason': 'invalidTitle', 'location': 'body.snippet.title', 'locationType': 'other'}]"> (retrying in 10s)
+2025-09-28 23:33:59,186 [WARNING] Upload attempt 3 failed for /home/os1/ytsys/final_videos/the_time_i_volunteered_at_a_local_soup_kitchen_ope_final.mp4: <HttpError 400 when requesting None returned "The request metadata specifies an invalid or empty video title.". Details: "[{'message': 'The request metadata specifies an invalid or empty video title.', 'domain': 'youtube.video', 'reason': 'invalidTitle', 'location': 'body.snippet.title', 'locationType': 'other'}]"> (retrying in 15s)
+2025-09-28 23:34:45,178 [INFO] Scanning META_DIR at /home/os1/ytsys/meta
+2025-09-28 23:34:45,205 [INFO] Skipping already-uploaded: the_letters_from_my_pen_pal_taught_me_the_value_of_final.mp4
+2025-09-28 23:34:45,879 [WARNING] Upload attempt 1 failed for /home/os1/ytsys/final_videos/an_unexpected_compliment_from_my_child_taught_me_t_final.mp4: <HttpError 400 when requesting None returned "The request metadata specifies an invalid or empty video title.". Details: "[{'message': 'The request metadata specifies an invalid or empty video title.', 'domain': 'youtube.video', 'reason': 'invalidTitle', 'location': 'body.snippet.title', 'locationType': 'other'}]"> (retrying in 5s)
+2025-09-28 23:34:51,161 [WARNING] Upload attempt 2 failed for /home/os1/ytsys/final_videos/an_unexpected_compliment_from_my_child_taught_me_t_final.mp4: <HttpError 400 when requesting None returned "The request metadata specifies an invalid or empty video title.". Details: "[{'message': 'The request metadata specifies an invalid or empty video title.', 'domain': 'youtube.video', 'reason': 'invalidTitle', 'location': 'body.snippet.title', 'locationType': 'other'}]"> (retrying in 10s)
+2025-09-28 23:35:02,393 [WARNING] Upload attempt 3 failed for /home/os1/ytsys/final_videos/an_unexpected_compliment_from_my_child_taught_me_t_final.mp4: <HttpError 400 when requesting None returned "The request metadata specifies an invalid or empty video title.". Details: "[{'message': 'The request metadata specifies an invalid or empty video title.', 'domain': 'youtube.video', 'reason': 'invalidTitle', 'location': 'body.snippet.title', 'locationType': 'other'}]"> (retrying in 15s)
+2025-09-28 23:35:17,394 [ERROR] Upload failed for an_unexpected_compliment_from_my_child_taught_me_t_final.mp4: Upload failed after retries for /home/os1/ytsys/final_videos/an_unexpected_compliment_from_my_child_taught_me_t_final.mp4
+2025-09-28 23:35:17,810 [WARNING] Upload attempt 1 failed for /home/os1/ytsys/final_videos/the_school_project_on_family_history_connected_me_final.mp4: <HttpError 400 when requesting None returned "The request metadata specifies an invalid or empty video title.". Details: "[{'message': 'The request metadata specifies an invalid or empty video title.', 'domain': 'youtube.video', 'reason': 'invalidTitle', 'location': 'body.snippet.title', 'locationType': 'other'}]"> (retrying in 5s)
+2025-09-28 23:35:23,099 [WARNING] Upload attempt 2 failed for /home/os1/ytsys/final_videos/the_school_project_on_family_history_connected_me_final.mp4: <HttpError 400 when requesting None returned "The request metadata specifies an invalid or empty video title.". Details: "[{'message': 'The request metadata specifies an invalid or empty video title.', 'domain': 'youtube.video', 'reason': 'invalidTitle', 'location': 'body.snippet.title', 'locationType': 'other'}]"> (retrying in 10s)
+2025-09-28 23:35:34,198 [WARNING] Upload attempt 3 failed for /home/os1/ytsys/final_videos/the_school_project_on_family_history_connected_me_final.mp4: <HttpError 400 when requesting None returned "The request metadata specifies an invalid or empty video title.". Details: "[{'message': 'The request metadata specifies an invalid or empty video title.', 'domain': 'youtube.video', 'reason': 'invalidTitle', 'location': 'body.snippet.title', 'locationType': 'other'}]"> (retrying in 15s)
+2025-09-28 23:35:52,514 [INFO] Scanning META_DIR at /home/os1/ytsys/meta
+2025-09-28 23:35:52,542 [INFO] Skipping already-uploaded: the_letters_from_my_pen_pal_taught_me_the_value_of_final.mp4
+2025-09-28 23:35:53,210 [WARNING] Upload attempt 1 failed for /home/os1/ytsys/final_videos/an_unexpected_compliment_from_my_child_taught_me_t_final.mp4: <HttpError 400 when requesting None returned "The request metadata specifies an invalid or empty video title.". Details: "[{'message': 'The request metadata specifies an invalid or empty video title.', 'domain': 'youtube.video', 'reason': 'invalidTitle', 'location': 'body.snippet.title', 'locationType': 'other'}]"> (retrying in 5s)
+2025-09-28 23:35:58,503 [WARNING] Upload attempt 2 failed for /home/os1/ytsys/final_videos/an_unexpected_compliment_from_my_child_taught_me_t_final.mp4: <HttpError 400 when requesting None returned "The request metadata specifies an invalid or empty video title.". Details: "[{'message': 'The request metadata specifies an invalid or empty video title.', 'domain': 'youtube.video', 'reason': 'invalidTitle', 'location': 'body.snippet.title', 'locationType': 'other'}]"> (retrying in 10s)
+2025-09-28 23:36:08,799 [WARNING] Upload attempt 3 failed for /home/os1/ytsys/final_videos/an_unexpected_compliment_from_my_child_taught_me_t_final.mp4: <HttpError 400 when requesting None returned "The request metadata specifies an invalid or empty video title.". Details: "[{'message': 'The request metadata specifies an invalid or empty video title.', 'domain': 'youtube.video', 'reason': 'invalidTitle', 'location': 'body.snippet.title', 'locationType': 'other'}]"> (retrying in 15s)
+2025-09-28 23:36:23,800 [ERROR] Upload failed for an_unexpected_compliment_from_my_child_taught_me_t_final.mp4: Upload failed after retries for /home/os1/ytsys/final_videos/an_unexpected_compliment_from_my_child_taught_me_t_final.mp4
+2025-09-28 23:36:24,207 [WARNING] Upload attempt 1 failed for /home/os1/ytsys/final_videos/the_school_project_on_family_history_connected_me_final.mp4: <HttpError 400 when requesting None returned "The request metadata specifies an invalid or empty video title.". Details: "[{'message': 'The request metadata specifies an invalid or empty video title.', 'domain': 'youtube.video', 'reason': 'invalidTitle', 'location': 'body.snippet.title', 'locationType': 'other'}]"> (retrying in 5s)
+2025-09-28 23:36:29,480 [WARNING] Upload attempt 2 failed for /home/os1/ytsys/final_videos/the_school_project_on_family_history_connected_me_final.mp4: <HttpError 400 when requesting None returned "The request metadata specifies an invalid or empty video title.". Details: "[{'message': 'The request metadata specifies an invalid or empty video title.', 'domain': 'youtube.video', 'reason': 'invalidTitle', 'location': 'body.snippet.title', 'locationType': 'other'}]"> (retrying in 10s)
+2025-09-28 23:36:39,773 [WARNING] Upload attempt 3 failed for /home/os1/ytsys/final_videos/the_school_project_on_family_history_connected_me_final.mp4: <HttpError 400 when requesting None returned "The request metadata specifies an invalid or empty video title.". Details: "[{'message': 'The request metadata specifies an invalid or empty video title.', 'domain': 'youtube.video', 'reason': 'invalidTitle', 'location': 'body.snippet.title', 'locationType': 'other'}]"> (retrying in 15s)
+2025-09-28 23:36:54,779 [ERROR] Upload failed for the_school_project_on_family_history_connected_me_final.mp4: Upload failed after retries for /home/os1/ytsys/final_videos/the_school_project_on_family_history_connected_me_final.mp4
+2025-09-28 23:36:55,238 [WARNING] Upload attempt 1 failed for /home/os1/ytsys/final_videos/the_time_i_volunteered_at_a_local_soup_kitchen_ope_final.mp4: <HttpError 400 when requesting None returned "The request metadata specifies an invalid or empty video title.". Details: "[{'message': 'The request metadata specifies an invalid or empty video title.', 'domain': 'youtube.video', 'reason': 'invalidTitle', 'location': 'body.snippet.title', 'locationType': 'other'}]"> (retrying in 5s)
+2025-09-28 23:37:00,541 [WARNING] Upload attempt 2 failed for /home/os1/ytsys/final_videos/the_time_i_volunteered_at_a_local_soup_kitchen_ope_final.mp4: <HttpError 400 when requesting None returned "The request metadata specifies an invalid or empty video title.". Details: "[{'message': 'The request metadata specifies an invalid or empty video title.', 'domain': 'youtube.video', 'reason': 'invalidTitle', 'location': 'body.snippet.title', 'locationType': 'other'}]"> (retrying in 10s)
+2025-09-28 23:37:10,824 [WARNING] Upload attempt 3 failed for /home/os1/ytsys/final_videos/the_time_i_volunteered_at_a_local_soup_kitchen_ope_final.mp4: <HttpError 400 when requesting None returned "The request metadata specifies an invalid or empty video title.". Details: "[{'message': 'The request metadata specifies an invalid or empty video title.', 'domain': 'youtube.video', 'reason': 'invalidTitle', 'location': 'body.snippet.title', 'locationType': 'other'}]"> (retrying in 15s)
+2025-09-28 23:37:26,424 [ERROR] Upload failed for the_time_i_volunteered_at_a_local_soup_kitchen_ope_final.mp4: Upload failed after retries for /home/os1/ytsys/final_videos/the_time_i_volunteered_at_a_local_soup_kitchen_ope_final.mp4
+2025-09-28 23:37:26,428 [INFO] Skipping already-uploaded: the_letters_from_my_pen_pal_taught_me_the_value_of_final.mp4
+2025-09-28 23:37:26,445 [INFO] Skipping already-uploaded: the_kindness_of_a_neighbor_inspired_me_to_start_a_final.mp4
+2025-09-28 23:37:26,469 [INFO] Skipping already-uploaded: the_kindness_of_a_neighbor_inspired_me_to_start_a_final.mp4
+2025-09-28 23:37:26,470 [INFO] Skipping already-uploaded: the_old_photo_album_showed_me_the_true_meaning_of_final.mp4
+2025-09-28 23:37:26,472 [INFO] Skipping already-uploaded: during_a_storm_a_stranger_s_words_reminded_me_of_h_final.mp4
+2025-09-28 23:37:26,475 [INFO] Skipping already-uploaded: my_family_s_old_tradition_of_storytelling_helped_m_final.mp4
+2025-09-28 23:37:26,865 [WARNING] Upload attempt 1 failed for /home/os1/ytsys/final_videos/the_day_i_decided_to_help_at_the_local_shelter_cha_final.mp4: <HttpError 400 when requesting None returned "The request metadata specifies an invalid or empty video title.". Details: "[{'message': 'The request metadata specifies an invalid or empty video title.', 'domain': 'youtube.video', 'reason': 'invalidTitle', 'location': 'body.snippet.title', 'locationType': 'other'}]"> (retrying in 5s)
+2025-09-28 23:37:32,153 [WARNING] Upload attempt 2 failed for /home/os1/ytsys/final_videos/the_day_i_decided_to_help_at_the_local_shelter_cha_final.mp4: <HttpError 400 when requesting None returned "The request metadata specifies an invalid or empty video title.". Details: "[{'message': 'The request metadata specifies an invalid or empty video title.', 'domain': 'youtube.video', 'reason': 'invalidTitle', 'location': 'body.snippet.title', 'locationType': 'other'}]"> (retrying in 10s)
+2025-09-28 23:37:42,441 [WARNING] Upload attempt 3 failed for /home/os1/ytsys/final_videos/the_day_i_decided_to_help_at_the_local_shelter_cha_final.mp4: <HttpError 400 when requesting None returned "The request metadata specifies an invalid or empty video title.". Details: "[{'message': 'The request metadata specifies an invalid or empty video title.', 'domain': 'youtube.video', 'reason': 'invalidTitle', 'location': 'body.snippet.title', 'locationType': 'other'}]"> (retrying in 15s)
+2025-09-28 23:37:57,451 [ERROR] Upload failed for the_day_i_decided_to_help_at_the_local_shelter_cha_final.mp4: Upload failed after retries for /home/os1/ytsys/final_videos/the_day_i_decided_to_help_at_the_local_shelter_cha_final.mp4
+2025-09-28 23:40:43,998 [INFO] Scanning META_DIR at /home/os1/ytsys/meta
+2025-09-28 23:40:59,920 [ERROR] Upload failed for an_unexpected_compliment_from_my_child_taught_me_t_final.mp4: tuple index out of range
+2025-09-28 23:41:22,145 [ERROR] Upload failed for during_a_storm_a_stranger_s_words_reminded_me_of_h_final.mp4: tuple index out of range
+2025-09-28 23:41:52,671 [ERROR] Upload failed for my_family_s_old_tradition_of_storytelling_helped_m_final.mp4: tuple index out of range
+2025-09-28 23:42:02,082 [ERROR] Upload failed for the_day_i_decided_to_help_at_the_local_shelter_cha_final.mp4: tuple index out of range
+2025-09-28 23:42:10,321 [ERROR] Upload failed for the_kindness_of_a_neighbor_inspired_me_to_start_a_final.mp4: tuple index out of range
+2025-09-28 23:42:10,990 [WARNING] Upload attempt 1 failed for /home/os1/ytsys/final_videos/the_letters_from_my_pen_pal_taught_me_the_value_of_final.mp4: <HttpError 400 when requesting None returned "The user has exceeded the number of videos they may upload.". Details: "[{'message': 'The user has exceeded the number of videos they may upload.', 'domain': 'youtube.video', 'reason': 'uploadLimitExceeded'}]"> (retrying in 5s)
+2025-09-28 23:42:16,535 [WARNING] Upload attempt 2 failed for /home/os1/ytsys/final_videos/the_letters_from_my_pen_pal_taught_me_the_value_of_final.mp4: <HttpError 400 when requesting None returned "The user has exceeded the number of videos they may upload.". Details: "[{'message': 'The user has exceeded the number of videos they may upload.', 'domain': 'youtube.video', 'reason': 'uploadLimitExceeded'}]"> (retrying in 10s)
+2025-09-28 23:42:27,565 [WARNING] Upload attempt 3 failed for /home/os1/ytsys/final_videos/the_letters_from_my_pen_pal_taught_me_the_value_of_final.mp4: <HttpError 400 when requesting None returned "The user has exceeded the number of videos they may upload.". Details: "[{'message': 'The user has exceeded the number of videos they may upload.', 'domain': 'youtube.video', 'reason': 'uploadLimitExceeded'}]"> (retrying in 15s)
+2025-09-28 23:42:42,566 [ERROR] Upload failed for the_letters_from_my_pen_pal_taught_me_the_value_of_final.mp4: Upload failed after retries for /home/os1/ytsys/final_videos/the_letters_from_my_pen_pal_taught_me_the_value_of_final.mp4
+2025-09-28 23:42:54,142 [ERROR] Upload failed for the_old_photo_album_showed_me_the_true_meaning_of_final.mp4: tuple index out of range
+2025-09-28 23:42:54,807 [WARNING] Upload attempt 1 failed for /home/os1/ytsys/final_videos/the_school_project_on_family_history_connected_me_final.mp4: <HttpError 400 when requesting None returned "The user has exceeded the number of videos they may upload.". Details: "[{'message': 'The user has exceeded the number of videos they may upload.', 'domain': 'youtube.video', 'reason': 'uploadLimitExceeded'}]"> (retrying in 5s)
+2025-09-28 23:43:00,308 [WARNING] Upload attempt 2 failed for /home/os1/ytsys/final_videos/the_school_project_on_family_history_connected_me_final.mp4: <HttpError 400 when requesting None returned "The user has exceeded the number of videos they may upload.". Details: "[{'message': 'The user has exceeded the number of videos they may upload.', 'domain': 'youtube.video', 'reason': 'uploadLimitExceeded'}]"> (retrying in 10s)
+2025-09-28 23:43:10,887 [WARNING] Upload attempt 3 failed for /home/os1/ytsys/final_videos/the_school_project_on_family_history_connected_me_final.mp4: <HttpError 400 when requesting None returned "The user has exceeded the number of videos they may upload.". Details: "[{'message': 'The user has exceeded the number of videos they may upload.', 'domain': 'youtube.video', 'reason': 'uploadLimitExceeded'}]"> (retrying in 15s)
+2025-09-28 23:43:25,888 [ERROR] Upload failed for the_school_project_on_family_history_connected_me_final.mp4: Upload failed after retries for /home/os1/ytsys/final_videos/the_school_project_on_family_history_connected_me_final.mp4
+2025-09-28 23:43:26,461 [WARNING] Upload attempt 1 failed for /home/os1/ytsys/final_videos/the_time_i_volunteered_at_a_local_soup_kitchen_ope_final.mp4: <HttpError 400 when requesting None returned "The user has exceeded the number of videos they may upload.". Details: "[{'message': 'The user has exceeded the number of videos they may upload.', 'domain': 'youtube.video', 'reason': 'uploadLimitExceeded'}]"> (retrying in 5s)
+2025-09-28 23:43:31,931 [WARNING] Upload attempt 2 failed for /home/os1/ytsys/final_videos/the_time_i_volunteered_at_a_local_soup_kitchen_ope_final.mp4: <HttpError 400 when requesting None returned "The user has exceeded the number of videos they may upload.". Details: "[{'message': 'The user has exceeded the number of videos they may upload.', 'domain': 'youtube.video', 'reason': 'uploadLimitExceeded'}]"> (retrying in 10s)
+2025-09-28 23:43:42,990 [WARNING] Upload attempt 3 failed for /home/os1/ytsys/final_videos/the_time_i_volunteered_at_a_local_soup_kitchen_ope_final.mp4: <HttpError 400 when requesting None returned "The user has exceeded the number of videos they may upload.". Details: "[{'message': 'The user has exceeded the number of videos they may upload.', 'domain': 'youtube.video', 'reason': 'uploadLimitExceeded'}]"> (retrying in 15s)
+2025-09-28 23:43:57,991 [ERROR] Upload failed for the_time_i_volunteered_at_a_local_soup_kitchen_ope_final.mp4: Upload failed after retries for /home/os1/ytsys/final_videos/the_time_i_volunteered_at_a_local_soup_kitchen_ope_final.mp4
+2025-09-28 23:58:19,548 [INFO] Scanning META_DIR at /home/os1/ytsys/meta
+2025-09-28 23:58:19,623 [INFO] Skipping already-uploaded: an_unexpected_compliment_from_my_child_taught_me_t_final.mp4
+2025-09-28 23:58:19,627 [INFO] Skipping already-uploaded: during_a_storm_a_stranger_s_words_reminded_me_of_h_final.mp4
+2025-09-28 23:58:19,630 [INFO] Skipping already-uploaded: my_family_s_old_tradition_of_storytelling_helped_m_final.mp4
+2025-09-28 23:58:19,632 [INFO] Skipping already-uploaded: the_day_i_decided_to_help_at_the_local_shelter_cha_final.mp4
+2025-09-28 23:58:19,634 [INFO] Skipping already-uploaded: the_kindness_of_a_neighbor_inspired_me_to_start_a_final.mp4
+2025-09-28 23:58:21,152 [WARNING] YouTube error (uploadLimitExceeded) on attempt 1 for /home/os1/ytsys/final_videos/the_letters_from_my_pen_pal_taught_me_the_value_of_final.mp4
+2025-09-28 23:58:21,153 [ERROR] Upload failed for the_letters_from_my_pen_pal_taught_me_the_value_of_final.mp4: uploadLimitExceeded
+2025-09-28 23:58:21,153 [ERROR] Hit YouTube daily upload limit. Stopping further uploads for now.
+2025-09-28 23:58:40,598 [INFO] Scanning META_DIR at /home/os1/ytsys/meta
+2025-09-28 23:58:40,630 [INFO] Skipping already-uploaded: an_unexpected_compliment_from_my_child_taught_me_t_final.mp4
+2025-09-28 23:58:40,630 [INFO] Skipping already-uploaded: during_a_storm_a_stranger_s_words_reminded_me_of_h_final.mp4
+2025-09-28 23:58:40,631 [INFO] Skipping already-uploaded: my_family_s_old_tradition_of_storytelling_helped_m_final.mp4
+2025-09-28 23:58:40,632 [INFO] Skipping already-uploaded: the_day_i_decided_to_help_at_the_local_shelter_cha_final.mp4
+2025-09-28 23:58:40,634 [INFO] Skipping already-uploaded: the_kindness_of_a_neighbor_inspired_me_to_start_a_final.mp4
+2025-09-28 23:58:41,473 [WARNING] YouTube error (uploadLimitExceeded) on attempt 1 for /home/os1/ytsys/final_videos/the_letters_from_my_pen_pal_taught_me_the_value_of_final.mp4
+2025-09-28 23:58:41,474 [ERROR] Upload failed for the_letters_from_my_pen_pal_taught_me_the_value_of_final.mp4: uploadLimitExceeded
+2025-09-28 23:58:41,474 [ERROR] Hit YouTube daily upload limit. Stopping further uploads for now.
+2025-09-29 19:26:28,581 [INFO] Scanning META_DIR at /home/os1/ytsys/meta
+2025-09-29 19:26:28,584 [INFO] No metadata JSONs to upload.
+2025-09-29 19:27:04,676 [INFO] Scanning META_DIR at /home/os1/ytsys/meta
+2025-09-29 19:27:06,250 [WARNING] YouTube error (uploadLimitExceeded) on attempt 1 for /home/os1/ytsys/final_videos/as_the_last_of_our_savings_disappeared_hope_became_final.mp4
+2025-09-29 19:27:06,251 [ERROR] Upload failed for as_the_last_of_our_savings_disappeared_hope_became_final.mp4: uploadLimitExceeded
+2025-09-29 19:27:06,251 [ERROR] Hit YouTube daily upload limit. Stopping further uploads for now.
+2025-09-30 10:24:30,712 [INFO] Scanning META_DIR at /home/os1/ytsys/meta
+2025-09-30 10:24:40,827 [ERROR] YouTube auth failed: HTTPSConnectionPool(host='oauth2.googleapis.com', port=443): Max retries exceeded with url: /token (Caused by NameResolutionError("<urllib3.connection.HTTPSConnection object at 0x7e66fb1bfa40>: Failed to resolve 'oauth2.googleapis.com' ([Errno -3] Temporary failure in name resolution)"))
+2025-09-30 17:09:11,808 [INFO] Scanning META_DIR at /home/os1/ytsys/meta
+2025-09-30 17:09:57,713 [ERROR] Upload failed for as_the_last_of_our_savings_disappeared_hope_became_final.mp4: Upload failed after retries for /home/os1/ytsys/final_videos/as_the_last_of_our_savings_disappeared_hope_became_final.mp4: [Errno 101] Network is unreachable
+2025-09-30 17:10:19,403 [INFO] Scanning META_DIR at /home/os1/ytsys/meta
+2025-09-30 17:10:52,761 [ERROR] Upload failed for as_the_last_of_our_savings_disappeared_hope_became_final.mp4: Upload failed after retries for /home/os1/ytsys/final_videos/as_the_last_of_our_savings_disappeared_hope_became_final.mp4: [Errno 101] Network is unreachable
+2025-09-30 17:11:26,942 [ERROR] Upload failed for when_i_lost_my_job_i_found_a_new_way_to_measure_my_final.mp4: Upload failed after retries for /home/os1/ytsys/final_videos/when_i_lost_my_job_i_found_a_new_way_to_measure_my_final.mp4: [Errno 101] Network is unreachable
+2025-09-30 18:57:59,649 [INFO] Scanning META_DIR at /home/os1/ytsys/meta
+2025-09-30 18:58:23,116 [INFO] ✅ Uploaded as_the_last_of_our_savings_disappeared_hope_became_final.mp4 → GSk88_uec78 (scheduled 2025-09-30 13:58:02.427739+00:00)
+2025-09-30 18:58:23,124 [INFO] 🗑 Deleted video: as_the_last_of_our_savings_disappeared_hope_became_final.mp4
+2025-09-30 18:58:23,129 [INFO] 🗑 Deleted audio: as_the_last_of_our_savings_disappeared_hope_became_fast.mp3
+2025-09-30 18:58:23,130 [INFO] 🗑 Deleted audio: as_the_last_of_our_savings_disappeared_hope_became.mp3
+2025-09-30 18:58:41,106 [INFO] ✅ Uploaded when_i_lost_my_job_i_found_a_new_way_to_measure_my_final.mp4 → axgy97aNawY (scheduled 2025-09-30 15:58:23.437549+00:00)
+2025-09-30 18:58:41,114 [INFO] 🗑 Deleted video: when_i_lost_my_job_i_found_a_new_way_to_measure_my_final.mp4
+2025-09-30 18:58:41,118 [INFO] 🗑 Deleted audio: when_i_lost_my_job_i_found_a_new_way_to_measure_my_fast.mp3
+2025-09-30 18:58:41,119 [INFO] 🗑 Deleted audio: when_i_lost_my_job_i_found_a_new_way_to_measure_my.mp3
+2025-09-30 18:58:59,182 [INFO] ✅ Uploaded each_empty_plate_at_dinner_reminded_me_of_the_life_final.mp4 → M_phsqwO00I (scheduled 2025-09-30 17:58:41.266052+00:00)
+2025-09-30 18:58:59,187 [INFO] 🗑 Deleted video: each_empty_plate_at_dinner_reminded_me_of_the_life_final.mp4
+2025-09-30 18:58:59,188 [INFO] 🗑 Deleted audio: each_empty_plate_at_dinner_reminded_me_of_the_life.mp3
+2025-09-30 18:58:59,189 [INFO] 🗑 Deleted audio: each_empty_plate_at_dinner_reminded_me_of_the_life_fast.mp3
+2025-09-30 18:59:19,915 [INFO] ✅ Uploaded in_the_ashes_of_my_dreams_i_found_a_fire_i_never_k_final.mp4 → T8JJAS81blk (scheduled 2025-09-30 19:58:59.351005+00:00)
+2025-09-30 18:59:19,929 [INFO] 🗑 Deleted video: in_the_ashes_of_my_dreams_i_found_a_fire_i_never_k_final.mp4
+2025-09-30 18:59:19,931 [INFO] 🗑 Deleted audio: in_the_ashes_of_my_dreams_i_found_a_fire_i_never_k.mp3
+2025-09-30 18:59:19,931 [INFO] 🗑 Deleted audio: in_the_ashes_of_my_dreams_i_found_a_fire_i_never_k_fast.mp3
+2025-09-30 18:59:42,420 [INFO] ✅ Uploaded my_mother_s_passing_taught_me_that_love_doesn_t_fa_final.mp4 → cfXti0l06IA (scheduled 2025-09-30 21:59:20.060904+00:00)
+2025-09-30 18:59:42,444 [INFO] 🗑 Deleted video: my_mother_s_passing_taught_me_that_love_doesn_t_fa_final.mp4
+2025-09-30 18:59:42,450 [INFO] 🗑 Deleted audio: my_mother_s_passing_taught_me_that_love_doesn_t_fa.mp3
+2025-09-30 18:59:42,451 [INFO] 🗑 Deleted audio: my_mother_s_passing_taught_me_that_love_doesn_t_fa_fast.mp3
+2025-09-30 19:00:02,264 [INFO] ✅ Uploaded the_betrayal_of_a_friend_left_scars_but_it_also_ta_final.mp4 → t_qX7Rk16mM (scheduled 2025-09-30 23:59:42.604880+00:00)
+2025-09-30 19:00:02,286 [INFO] 🗑 Deleted video: the_betrayal_of_a_friend_left_scars_but_it_also_ta_final.mp4
+2025-09-30 19:00:02,290 [INFO] 🗑 Deleted audio: the_betrayal_of_a_friend_left_scars_but_it_also_ta_fast.mp3
+2025-09-30 19:00:02,291 [INFO] 🗑 Deleted audio: the_betrayal_of_a_friend_left_scars_but_it_also_ta.mp3
+2025-09-30 19:00:30,541 [INFO] ✅ Uploaded the_day_my_husband_walked_away_i_discovered_the_st_final.mp4 → xWYwevcRGjo (scheduled 2025-10-01 02:00:02.412920+00:00)
+2025-09-30 19:00:30,558 [INFO] 🗑 Deleted video: the_day_my_husband_walked_away_i_discovered_the_st_final.mp4
+2025-09-30 19:00:30,560 [INFO] 🗑 Deleted audio: the_day_my_husband_walked_away_i_discovered_the_st_fast.mp3
+2025-09-30 19:00:30,561 [INFO] 🗑 Deleted audio: the_day_my_husband_walked_away_i_discovered_the_st.mp3
+2025-09-30 19:00:54,134 [INFO] ✅ Uploaded the_moment_i_realized_my_silence_spoke_louder_than_final.mp4 → VEdFx7xJDHc (scheduled 2025-10-01 04:00:30.792582+00:00)
+2025-09-30 19:00:54,154 [INFO] 🗑 Deleted video: the_moment_i_realized_my_silence_spoke_louder_than_final.mp4
+2025-09-30 19:00:54,159 [INFO] 🗑 Deleted audio: the_moment_i_realized_my_silence_spoke_louder_than_fast.mp3
+2025-09-30 19:00:54,159 [INFO] 🗑 Deleted audio: the_moment_i_realized_my_silence_spoke_louder_than.mp3
+2025-09-30 19:01:18,154 [INFO] ✅ Uploaded they_called_me_a_failure_but_i_learned_to_define_s_final.mp4 → e02oRpohxJw (scheduled 2025-10-01 06:00:54.281069+00:00)
+2025-09-30 19:01:18,171 [INFO] 🗑 Deleted video: they_called_me_a_failure_but_i_learned_to_define_s_final.mp4
+2025-09-30 19:01:18,175 [INFO] 🗑 Deleted audio: they_called_me_a_failure_but_i_learned_to_define_s.mp3
+2025-09-30 19:01:18,176 [INFO] 🗑 Deleted audio: they_called_me_a_failure_but_i_learned_to_define_s_fast.mp3
+2025-09-30 19:01:18,880 [WARNING] YouTube error (uploadLimitExceeded) on attempt 1 for /home/os1/ytsys/final_videos/watching_my_children_cry_from_hunger_was_a_pain_i_final.mp4
+2025-09-30 19:01:18,881 [ERROR] Upload failed for watching_my_children_cry_from_hunger_was_a_pain_i_final.mp4: uploadLimitExceeded
+2025-09-30 19:01:18,881 [ERROR] Hit YouTube daily upload limit. Stopping further uploads for now.
+2025-09-30 19:01:19,824 [INFO] Scanning META_DIR at /home/os1/ytsys/meta
+2025-09-30 19:01:19,850 [WARNING] Could not resolve video for 1.json (topic=As The Last Of Our Savings Disappeared Hope Became)
+2025-09-30 19:01:19,851 [WARNING] Could not resolve video for 10.json (topic=When I Lost My Job I Found A New Way To Measure My)
+2025-09-30 19:01:19,851 [WARNING] Could not resolve video for 2.json (topic=Each Empty Plate At Dinner Reminded Me Of The Life)
+2025-09-30 19:01:19,852 [WARNING] Could not resolve video for 3.json (topic=In The Ashes Of My Dreams I Found A Fire I Never K)
+2025-09-30 19:01:19,852 [WARNING] Could not resolve video for 4.json (topic=My Mother S Passing Taught Me That Love Doesn T Fa)
+2025-09-30 19:01:19,853 [WARNING] Could not resolve video for 5.json (topic=The Betrayal Of A Friend Left Scars But It Also Ta)
+2025-09-30 19:01:19,853 [WARNING] Could not resolve video for 6.json (topic=The Day My Husband Walked Away I Discovered The St)
+2025-09-30 19:01:19,853 [WARNING] Could not resolve video for 7.json (topic=The Moment I Realized My Silence Spoke Louder Than)
+2025-09-30 19:01:19,854 [WARNING] Could not resolve video for 8.json (topic=They Called Me A Failure But I Learned To Define S)
+2025-09-30 19:01:20,801 [WARNING] YouTube error (uploadLimitExceeded) on attempt 1 for /home/os1/ytsys/final_videos/watching_my_children_cry_from_hunger_was_a_pain_i_final.mp4
+2025-09-30 19:01:20,801 [ERROR] Upload failed for watching_my_children_cry_from_hunger_was_a_pain_i_final.mp4: uploadLimitExceeded
+2025-09-30 19:01:20,802 [ERROR] Hit YouTube daily upload limit. Stopping further uploads for now.
+2025-10-01 09:59:56,892 [INFO] Scanning META_DIR at /home/os1/ytsys_shrt/meta
+2025-10-01 10:00:00,521 [WARNING] YouTube error (uploadLimitExceeded) on attempt 1 for /home/os1/ytsys_shrt/final_videos/divorce_stripped_my_identity_but_it_also_gave_me_a_final.mp4
+2025-10-01 10:00:00,522 [ERROR] Upload failed for divorce_stripped_my_identity_but_it_also_gave_me_a_final.mp4: uploadLimitExceeded
+2025-10-01 10:00:00,522 [ERROR] Hit YouTube daily upload limit. Stopping further uploads for now.
+2025-10-01 10:00:29,237 [INFO] Scanning META_DIR at /home/os1/ytsys_shrt/meta
+2025-10-01 10:00:32,585 [WARNING] YouTube error (uploadLimitExceeded) on attempt 1 for /home/os1/ytsys_shrt/final_videos/divorce_stripped_my_identity_but_it_also_gave_me_a_final.mp4
+2025-10-01 10:00:32,586 [ERROR] Upload failed for divorce_stripped_my_identity_but_it_also_gave_me_a_final.mp4: uploadLimitExceeded
+2025-10-01 10:00:32,587 [ERROR] Hit YouTube daily upload limit. Stopping further uploads for now.
+2025-10-02 13:27:35,686 [INFO] Scanning META_DIR at /home/os1/ytsys_shrt/meta
+2025-10-02 13:28:02,393 [INFO] ✅ Uploaded divorce_stripped_my_identity_but_it_also_gave_me_a_final.mp4 → zD8NNwpvZyc (scheduled 2025-10-02 08:27:37.872687+00:00)
+2025-10-02 13:28:02,406 [INFO] 🗑 Deleted video: divorce_stripped_my_identity_but_it_also_gave_me_a_final.mp4
+2025-10-02 13:28:02,411 [INFO] 🗑 Deleted audio: divorce_stripped_my_identity_but_it_also_gave_me_a_fast.mp3
+2025-10-02 13:28:02,412 [INFO] 🗑 Deleted audio: divorce_stripped_my_identity_but_it_also_gave_me_a.mp3
+2025-10-02 13:28:25,554 [INFO] ✅ Uploaded watching_my_children_cry_from_hunger_was_a_pain_i_final.mp4 → h60lt2naO6w (scheduled 2025-10-02 10:28:02.571542+00:00)
+2025-10-02 13:28:25,601 [INFO] 🗑 Deleted video: watching_my_children_cry_from_hunger_was_a_pain_i_final.mp4
+2025-10-02 13:28:25,623 [INFO] 🗑 Deleted audio: watching_my_children_cry_from_hunger_was_a_pain_i__fast.mp3
+2025-10-02 13:28:25,632 [INFO] 🗑 Deleted audio: watching_my_children_cry_from_hunger_was_a_pain_i_.mp3
+2025-10-02 13:28:54,601 [INFO] ✅ Uploaded when_i_was_accused_of_something_i_didn_t_do_i_lear_final.mp4 → FaZ6Gs0y_rA (scheduled 2025-10-02 12:28:25.778571+00:00)
+2025-10-02 13:28:54,632 [INFO] 🗑 Deleted video: when_i_was_accused_of_something_i_didn_t_do_i_lear_final.mp4
+2025-10-02 13:28:54,642 [INFO] 🗑 Deleted audio: when_i_was_accused_of_something_i_didn_t_do_i_lear_fast.mp3
+2025-10-02 13:28:54,644 [INFO] 🗑 Deleted audio: when_i_was_accused_of_something_i_didn_t_do_i_lear.mp3
+2025-10-02 13:29:11,888 [INFO] ✅ Uploaded even_in_the_depths_of_despair_i_held_onto_my_digni_final.mp4 → a_tQiO79Yvo (scheduled 2025-10-02 14:28:54.874231+00:00)
+2025-10-02 13:29:11,912 [INFO] 🗑 Deleted video: even_in_the_depths_of_despair_i_held_onto_my_digni_final.mp4
+2025-10-02 13:29:11,924 [INFO] 🗑 Deleted audio: even_in_the_depths_of_despair_i_held_onto_my_digni_fast.mp3
+2025-10-02 13:29:11,928 [INFO] 🗑 Deleted audio: even_in_the_depths_of_despair_i_held_onto_my_digni.mp3
+2025-10-02 13:29:32,485 [INFO] ✅ Uploaded every_time_i_put_my_children_to_bed_hungry_i_vowed_final.mp4 → jpOLCYB-Aq4 (scheduled 2025-10-02 16:29:12.215303+00:00)
+2025-10-02 13:29:32,490 [INFO] 🗑 Deleted video: every_time_i_put_my_children_to_bed_hungry_i_vowed_final.mp4
+2025-10-02 13:29:32,492 [INFO] 🗑 Deleted audio: every_time_i_put_my_children_to_bed_hungry_i_vowed.mp3
+2025-10-02 13:29:32,492 [INFO] 🗑 Deleted audio: every_time_i_put_my_children_to_bed_hungry_i_vowed_fast.mp3
+2025-10-02 13:29:52,198 [INFO] ✅ Uploaded facing_my_fears_of_failure_became_the_first_step_t_final.mp4 → gtTOvhEnVnw (scheduled 2025-10-02 18:29:32.612621+00:00)
+2025-10-02 13:29:52,216 [INFO] 🗑 Deleted video: facing_my_fears_of_failure_became_the_first_step_t_final.mp4
+2025-10-02 13:29:52,223 [INFO] 🗑 Deleted audio: facing_my_fears_of_failure_became_the_first_step_t.mp3
+2025-10-02 13:29:52,224 [INFO] 🗑 Deleted audio: facing_my_fears_of_failure_became_the_first_step_t_fast.mp3
+2025-10-02 13:30:15,964 [INFO] ✅ Uploaded in_the_silence_of_my_empty_home_i_learned_to_fill_final.mp4 → B2MXEAuVYCU (scheduled 2025-10-02 20:29:52.357071+00:00)
+2025-10-02 13:30:15,982 [INFO] 🗑 Deleted video: in_the_silence_of_my_empty_home_i_learned_to_fill_final.mp4
+2025-10-02 13:30:15,988 [INFO] 🗑 Deleted audio: in_the_silence_of_my_empty_home_i_learned_to_fill__fast.mp3
+2025-10-02 13:30:15,989 [INFO] 🗑 Deleted audio: in_the_silence_of_my_empty_home_i_learned_to_fill_.mp3
+2025-10-02 13:30:34,241 [INFO] ✅ Uploaded survival_wasn_t_just_about_living_it_was_about_thr_final.mp4 → e_L_ABish3s (scheduled 2025-10-02 22:30:16.153836+00:00)
+2025-10-02 13:30:34,261 [INFO] 🗑 Deleted video: survival_wasn_t_just_about_living_it_was_about_thr_final.mp4
+2025-10-02 13:30:34,268 [INFO] 🗑 Deleted audio: survival_wasn_t_just_about_living_it_was_about_thr_fast.mp3
+2025-10-02 13:30:34,272 [INFO] 🗑 Deleted audio: survival_wasn_t_just_about_living_it_was_about_thr.mp3
+2025-10-02 13:30:54,893 [INFO] ✅ Uploaded the_day_i_chose_to_forgive_was_the_day_i_finally_s_final.mp4 → iG9J8UbKuTk (scheduled 2025-10-03 00:30:34.539453+00:00)
+2025-10-02 13:30:54,913 [INFO] 🗑 Deleted video: the_day_i_chose_to_forgive_was_the_day_i_finally_s_final.mp4
+2025-10-02 13:31:14,259 [INFO] ✅ Uploaded the_weight_of_my_mother_s_expectations_felt_heavy_final.mp4 → XRvP-xLBJ4c (scheduled 2025-10-03 02:30:55.058033+00:00)
+2025-10-02 13:31:14,276 [INFO] 🗑 Deleted video: the_weight_of_my_mother_s_expectations_felt_heavy_final.mp4
+2025-10-02 13:31:14,282 [INFO] 🗑 Deleted audio: the_weight_of_my_mother_s_expectations_felt_heavy__fast.mp3
+2025-10-02 13:31:14,282 [INFO] 🗑 Deleted audio: the_weight_of_my_mother_s_expectations_felt_heavy_.mp3
+2025-10-02 13:31:14,852 [WARNING] YouTube error (uploadLimitExceeded) on attempt 1 for /home/os1/ytsys_shrt/final_videos/they_said_i_was_weak_for_crying_but_i_learned_that_final.mp4
+2025-10-02 13:31:14,852 [ERROR] Upload failed for they_said_i_was_weak_for_crying_but_i_learned_that_final.mp4: uploadLimitExceeded
+2025-10-02 13:31:14,853 [ERROR] Hit YouTube daily upload limit. Stopping further uploads for now.
+2025-10-03 20:32:24,897 [INFO] Scanning META_DIR at /home/os1/ytsys_shrt/meta
+2025-10-03 20:32:26,673 [WARNING] Could not resolve video for 1.json (topic=Divorce Stripped My Identity But It Also Gave Me A)
+2025-10-03 20:32:26,676 [WARNING] Could not resolve video for 10.json (topic=Watching My Children Cry From Hunger Was A Pain I)
+2025-10-03 20:32:26,679 [WARNING] Could not resolve video for 11.json (topic=When I Was Accused Of Something I Didn T Do I Lear)
+2025-10-03 20:32:26,683 [WARNING] Could not resolve video for 12.json (topic=Divorce stripped my identity, but it also gave me a chance to rediscover myself.)
+2025-10-03 20:32:26,686 [WARNING] Could not resolve video for 13.json (topic=The weight of my mother’s expectations felt heavy, but I chose to rewrite my story.)
+2025-10-03 20:32:26,698 [WARNING] Could not resolve video for 14.json (topic=When I was accused of something I didn't do, I learned that truth is a slow burn.)
+2025-10-03 20:32:26,700 [WARNING] Could not resolve video for 15.json (topic=Facing my fears of failure became the first step toward my greatest triumph.)
+2025-10-03 20:32:26,705 [WARNING] Could not resolve video for 16.json (topic=Even in the depths of despair, I held onto my dignity like a lifeline.)
+2025-10-03 20:32:26,716 [WARNING] Could not resolve video for 17.json (topic=Survival wasn’t just about living; it was about thriving despite the odds.)
+2025-10-03 20:33:04,709 [INFO] Scanning META_DIR at /home/os1/ytsys_shrt/meta
+2025-10-03 20:33:04,748 [WARNING] Could not resolve video for 1.json (topic=Divorce Stripped My Identity But It Also Gave Me A)
+2025-10-03 20:33:04,749 [WARNING] Could not resolve video for 10.json (topic=Watching My Children Cry From Hunger Was A Pain I)
+2025-10-03 20:33:04,750 [WARNING] Could not resolve video for 11.json (topic=When I Was Accused Of Something I Didn T Do I Lear)
+2025-10-03 20:33:04,751 [WARNING] Could not resolve video for 12.json (topic=Divorce stripped my identity, but it also gave me a chance to rediscover myself.)
+2025-10-03 20:33:04,752 [WARNING] Could not resolve video for 13.json (topic=The weight of my mother’s expectations felt heavy, but I chose to rewrite my story.)
+2025-10-03 20:33:04,753 [WARNING] Could not resolve video for 14.json (topic=When I was accused of something I didn't do, I learned that truth is a slow burn.)
+2025-10-03 20:33:04,754 [WARNING] Could not resolve video for 15.json (topic=Facing my fears of failure became the first step toward my greatest triumph.)
+2025-10-03 20:33:04,755 [WARNING] Could not resolve video for 16.json (topic=Even in the depths of despair, I held onto my dignity like a lifeline.)
+2025-10-03 20:33:04,756 [WARNING] Could not resolve video for 17.json (topic=Survival wasn’t just about living; it was about thriving despite the odds.)
+2025-10-03 20:34:38,407 [INFO] Scanning META_DIR at /home/os1/ytsys_shrt/meta
+2025-10-03 20:34:38,441 [WARNING] Could not resolve video for 12.json (topic=Divorce stripped my identity, but it also gave me a chance to rediscover myself.)
+2025-10-03 20:34:38,443 [WARNING] Could not resolve video for 13.json (topic=The weight of my mother’s expectations felt heavy, but I chose to rewrite my story.)
+2025-10-03 20:34:38,444 [WARNING] Could not resolve video for 14.json (topic=When I was accused of something I didn't do, I learned that truth is a slow burn.)
+2025-10-03 20:34:38,446 [WARNING] Could not resolve video for 15.json (topic=Facing my fears of failure became the first step toward my greatest triumph.)
+2025-10-03 20:34:38,449 [WARNING] Could not resolve video for 16.json (topic=Even in the depths of despair, I held onto my dignity like a lifeline.)
+2025-10-03 20:34:38,450 [WARNING] Could not resolve video for 17.json (topic=Survival wasn’t just about living; it was about thriving despite the odds.)
+2025-10-03 21:05:21,725 [INFO] Scanning META_DIR at /home/os1/ytsys_shrt/meta
+2025-10-03 21:05:21,780 [WARNING] Could not resolve video for 12.json (topic=Divorce stripped my identity, but it also gave me a chance to rediscover myself.)
+2025-10-03 21:05:21,784 [WARNING] Could not resolve video for 13.json (topic=The weight of my mother’s expectations felt heavy, but I chose to rewrite my story.)
+2025-10-03 21:05:21,785 [WARNING] Could not resolve video for 14.json (topic=When I was accused of something I didn't do, I learned that truth is a slow burn.)
+2025-10-03 21:05:21,787 [WARNING] Could not resolve video for 15.json (topic=Facing my fears of failure became the first step toward my greatest triumph.)
+2025-10-03 21:05:21,788 [WARNING] Could not resolve video for 16.json (topic=Even in the depths of despair, I held onto my dignity like a lifeline.)
+2025-10-03 21:05:21,790 [WARNING] Could not resolve video for 17.json (topic=Survival wasn’t just about living; it was about thriving despite the odds.)
+2025-10-03 21:05:21,792 [WARNING] Could not resolve video for 18.json (topic=They said I was weak for crying, but I learned that vulnerability is a strength.)
+2025-10-03 21:05:21,793 [WARNING] Could not resolve video for 19.json (topic=The day I chose to forgive was the day I finally set myself free.)
+2025-10-03 21:05:21,796 [WARNING] Could not resolve video for 20.json (topic=Every time I put my children to bed hungry, I vowed to change our fate.)
+2025-10-03 21:09:44,458 [INFO] ✅ Uploaded the_ache_of_rejection_taught_me_the_beauty_of_self_final.mp4 → LVcRkqMkK7Y (scheduled 2025-10-04 10:05:21.979089+00:00)
+2025-10-03 21:09:44,478 [INFO] 🗑 Deleted video: the_ache_of_rejection_taught_me_the_beauty_of_self_final.mp4
+2025-10-03 21:09:44,483 [INFO] 🗑 Deleted audio: the_ache_of_rejection_taught_me_the_beauty_of_self_fast.mp3
+2025-10-03 21:09:44,484 [INFO] 🗑 Deleted audio: the_ache_of_rejection_taught_me_the_beauty_of_self.mp3
+2025-10-03 21:14:23,731 [INFO] ✅ Uploaded when_the_world_turned_its_back_on_me_i_discovered_final.mp4 → lvIYwzm3GTU (scheduled 2025-10-04 12:09:44.629447+00:00)
+2025-10-03 21:14:23,756 [INFO] 🗑 Deleted video: when_the_world_turned_its_back_on_me_i_discovered_final.mp4
+2025-10-03 21:14:23,760 [INFO] 🗑 Deleted audio: when_the_world_turned_its_back_on_me_i_discovered__fast.mp3
+2025-10-03 21:14:23,763 [INFO] 🗑 Deleted audio: when_the_world_turned_its_back_on_me_i_discovered_.mp3
+2025-10-03 21:18:31,086 [INFO] ✅ Uploaded my_father_s_absence_felt_like_a_void_but_it_also_s_final.mp4 → RGXasPW8jac (scheduled 2025-10-04 14:14:23.883999+00:00)
+2025-10-03 21:18:31,111 [INFO] 🗑 Deleted video: my_father_s_absence_felt_like_a_void_but_it_also_s_final.mp4
+2025-10-03 21:18:31,126 [INFO] 🗑 Deleted audio: my_father_s_absence_felt_like_a_void_but_it_also_s_fast.mp3
+2025-10-03 21:18:31,129 [INFO] 🗑 Deleted audio: my_father_s_absence_felt_like_a_void_but_it_also_s.mp3
+2025-10-03 21:22:00,186 [INFO] ✅ Uploaded being_labeled_a_single_parent_taught_me_the_meanin_final.mp4 → 1LPdTMzFS_c (scheduled 2025-10-04 16:18:32.230346+00:00)
+2025-10-03 21:22:00,200 [INFO] 🗑 Deleted video: being_labeled_a_single_parent_taught_me_the_meanin_final.mp4
+2025-10-03 21:22:00,202 [INFO] 🗑 Deleted audio: being_labeled_a_single_parent_taught_me_the_meanin_fast.mp3
+2025-10-03 21:22:00,204 [INFO] 🗑 Deleted audio: being_labeled_a_single_parent_taught_me_the_meanin.mp3
+2025-10-03 21:22:00,206 [WARNING] Could not resolve video for 25.json (topic=Each small act of kindness I received felt like a lifeline in my darkest hours.)
+2025-10-03 21:22:00,210 [WARNING] Could not resolve video for 26.json (topic=The moment I let go of the past was the moment I started to heal.)
+2025-10-03 21:22:00,214 [WARNING] Could not resolve video for 27.json (topic=Facing eviction taught me that home is where your heart finds peace, not possessions.)
+2025-10-03 21:22:00,216 [WARNING] Could not resolve video for 28.json (topic=Every rejection letter became a stepping stone to my true calling.)
+2025-10-03 21:25:04,309 [INFO] ✅ Uploaded the_scars_of_my_childhood_taught_me_to_embrace_my_final.mp4 → ZgsmiyjuXwc (scheduled 2025-10-05 02:22:00.346747+00:00)
+2025-10-03 21:25:04,323 [INFO] 🗑 Deleted video: the_scars_of_my_childhood_taught_me_to_embrace_my_final.mp4
+2025-10-03 21:25:04,327 [INFO] 🗑 Deleted audio: the_scars_of_my_childhood_taught_me_to_embrace_my__fast.mp3
+2025-10-03 21:25:04,329 [INFO] 🗑 Deleted audio: the_scars_of_my_childhood_taught_me_to_embrace_my_.mp3
+2025-10-03 21:25:04,334 [WARNING] Could not resolve video for 30.json (topic=In the echoes of my lonely nights, I found the strength to rise again.)
+2025-10-03 21:25:04,339 [WARNING] Could not resolve video for 9.json (topic=As the last of our savings disappeared, hope became my only currency.)
+2025-10-03 22:01:09,649 [INFO] Scanning META_DIR at /home/os1/ytsys_shrt/meta
+2025-10-03 22:01:11,134 [WARNING] Could not resolve video for 12.json (topic=Divorce stripped my identity, but it also gave me a chance to rediscover myself.)
+2025-10-03 22:01:11,139 [WARNING] Could not resolve video for 13.json (topic=The weight of my mother’s expectations felt heavy, but I chose to rewrite my story.)
+2025-10-03 22:01:11,143 [WARNING] Could not resolve video for 14.json (topic=When I was accused of something I didn't do, I learned that truth is a slow burn.)
+2025-10-03 22:01:11,147 [WARNING] Could not resolve video for 15.json (topic=Facing my fears of failure became the first step toward my greatest triumph.)
+2025-10-03 22:01:11,151 [WARNING] Could not resolve video for 16.json (topic=Even in the depths of despair, I held onto my dignity like a lifeline.)
+2025-10-03 22:01:11,155 [WARNING] Could not resolve video for 17.json (topic=Survival wasn’t just about living; it was about thriving despite the odds.)
+2025-10-03 22:01:11,162 [WARNING] Could not resolve video for 18.json (topic=They said I was weak for crying, but I learned that vulnerability is a strength.)
+2025-10-03 22:01:11,167 [WARNING] Could not resolve video for 19.json (topic=The day I chose to forgive was the day I finally set myself free.)
+2025-10-03 22:01:11,171 [WARNING] Could not resolve video for 20.json (topic=Every time I put my children to bed hungry, I vowed to change our fate.)
+2025-10-03 22:01:11,177 [WARNING] Could not resolve video for 21.json (topic=The ache of rejection taught me the beauty of self-acceptance.)
+2025-10-03 22:01:11,182 [WARNING] Could not resolve video for 22.json (topic=When the world turned its back on me, I discovered the power of resilience.)
+2025-10-03 22:01:11,187 [WARNING] Could not resolve video for 23.json (topic=My father’s absence felt like a void, but it also sparked my motivation to succeed.)
+2025-10-03 22:01:11,192 [WARNING] Could not resolve video for 24.json (topic=Being labeled a single parent taught me the meaning of unconditional love.)
+2025-10-03 22:01:42,315 [INFO] Scanning META_DIR at /home/os1/ytsys_shrt/meta
+2025-10-03 22:01:42,363 [WARNING] Could not resolve video for 12.json (topic=Divorce stripped my identity, but it also gave me a chance to rediscover myself.)
+2025-10-03 22:01:42,366 [WARNING] Could not resolve video for 13.json (topic=The weight of my mother’s expectations felt heavy, but I chose to rewrite my story.)
+2025-10-03 22:01:42,369 [WARNING] Could not resolve video for 14.json (topic=When I was accused of something I didn't do, I learned that truth is a slow burn.)
+2025-10-03 22:01:42,370 [WARNING] Could not resolve video for 15.json (topic=Facing my fears of failure became the first step toward my greatest triumph.)
+2025-10-03 22:01:42,372 [WARNING] Could not resolve video for 16.json (topic=Even in the depths of despair, I held onto my dignity like a lifeline.)
+2025-10-03 22:01:42,375 [WARNING] Could not resolve video for 17.json (topic=Survival wasn’t just about living; it was about thriving despite the odds.)
+2025-10-03 22:01:42,378 [WARNING] Could not resolve video for 18.json (topic=They said I was weak for crying, but I learned that vulnerability is a strength.)
+2025-10-03 22:01:42,380 [WARNING] Could not resolve video for 19.json (topic=The day I chose to forgive was the day I finally set myself free.)
+2025-10-03 22:01:42,383 [WARNING] Could not resolve video for 20.json (topic=Every time I put my children to bed hungry, I vowed to change our fate.)
+2025-10-03 22:02:50,787 [INFO] Scanning META_DIR at /home/os1/ytsys_shrt/meta
+2025-10-03 22:02:50,821 [WARNING] Could not resolve video for 12.json (topic=Divorce stripped my identity, but it also gave me a chance to rediscover myself.)
+2025-10-03 22:02:50,823 [WARNING] Could not resolve video for 13.json (topic=The weight of my mother’s expectations felt heavy, but I chose to rewrite my story.)
+2025-10-03 22:02:50,826 [WARNING] Could not resolve video for 14.json (topic=When I was accused of something I didn't do, I learned that truth is a slow burn.)
+2025-10-03 22:02:50,828 [WARNING] Could not resolve video for 15.json (topic=Facing my fears of failure became the first step toward my greatest triumph.)
+2025-10-03 22:02:50,830 [WARNING] Could not resolve video for 16.json (topic=Even in the depths of despair, I held onto my dignity like a lifeline.)
+2025-10-03 22:02:50,831 [WARNING] Could not resolve video for 17.json (topic=Survival wasn’t just about living; it was about thriving despite the odds.)
+2025-10-03 22:02:50,833 [WARNING] Could not resolve video for 18.json (topic=They said I was weak for crying, but I learned that vulnerability is a strength.)
+2025-10-03 22:02:50,835 [WARNING] Could not resolve video for 19.json (topic=The day I chose to forgive was the day I finally set myself free.)
+2025-10-03 22:02:50,837 [WARNING] Could not resolve video for 20.json (topic=Every time I put my children to bed hungry, I vowed to change our fate.)
+2025-10-03 22:02:52,351 [WARNING] YouTube error (uploadLimitExceeded) on attempt 1 for /home/os1/ytsys_shrt/final_videos/each_small_act_of_kindness_i_received_felt_like_a_final.mp4
+2025-10-03 22:02:52,351 [ERROR] Upload failed for each_small_act_of_kindness_i_received_felt_like_a_final.mp4: uploadLimitExceeded
+2025-10-03 22:02:52,352 [ERROR] Hit YouTube daily upload limit. Stopping further uploads for now.
+2025-10-05 20:26:45,545 [INFO] Scanning META_DIR at /home/os1/ytsys_shrt/meta
+2025-10-05 20:26:46,648 [WARNING] Could not resolve video for 12.json (topic=Divorce stripped my identity, but it also gave me a chance to rediscover myself.)
+2025-10-05 20:26:46,655 [WARNING] Could not resolve video for 13.json (topic=The weight of my mother’s expectations felt heavy, but I chose to rewrite my story.)
+2025-10-05 20:26:46,661 [WARNING] Could not resolve video for 14.json (topic=When I was accused of something I didn't do, I learned that truth is a slow burn.)
+2025-10-05 20:26:46,667 [WARNING] Could not resolve video for 15.json (topic=Facing my fears of failure became the first step toward my greatest triumph.)
+2025-10-05 20:26:46,675 [WARNING] Could not resolve video for 16.json (topic=Even in the depths of despair, I held onto my dignity like a lifeline.)
+2025-10-05 20:26:46,680 [WARNING] Could not resolve video for 17.json (topic=Survival wasn’t just about living; it was about thriving despite the odds.)
+2025-10-05 20:26:46,687 [WARNING] Could not resolve video for 18.json (topic=They said I was weak for crying, but I learned that vulnerability is a strength.)
+2025-10-05 20:26:46,697 [WARNING] Could not resolve video for 19.json (topic=The day I chose to forgive was the day I finally set myself free.)
+2025-10-05 20:26:46,709 [WARNING] Could not resolve video for 20.json (topic=Every time I put my children to bed hungry, I vowed to change our fate.)
+2025-10-05 20:27:04,093 [INFO] ✅ Uploaded each_small_act_of_kindness_i_received_felt_like_a_final.mp4 → UP-BE6U7aO4 (scheduled 2025-10-06 09:26:48.797915+00:00)
+2025-10-05 20:27:04,103 [INFO] 🗑 Deleted video: each_small_act_of_kindness_i_received_felt_like_a_final.mp4
+2025-10-05 20:27:04,110 [INFO] 🗑 Deleted audio: each_small_act_of_kindness_i_received_felt_like_a_.mp3
+2025-10-05 20:27:04,113 [INFO] 🗑 Deleted audio: each_small_act_of_kindness_i_received_felt_like_a__fast.mp3
+2025-10-05 20:27:18,721 [INFO] ✅ Uploaded the_moment_i_let_go_of_the_past_was_the_moment_i_s_final.mp4 → UtoVUqSNwOg (scheduled 2025-10-06 11:27:04.544781+00:00)
+2025-10-05 20:27:18,731 [INFO] 🗑 Deleted video: the_moment_i_let_go_of_the_past_was_the_moment_i_s_final.mp4
+2025-10-05 20:27:18,741 [INFO] 🗑 Deleted audio: the_moment_i_let_go_of_the_past_was_the_moment_i_s.mp3
+2025-10-05 20:27:18,743 [INFO] 🗑 Deleted audio: the_moment_i_let_go_of_the_past_was_the_moment_i_s_fast.mp3
+2025-10-05 20:27:52,242 [INFO] ✅ Uploaded facing_eviction_taught_me_that_home_is_where_your_final.mp4 → N7ecrEZirOY (scheduled 2025-10-06 13:27:19.288218+00:00)
+2025-10-05 20:27:52,248 [INFO] 🗑 Deleted video: facing_eviction_taught_me_that_home_is_where_your_final.mp4
+2025-10-05 20:27:52,251 [INFO] 🗑 Deleted audio: facing_eviction_taught_me_that_home_is_where_your__fast.mp3
+2025-10-05 20:27:52,253 [INFO] 🗑 Deleted audio: facing_eviction_taught_me_that_home_is_where_your_.mp3
+2025-10-05 20:28:06,917 [INFO] ✅ Uploaded every_rejection_letter_became_a_stepping_stone_to_final.mp4 → ZGwZieKgsew (scheduled 2025-10-06 15:27:52.431504+00:00)
+2025-10-05 20:28:06,921 [INFO] 🗑 Deleted video: every_rejection_letter_became_a_stepping_stone_to_final.mp4
+2025-10-05 20:28:06,923 [INFO] 🗑 Deleted audio: every_rejection_letter_became_a_stepping_stone_to__fast.mp3
+2025-10-05 20:28:06,923 [INFO] 🗑 Deleted audio: every_rejection_letter_became_a_stepping_stone_to_.mp3
+2025-10-05 20:28:27,414 [INFO] ✅ Uploaded in_the_echoes_of_my_lonely_nights_i_found_the_stre_final.mp4 → 3nEE0vDYsZI (scheduled 2025-10-06 17:28:07.089550+00:00)
+2025-10-05 20:28:27,426 [INFO] 🗑 Deleted video: in_the_echoes_of_my_lonely_nights_i_found_the_stre_final.mp4
+2025-10-05 20:28:27,434 [INFO] 🗑 Deleted audio: in_the_echoes_of_my_lonely_nights_i_found_the_stre.mp3
+2025-10-05 20:28:27,436 [INFO] 🗑 Deleted audio: in_the_echoes_of_my_lonely_nights_i_found_the_stre_fast.mp3
+2025-10-05 20:28:27,439 [WARNING] Could not resolve video for 9.json (topic=As the last of our savings disappeared, hope became my only currency.)
+2025-10-05 20:38:03,496 [INFO] Scanning META_DIR at /home/os1/ytsys_shrt/meta
+2025-10-05 20:38:48,482 [INFO] ✅ Uploaded divorce_stripped_me_of_my_identity_but_it_gave_me_final.mp4 → t9LTsh0znzs (scheduled 2025-10-05 15:38:03.737747+00:00)
+2025-10-05 20:38:48,493 [INFO] 🗑 Deleted video: divorce_stripped_me_of_my_identity_but_it_gave_me_final.mp4
+2025-10-05 20:38:48,497 [INFO] 🗑 Deleted audio: divorce_stripped_me_of_my_identity_but_it_gave_me_.mp3
+2025-10-05 20:38:48,499 [INFO] 🗑 Deleted audio: divorce_stripped_me_of_my_identity_but_it_gave_me__fast.mp3
+2025-10-05 20:38:48,503 [WARNING] Could not resolve video for 13.json (topic=The weight of my mother’s expectations felt heavy, but I chose to rewrite my story.)
+2025-10-05 20:38:48,505 [WARNING] Could not resolve video for 14.json (topic=When I was accused of something I didn't do, I learned that truth is a slow burn.)
+2025-10-05 20:38:48,509 [WARNING] Could not resolve video for 15.json (topic=Facing my fears of failure became the first step toward my greatest triumph.)
+2025-10-05 20:38:48,511 [WARNING] Could not resolve video for 16.json (topic=Even in the depths of despair, I held onto my dignity like a lifeline.)
+2025-10-05 20:38:48,513 [WARNING] Could not resolve video for 17.json (topic=Survival wasn’t just about living; it was about thriving despite the odds.)
+2025-10-05 20:38:48,516 [WARNING] Could not resolve video for 18.json (topic=They said I was weak for crying, but I learned that vulnerability is a strength.)
+2025-10-05 20:38:48,520 [WARNING] Could not resolve video for 19.json (topic=The day I chose to forgive was the day I finally set myself free.)
+2025-10-05 20:38:48,523 [WARNING] Could not resolve video for 20.json (topic=Every time I put my children to bed hungry, I vowed to change our fate.)
+2025-10-05 20:38:48,526 [WARNING] Could not resolve video for 31.json (topic=The day I lost my job was the day I found my worth.)
+2025-10-05 20:38:48,529 [WARNING] Could not resolve video for 32.json (topic=When the eviction notice came, I learned the true meaning of home.)
+2025-10-05 20:38:48,531 [WARNING] Could not resolve video for 43.json (topic=A single mother’s struggle is often unseen but never unworthy.)
+2025-10-05 20:39:31,837 [INFO] ✅ Uploaded when_my_friend_turned_against_me_i_found_allies_in_final.mp4 → 4S6iky3LFuQ (scheduled 2025-10-06 15:38:48.734155+00:00)
+2025-10-05 20:39:31,845 [INFO] 🗑 Deleted video: when_my_friend_turned_against_me_i_found_allies_in_final.mp4
+2025-10-05 20:39:31,847 [INFO] 🗑 Deleted audio: when_my_friend_turned_against_me_i_found_allies_in_fast.mp3
+2025-10-05 20:39:31,848 [INFO] 🗑 Deleted audio: when_my_friend_turned_against_me_i_found_allies_in.mp3
+2025-10-05 20:39:31,849 [WARNING] Could not resolve video for 45.json (topic=Divorce stripped me of my identity, but it gave me a chance to rediscover myself.)
+2025-10-05 20:40:07,881 [INFO] ✅ Uploaded i_never_understood_sacrifice_until_i_had_to_give_u_final.mp4 → LIF88xrgDF4 (scheduled 2025-10-06 19:39:31.950240+00:00)
+2025-10-05 20:40:07,888 [INFO] 🗑 Deleted video: i_never_understood_sacrifice_until_i_had_to_give_u_final.mp4
+2025-10-05 20:40:07,890 [INFO] 🗑 Deleted audio: i_never_understood_sacrifice_until_i_had_to_give_u_fast.mp3
+2025-10-05 20:40:07,892 [INFO] 🗑 Deleted audio: i_never_understood_sacrifice_until_i_had_to_give_u.mp3
+2025-10-05 20:40:47,255 [INFO] ✅ Uploaded the_memory_of_my_grandmother_s_laughter_is_my_life_final.mp4 → bkMI0fTGrQc (scheduled 2025-10-06 21:40:07.989396+00:00)
+2025-10-05 20:40:47,263 [INFO] 🗑 Deleted video: the_memory_of_my_grandmother_s_laughter_is_my_life_final.mp4
+2025-10-05 20:40:47,265 [INFO] 🗑 Deleted audio: the_memory_of_my_grandmother_s_laughter_is_my_life_fast.mp3
+2025-10-05 20:40:47,266 [INFO] 🗑 Deleted audio: the_memory_of_my_grandmother_s_laughter_is_my_life.mp3
+2025-10-05 20:40:47,267 [WARNING] Could not resolve video for 48.json (topic=Every rejection taught me to embrace my own journey, however lonely.)
+2025-10-05 20:40:47,268 [WARNING] Could not resolve video for 49.json (topic=I thought I was strong until the weight of my responsibilities crushed me.)
+2025-10-05 20:40:47,270 [WARNING] Could not resolve video for 50.json (topic=Finding joy in the smallest moments became my rebellion against despair.)
+2025-10-05 20:40:47,271 [WARNING] Could not resolve video for 51.json (topic=As my family was torn apart, I learned to mend the pieces of my heart.)
+2025-10-05 20:41:20,992 [INFO] ✅ Uploaded a_night_without_food_turned_into_a_lesson_in_grati_final.mp4 → 5tCZgr2bio8 (scheduled 2025-10-07 07:40:47.376574+00:00)
+2025-10-05 20:41:20,999 [INFO] 🗑 Deleted video: a_night_without_food_turned_into_a_lesson_in_grati_final.mp4
+2025-10-05 20:41:21,001 [INFO] 🗑 Deleted audio: a_night_without_food_turned_into_a_lesson_in_grati_fast.mp3
+2025-10-05 20:41:21,003 [INFO] 🗑 Deleted audio: a_night_without_food_turned_into_a_lesson_in_grati.mp3
+2025-10-05 20:41:21,004 [WARNING] Could not resolve video for 53.json (topic=The day I chose patience over anger was the day I finally found peace.)
+2025-10-05 20:41:21,005 [WARNING] Could not resolve video for 54.json (topic=When my past haunted me, I learned to turn my pain into purpose.)
+2025-10-05 20:41:21,006 [WARNING] Could not resolve video for 55.json (topic=In the ashes of my failed business, I found the seeds of my next venture.)
+2025-10-05 20:41:21,007 [WARNING] Could not resolve video for 56.json (topic=The day I let go of anger was the day I truly began to live.)
+2025-10-05 20:41:21,008 [WARNING] Could not resolve video for 57.json (topic=Every time I fall, I remind myself it’s the getting up that defines me.)
+2025-10-05 20:41:21,009 [WARNING] Could not resolve video for 58.json (topic=The burden of expectation is heavy, but it taught me to lighten my heart.)
+2025-10-05 20:41:21,011 [WARNING] Could not resolve video for 59.json (topic=The whispers of doubt faded when I chose to believe in my journey.)
+2025-10-05 20:41:21,012 [WARNING] Could not resolve video for 60.json (topic=In the chaos of life, I discovered the beauty of stillness.)
+2025-10-05 20:41:21,013 [WARNING] Could not resolve video for 9.json (topic=As the last of our savings disappeared, hope became my only currency.)
+2025-10-05 20:59:06,746 [INFO] Scanning META_DIR at /home/os1/ytsys_shrt/meta
+2025-10-05 20:59:06,793 [WARNING] Could not resolve video for 12.json (topic=Divorce stripped my identity, but it also gave me a chance to rediscover myself.)
+2025-10-05 20:59:06,796 [WARNING] Could not resolve video for 13.json (topic=The weight of my mother’s expectations felt heavy, but I chose to rewrite my story.)
+2025-10-05 20:59:06,799 [WARNING] Could not resolve video for 14.json (topic=When I was accused of something I didn't do, I learned that truth is a slow burn.)
+2025-10-05 20:59:06,802 [WARNING] Could not resolve video for 15.json (topic=Facing my fears of failure became the first step toward my greatest triumph.)
+2025-10-05 20:59:06,805 [WARNING] Could not resolve video for 16.json (topic=Even in the depths of despair, I held onto my dignity like a lifeline.)
+2025-10-05 20:59:06,808 [WARNING] Could not resolve video for 17.json (topic=Survival wasn’t just about living; it was about thriving despite the odds.)
+2025-10-05 20:59:06,810 [WARNING] Could not resolve video for 18.json (topic=They said I was weak for crying, but I learned that vulnerability is a strength.)
+2025-10-05 20:59:06,813 [WARNING] Could not resolve video for 19.json (topic=The day I chose to forgive was the day I finally set myself free.)
+2025-10-05 20:59:06,816 [WARNING] Could not resolve video for 20.json (topic=Every time I put my children to bed hungry, I vowed to change our fate.)
+2025-10-05 20:59:07,768 [WARNING] YouTube error (uploadLimitExceeded) on attempt 1 for /home/os1/ytsys_shrt/final_videos/the_day_i_lost_my_job_was_the_day_i_found_my_worth_final.mp4
+2025-10-05 20:59:07,769 [ERROR] Upload failed for the_day_i_lost_my_job_was_the_day_i_found_my_worth_final.mp4: uploadLimitExceeded
+2025-10-05 20:59:07,769 [ERROR] Hit YouTube daily upload limit. Stopping further uploads for now.
+2025-10-07 14:28:33,882 [INFO] Scanning META_DIR at /home/os1/ytsys_shrt/meta
+2025-10-07 14:28:35,393 [WARNING] Could not resolve video for 12.json (topic=Divorce stripped my identity, but it also gave me a chance to rediscover myself.)
+2025-10-07 14:28:35,407 [WARNING] Could not resolve video for 13.json (topic=The weight of my mother’s expectations felt heavy, but I chose to rewrite my story.)
+2025-10-07 14:28:35,421 [WARNING] Could not resolve video for 14.json (topic=When I was accused of something I didn't do, I learned that truth is a slow burn.)
+2025-10-07 14:28:35,435 [WARNING] Could not resolve video for 15.json (topic=Facing my fears of failure became the first step toward my greatest triumph.)
+2025-10-07 14:28:35,442 [WARNING] Could not resolve video for 16.json (topic=Even in the depths of despair, I held onto my dignity like a lifeline.)
+2025-10-07 14:28:35,447 [WARNING] Could not resolve video for 17.json (topic=Survival wasn’t just about living; it was about thriving despite the odds.)
+2025-10-07 14:28:35,453 [WARNING] Could not resolve video for 18.json (topic=They said I was weak for crying, but I learned that vulnerability is a strength.)
+2025-10-07 14:28:35,460 [WARNING] Could not resolve video for 19.json (topic=The day I chose to forgive was the day I finally set myself free.)
+2025-10-07 14:28:35,465 [WARNING] Could not resolve video for 20.json (topic=Every time I put my children to bed hungry, I vowed to change our fate.)
+2025-10-07 14:29:31,320 [ERROR] Upload failed for the_day_i_lost_my_job_was_the_day_i_found_my_worth_final.mp4: Upload failed after retries for /home/os1/ytsys_shrt/final_videos/the_day_i_lost_my_job_was_the_day_i_found_my_worth_final.mp4: [Errno 101] Network is unreachable
+2025-10-07 14:30:04,804 [ERROR] Upload failed for when_the_eviction_notice_came_i_learned_the_true_m_final.mp4: Upload failed after retries for /home/os1/ytsys_shrt/final_videos/when_the_eviction_notice_came_i_learned_the_true_m_final.mp4: [Errno 101] Network is unreachable
+2025-10-07 14:30:38,735 [ERROR] Upload failed for a_single_mother_s_struggle_is_often_unseen_but_nev_final.mp4: Upload failed after retries for /home/os1/ytsys_shrt/final_videos/a_single_mother_s_struggle_is_often_unseen_but_nev_final.mp4: [Errno 101] Network is unreachable
+2025-10-07 14:30:38,749 [WARNING] Could not resolve video for 44.json (topic=When my friend turned against me, I found allies in unexpected places.)
+2025-10-07 14:30:38,766 [WARNING] Could not resolve video for 45.json (topic=Divorce stripped me of my identity, but it gave me a chance to rediscover myself.)
+2025-10-07 14:30:38,782 [WARNING] Could not resolve video for 46.json (topic=I never understood sacrifice until I had to give up my dreams for my children.)
+2025-10-07 14:30:38,805 [WARNING] Could not resolve video for 47.json (topic=The memory of my grandmother’s laughter is my lifeline in dark times.)
+2025-10-07 14:31:13,585 [ERROR] Upload failed for every_rejection_taught_me_to_embrace_my_own_journe_final.mp4: Upload failed after retries for /home/os1/ytsys_shrt/final_videos/every_rejection_taught_me_to_embrace_my_own_journe_final.mp4: [Errno 101] Network is unreachable
+2025-10-08 14:48:27,156 [INFO] Scanning META_DIR at /home/os1/ytsys_shrt/meta
+2025-10-08 14:48:37,358 [ERROR] YouTube auth failed: HTTPSConnectionPool(host='oauth2.googleapis.com', port=443): Max retries exceeded with url: /token (Caused by NameResolutionError("<urllib3.connection.HTTPSConnection object at 0x7d009159c980>: Failed to resolve 'oauth2.googleapis.com' ([Errno -3] Temporary failure in name resolution)"))
+2025-10-09 23:10:56,498 [INFO] Scanning META_DIR at /home/os1/ytsys_shrt/meta
+2025-10-09 23:10:58,826 [WARNING] Could not resolve video for 12.json (topic=Divorce stripped my identity, but it also gave me a chance to rediscover myself.)
+2025-10-09 23:10:58,832 [WARNING] Could not resolve video for 13.json (topic=The weight of my mother’s expectations felt heavy, but I chose to rewrite my story.)
+2025-10-09 23:10:58,836 [WARNING] Could not resolve video for 14.json (topic=When I was accused of something I didn't do, I learned that truth is a slow burn.)
+2025-10-09 23:10:58,841 [WARNING] Could not resolve video for 15.json (topic=Facing my fears of failure became the first step toward my greatest triumph.)
+2025-10-09 23:10:58,850 [WARNING] Could not resolve video for 16.json (topic=Even in the depths of despair, I held onto my dignity like a lifeline.)
+2025-10-09 23:10:58,855 [WARNING] Could not resolve video for 17.json (topic=Survival wasn’t just about living; it was about thriving despite the odds.)
+2025-10-09 23:10:58,870 [WARNING] Could not resolve video for 18.json (topic=They said I was weak for crying, but I learned that vulnerability is a strength.)
+2025-10-09 23:10:58,878 [WARNING] Could not resolve video for 19.json (topic=The day I chose to forgive was the day I finally set myself free.)
+2025-10-09 23:10:58,890 [WARNING] Could not resolve video for 20.json (topic=Every time I put my children to bed hungry, I vowed to change our fate.)
+2025-10-09 23:11:39,825 [INFO] ✅ Uploaded the_day_i_lost_my_job_was_the_day_i_found_my_worth_final.mp4 → ZmiBOfkgedc (scheduled 2025-10-10 12:10:59.982986+00:00)
+2025-10-09 23:11:39,836 [INFO] 🗑 Deleted video: the_day_i_lost_my_job_was_the_day_i_found_my_worth_final.mp4
+2025-10-09 23:11:39,848 [INFO] 🗑 Deleted audio: the_day_i_lost_my_job_was_the_day_i_found_my_worth.mp3
+2025-10-09 23:11:39,849 [INFO] 🗑 Deleted audio: the_day_i_lost_my_job_was_the_day_i_found_my_worth_fast.mp3
+2025-10-09 23:12:20,545 [INFO] ✅ Uploaded when_the_eviction_notice_came_i_learned_the_true_m_final.mp4 → K1ozNSXG2Mw (scheduled 2025-10-10 14:11:40.068280+00:00)
+2025-10-09 23:12:20,573 [INFO] 🗑 Deleted video: when_the_eviction_notice_came_i_learned_the_true_m_final.mp4
+2025-10-09 23:12:20,590 [INFO] 🗑 Deleted audio: when_the_eviction_notice_came_i_learned_the_true_m_fast.mp3
+2025-10-09 23:12:20,592 [INFO] 🗑 Deleted audio: when_the_eviction_notice_came_i_learned_the_true_m.mp3
+2025-10-09 23:12:59,172 [INFO] ✅ Uploaded a_single_mother_s_struggle_is_often_unseen_but_nev_final.mp4 → BBt3Lpu34X8 (scheduled 2025-10-10 16:12:20.819990+00:00)
+2025-10-09 23:12:59,195 [INFO] 🗑 Deleted video: a_single_mother_s_struggle_is_often_unseen_but_nev_final.mp4
+2025-10-09 23:12:59,199 [INFO] 🗑 Deleted audio: a_single_mother_s_struggle_is_often_unseen_but_nev.mp3
+2025-10-09 23:12:59,200 [INFO] 🗑 Deleted audio: a_single_mother_s_struggle_is_often_unseen_but_nev_fast.mp3
+2025-10-09 23:12:59,206 [WARNING] Could not resolve video for 44.json (topic=When my friend turned against me, I found allies in unexpected places.)
+2025-10-09 23:12:59,214 [WARNING] Could not resolve video for 45.json (topic=Divorce stripped me of my identity, but it gave me a chance to rediscover myself.)
+2025-10-09 23:12:59,219 [WARNING] Could not resolve video for 46.json (topic=I never understood sacrifice until I had to give up my dreams for my children.)
+2025-10-09 23:12:59,224 [WARNING] Could not resolve video for 47.json (topic=The memory of my grandmother’s laughter is my lifeline in dark times.)
+2025-10-09 23:13:50,711 [INFO] ✅ Uploaded every_rejection_taught_me_to_embrace_my_own_journe_final.mp4 → Gpv11jl9xBE (scheduled 2025-10-11 02:12:59.406795+00:00)
+2025-10-09 23:13:50,728 [INFO] 🗑 Deleted video: every_rejection_taught_me_to_embrace_my_own_journe_final.mp4
+2025-10-09 23:13:50,733 [INFO] 🗑 Deleted audio: every_rejection_taught_me_to_embrace_my_own_journe_fast.mp3
+2025-10-09 23:13:50,733 [INFO] 🗑 Deleted audio: every_rejection_taught_me_to_embrace_my_own_journe.mp3
+2025-10-09 23:14:33,187 [INFO] ✅ Uploaded i_thought_i_was_strong_until_the_weight_of_my_resp_final.mp4 → cVfHDUz6Pm4 (scheduled 2025-10-11 04:13:50.899992+00:00)
+2025-10-09 23:14:33,193 [INFO] 🗑 Deleted video: i_thought_i_was_strong_until_the_weight_of_my_resp_final.mp4
+2025-10-09 23:14:33,195 [INFO] 🗑 Deleted audio: i_thought_i_was_strong_until_the_weight_of_my_resp.mp3
+2025-10-09 23:14:33,195 [INFO] 🗑 Deleted audio: i_thought_i_was_strong_until_the_weight_of_my_resp_fast.mp3
+2025-10-09 23:15:16,939 [INFO] ✅ Uploaded finding_joy_in_the_smallest_moments_became_my_rebe_final.mp4 → 4msV6hXWOmU (scheduled 2025-10-11 06:14:33.324474+00:00)
+2025-10-09 23:15:16,960 [INFO] 🗑 Deleted video: finding_joy_in_the_smallest_moments_became_my_rebe_final.mp4
+2025-10-09 23:15:16,965 [INFO] 🗑 Deleted audio: finding_joy_in_the_smallest_moments_became_my_rebe_fast.mp3
+2025-10-09 23:15:16,966 [INFO] 🗑 Deleted audio: finding_joy_in_the_smallest_moments_became_my_rebe.mp3
+2025-10-09 23:15:56,558 [INFO] ✅ Uploaded as_my_family_was_torn_apart_i_learned_to_mend_the_final.mp4 → -kRcdgUQMWM (scheduled 2025-10-11 08:15:17.087077+00:00)
+2025-10-09 23:15:56,578 [INFO] 🗑 Deleted video: as_my_family_was_torn_apart_i_learned_to_mend_the_final.mp4
+2025-10-09 23:15:56,584 [INFO] 🗑 Deleted audio: as_my_family_was_torn_apart_i_learned_to_mend_the_.mp3
+2025-10-09 23:15:56,585 [INFO] 🗑 Deleted audio: as_my_family_was_torn_apart_i_learned_to_mend_the__fast.mp3
+2025-10-09 23:15:56,590 [WARNING] Could not resolve video for 52.json (topic=A night without food turned into a lesson in gratitude.)
+2025-10-09 23:16:36,275 [INFO] ✅ Uploaded the_day_i_chose_patience_over_anger_was_the_day_i_final.mp4 → Tc9DxWYczPw (scheduled 2025-10-11 12:15:56.708158+00:00)
+2025-10-09 23:16:36,294 [INFO] 🗑 Deleted video: the_day_i_chose_patience_over_anger_was_the_day_i_final.mp4
+2025-10-09 23:16:36,300 [INFO] 🗑 Deleted audio: the_day_i_chose_patience_over_anger_was_the_day_i__fast.mp3
+2025-10-09 23:16:36,300 [INFO] 🗑 Deleted audio: the_day_i_chose_patience_over_anger_was_the_day_i_.mp3
+2025-10-09 23:17:20,947 [INFO] ✅ Uploaded when_my_past_haunted_me_i_learned_to_turn_my_pain_final.mp4 → oGk3csFi96E (scheduled 2025-10-11 14:16:36.424765+00:00)
+2025-10-09 23:17:20,961 [INFO] 🗑 Deleted video: when_my_past_haunted_me_i_learned_to_turn_my_pain_final.mp4
+2025-10-09 23:17:20,965 [INFO] 🗑 Deleted audio: when_my_past_haunted_me_i_learned_to_turn_my_pain__fast.mp3
+2025-10-09 23:17:20,965 [INFO] 🗑 Deleted audio: when_my_past_haunted_me_i_learned_to_turn_my_pain_.mp3
+2025-10-09 23:18:09,705 [INFO] ✅ Uploaded in_the_ashes_of_my_failed_business_i_found_the_see_final.mp4 → gq0Zt9ti6JI (scheduled 2025-10-11 16:17:21.100015+00:00)
+2025-10-09 23:18:09,728 [INFO] 🗑 Deleted video: in_the_ashes_of_my_failed_business_i_found_the_see_final.mp4
+2025-10-09 23:18:09,738 [INFO] 🗑 Deleted audio: in_the_ashes_of_my_failed_business_i_found_the_see.mp3
+2025-10-09 23:18:09,740 [INFO] 🗑 Deleted audio: in_the_ashes_of_my_failed_business_i_found_the_see_fast.mp3
+2025-10-09 23:18:10,373 [WARNING] YouTube error (uploadLimitExceeded) on attempt 1 for /home/os1/ytsys_shrt/final_videos/the_day_i_let_go_of_anger_was_the_day_i_truly_bega_final.mp4
+2025-10-09 23:18:10,374 [ERROR] Upload failed for the_day_i_let_go_of_anger_was_the_day_i_truly_bega_final.mp4: uploadLimitExceeded
+2025-10-09 23:18:10,374 [ERROR] Hit YouTube daily upload limit. Stopping further uploads for now.
+2025-10-09 23:24:50,358 [INFO] Scanning META_DIR at /home/os1/ytsys_shrt/meta
+2025-10-09 23:24:50,511 [WARNING] Could not resolve video for 12.json (topic=Divorce stripped my identity, but it also gave me a chance to rediscover myself.)
+2025-10-09 23:24:50,514 [WARNING] Could not resolve video for 13.json (topic=The weight of my mother’s expectations felt heavy, but I chose to rewrite my story.)
+2025-10-09 23:24:50,517 [WARNING] Could not resolve video for 14.json (topic=When I was accused of something I didn't do, I learned that truth is a slow burn.)
+2025-10-09 23:24:50,519 [WARNING] Could not resolve video for 15.json (topic=Facing my fears of failure became the first step toward my greatest triumph.)
+2025-10-09 23:24:50,522 [WARNING] Could not resolve video for 16.json (topic=Even in the depths of despair, I held onto my dignity like a lifeline.)
+2025-10-09 23:24:50,525 [WARNING] Could not resolve video for 17.json (topic=Survival wasn’t just about living; it was about thriving despite the odds.)
+2025-10-09 23:24:50,528 [WARNING] Could not resolve video for 18.json (topic=They said I was weak for crying, but I learned that vulnerability is a strength.)
+2025-10-09 23:24:50,532 [WARNING] Could not resolve video for 19.json (topic=The day I chose to forgive was the day I finally set myself free.)
+2025-10-09 23:24:50,537 [WARNING] Could not resolve video for 20.json (topic=Every time I put my children to bed hungry, I vowed to change our fate.)
+2025-10-09 23:24:50,543 [WARNING] Could not resolve video for 31.json (topic=The day I lost my job was the day I found my worth.)
+2025-10-09 23:24:50,546 [WARNING] Could not resolve video for 32.json (topic=When the eviction notice came, I learned the true meaning of home.)
+2025-10-09 23:24:50,549 [WARNING] Could not resolve video for 43.json (topic=A single mother’s struggle is often unseen but never unworthy.)
+2025-10-09 23:24:50,556 [WARNING] Could not resolve video for 44.json (topic=When my friend turned against me, I found allies in unexpected places.)
+2025-10-09 23:24:50,559 [WARNING] Could not resolve video for 45.json (topic=Divorce stripped me of my identity, but it gave me a chance to rediscover myself.)
+2025-10-09 23:24:50,562 [WARNING] Could not resolve video for 46.json (topic=I never understood sacrifice until I had to give up my dreams for my children.)
+2025-10-09 23:24:50,565 [WARNING] Could not resolve video for 47.json (topic=The memory of my grandmother’s laughter is my lifeline in dark times.)
+2025-10-09 23:24:50,569 [WARNING] Could not resolve video for 48.json (topic=Every rejection taught me to embrace my own journey, however lonely.)
+2025-10-09 23:24:50,577 [WARNING] Could not resolve video for 49.json (topic=I thought I was strong until the weight of my responsibilities crushed me.)
+2025-10-09 23:24:50,583 [WARNING] Could not resolve video for 50.json (topic=Finding joy in the smallest moments became my rebellion against despair.)
+2025-10-09 23:24:50,591 [WARNING] Could not resolve video for 51.json (topic=As my family was torn apart, I learned to mend the pieces of my heart.)
+2025-10-09 23:24:50,595 [WARNING] Could not resolve video for 52.json (topic=A night without food turned into a lesson in gratitude.)
+2025-10-09 23:24:50,599 [WARNING] Could not resolve video for 53.json (topic=The day I chose patience over anger was the day I finally found peace.)
+2025-10-09 23:24:50,605 [WARNING] Could not resolve video for 54.json (topic=When my past haunted me, I learned to turn my pain into purpose.)
+2025-10-09 23:24:50,612 [WARNING] Could not resolve video for 55.json (topic=In the ashes of my failed business, I found the seeds of my next venture.)
+2025-10-09 23:24:52,537 [WARNING] YouTube error (uploadLimitExceeded) on attempt 1 for /home/os1/ytsys_shrt/final_videos/the_day_i_let_go_of_anger_was_the_day_i_truly_bega_final.mp4
+2025-10-09 23:24:52,537 [ERROR] Upload failed for the_day_i_let_go_of_anger_was_the_day_i_truly_bega_final.mp4: uploadLimitExceeded
+2025-10-09 23:24:52,537 [ERROR] Hit YouTube daily upload limit. Stopping further uploads for now.
+2025-10-11 15:45:13,898 [INFO] Scanning META_DIR at /home/os1/ytsys_shrt/meta
+2025-10-11 15:45:14,881 [WARNING] Could not resolve video for 12.json (topic=Divorce stripped my identity, but it also gave me a chance to rediscover myself.)
+2025-10-11 15:45:14,885 [WARNING] Could not resolve video for 13.json (topic=The weight of my mother’s expectations felt heavy, but I chose to rewrite my story.)
+2025-10-11 15:45:14,889 [WARNING] Could not resolve video for 14.json (topic=When I was accused of something I didn't do, I learned that truth is a slow burn.)
+2025-10-11 15:45:14,894 [WARNING] Could not resolve video for 15.json (topic=Facing my fears of failure became the first step toward my greatest triumph.)
+2025-10-11 15:45:14,899 [WARNING] Could not resolve video for 16.json (topic=Even in the depths of despair, I held onto my dignity like a lifeline.)
+2025-10-11 15:45:14,903 [WARNING] Could not resolve video for 17.json (topic=Survival wasn’t just about living; it was about thriving despite the odds.)
+2025-10-11 15:45:14,912 [WARNING] Could not resolve video for 18.json (topic=They said I was weak for crying, but I learned that vulnerability is a strength.)
+2025-10-11 15:45:14,916 [WARNING] Could not resolve video for 19.json (topic=The day I chose to forgive was the day I finally set myself free.)
+2025-10-11 15:45:14,924 [WARNING] Could not resolve video for 20.json (topic=Every time I put my children to bed hungry, I vowed to change our fate.)
+2025-10-11 15:45:14,932 [WARNING] Could not resolve video for 31.json (topic=The day I lost my job was the day I found my worth.)
+2025-10-11 15:45:14,948 [WARNING] Could not resolve video for 32.json (topic=When the eviction notice came, I learned the true meaning of home.)
+2025-10-11 15:45:14,953 [WARNING] Could not resolve video for 43.json (topic=A single mother’s struggle is often unseen but never unworthy.)
+2025-10-11 15:45:14,959 [WARNING] Could not resolve video for 44.json (topic=When my friend turned against me, I found allies in unexpected places.)
+2025-10-11 15:45:14,969 [WARNING] Could not resolve video for 45.json (topic=Divorce stripped me of my identity, but it gave me a chance to rediscover myself.)
+2025-10-11 15:45:14,973 [WARNING] Could not resolve video for 46.json (topic=I never understood sacrifice until I had to give up my dreams for my children.)
+2025-10-11 15:45:14,985 [WARNING] Could not resolve video for 47.json (topic=The memory of my grandmother’s laughter is my lifeline in dark times.)
+2025-10-11 15:45:14,991 [WARNING] Could not resolve video for 48.json (topic=Every rejection taught me to embrace my own journey, however lonely.)
+2025-10-11 15:45:15,000 [WARNING] Could not resolve video for 49.json (topic=I thought I was strong until the weight of my responsibilities crushed me.)
+2025-10-11 15:45:15,009 [WARNING] Could not resolve video for 50.json (topic=Finding joy in the smallest moments became my rebellion against despair.)
+2025-10-11 15:45:15,017 [WARNING] Could not resolve video for 51.json (topic=As my family was torn apart, I learned to mend the pieces of my heart.)
+2025-10-11 15:45:15,027 [WARNING] Could not resolve video for 52.json (topic=A night without food turned into a lesson in gratitude.)
+2025-10-11 15:45:15,034 [WARNING] Could not resolve video for 53.json (topic=The day I chose patience over anger was the day I finally found peace.)
+2025-10-11 15:45:15,047 [WARNING] Could not resolve video for 54.json (topic=When my past haunted me, I learned to turn my pain into purpose.)
+2025-10-11 15:45:15,063 [WARNING] Could not resolve video for 55.json (topic=In the ashes of my failed business, I found the seeds of my next venture.)
+2025-10-11 15:45:51,463 [INFO] ✅ Uploaded the_day_i_let_go_of_anger_was_the_day_i_truly_bega_final.mp4 → yIOYIlwGbO8 (scheduled 2025-10-13 10:45:16.416854+00:00)
+2025-10-11 15:45:51,486 [INFO] 🗑 Deleted video: the_day_i_let_go_of_anger_was_the_day_i_truly_bega_final.mp4
+2025-10-11 15:45:51,496 [INFO] 🗑 Deleted audio: the_day_i_let_go_of_anger_was_the_day_i_truly_bega.mp3
+2025-10-11 15:45:51,497 [INFO] 🗑 Deleted audio: the_day_i_let_go_of_anger_was_the_day_i_truly_bega_fast.mp3
+2025-10-11 15:46:38,133 [INFO] ✅ Uploaded every_time_i_fall_i_remind_myself_it_s_the_getting_final.mp4 → oze09Tyn_PU (scheduled 2025-10-13 12:45:52.035882+00:00)
+2025-10-11 15:46:38,160 [INFO] 🗑 Deleted video: every_time_i_fall_i_remind_myself_it_s_the_getting_final.mp4
+2025-10-11 15:46:38,175 [INFO] 🗑 Deleted audio: every_time_i_fall_i_remind_myself_it_s_the_getting_fast.mp3
+2025-10-11 15:46:38,177 [INFO] 🗑 Deleted audio: every_time_i_fall_i_remind_myself_it_s_the_getting.mp3
+2025-10-11 15:47:23,552 [INFO] ✅ Uploaded the_burden_of_expectation_is_heavy_but_it_taught_m_final.mp4 → w8Ln1Q7OsVs (scheduled 2025-10-13 14:46:38.613176+00:00)
+2025-10-11 15:47:23,576 [INFO] 🗑 Deleted video: the_burden_of_expectation_is_heavy_but_it_taught_m_final.mp4
+2025-10-11 15:47:23,584 [INFO] 🗑 Deleted audio: the_burden_of_expectation_is_heavy_but_it_taught_m.mp3
+2025-10-11 15:47:23,586 [INFO] 🗑 Deleted audio: the_burden_of_expectation_is_heavy_but_it_taught_m_fast.mp3
+2025-10-11 15:48:01,302 [INFO] ✅ Uploaded the_whispers_of_doubt_faded_when_i_chose_to_believ_final.mp4 → WYl-s6w6oCA (scheduled 2025-10-13 16:47:24.085524+00:00)
+2025-10-11 15:48:01,324 [INFO] 🗑 Deleted video: the_whispers_of_doubt_faded_when_i_chose_to_believ_final.mp4
+2025-10-11 15:48:01,331 [INFO] 🗑 Deleted audio: the_whispers_of_doubt_faded_when_i_chose_to_believ.mp3
+2025-10-11 15:48:01,332 [INFO] 🗑 Deleted audio: the_whispers_of_doubt_faded_when_i_chose_to_believ_fast.mp3
+2025-10-11 15:48:44,710 [INFO] ✅ Uploaded in_the_chaos_of_life_i_discovered_the_beauty_of_st_final.mp4 → 9uhdFwAgjmU (scheduled 2025-10-13 18:48:01.758894+00:00)
+2025-10-11 15:48:44,739 [INFO] 🗑 Deleted video: in_the_chaos_of_life_i_discovered_the_beauty_of_st_final.mp4
+2025-10-11 15:48:44,751 [INFO] 🗑 Deleted audio: in_the_chaos_of_life_i_discovered_the_beauty_of_st_fast.mp3
+2025-10-11 15:48:44,754 [INFO] 🗑 Deleted audio: in_the_chaos_of_life_i_discovered_the_beauty_of_st.mp3
+2025-10-11 15:48:44,759 [WARNING] Could not resolve video for 9.json (topic=As the last of our savings disappeared, hope became my only currency.)
+2026-03-26 02:55:32,932 [INFO] ============================================================
+2026-03-26 02:55:32,935 [INFO] Adora Studios — uploader.py
+2026-03-26 02:55:32,935 [INFO]   YouTube : ON
+2026-03-26 02:55:32,936 [INFO]   TikTok  : ON
+2026-03-26 02:55:32,936 [INFO]   Limit   : 3/day
+2026-03-26 02:55:32,937 [INFO]   Dry run : False
+2026-03-26 02:55:32,938 [INFO] ============================================================
+2026-03-26 02:55:34,956 [INFO] No meta-ready topics. Run meta.py first.
+2026-03-26 03:24:22,907 [INFO] ============================================================
+2026-03-26 03:24:22,909 [INFO] Adora Studios — uploader.py
+2026-03-26 03:24:22,911 [INFO]   YouTube : ON
+2026-03-26 03:24:22,912 [INFO]   TikTok  : ON
+2026-03-26 03:24:22,913 [INFO]   Limit   : 3/day
+2026-03-26 03:24:22,914 [INFO]   Dry run : False
+2026-03-26 03:24:22,916 [INFO] ============================================================
+2026-03-26 03:24:24,695 [INFO] Found 3 topics to upload
+2026-03-26 03:24:24,698 [ERROR] YouTube auth failed: client_secret.json not found at C:\Users\sheik\OneDrive\Desktop\ytsyspj2_shorts\modules\module4\config\client_secret.json
+Download from Google Cloud Console → YouTube Data API v3 → Credentials
+Or set YOUTUBE_CLIENT_SECRET_B64 env var with base64-encoded file.
+2026-03-26 03:24:24,702 [INFO] ──────────────────────────────────────────────────
+2026-03-26 03:24:24,704 [INFO]   id=10 | world's top Will Change How You See Money #Shorts
+2026-03-26 03:24:25,278 [INFO]   TikTok: using session cookie method
+2026-03-26 03:24:25,281 [ERROR]   ❌ TikTok error: TIKTOK_SESSION_ID not set — skipping TikTok upload
+2026-03-26 03:24:26,099 [WARNING]   Topic 10 — partial upload (will retry next run)
+2026-03-26 03:24:31,854 [INFO] ──────────────────────────────────────────────────
+2026-03-26 03:24:31,862 [INFO]   id=11 | 40% More Sales for Attractive Products #Shorts
+2026-03-26 03:24:32,331 [INFO]   TikTok: using session cookie method
+2026-03-26 03:24:32,335 [ERROR]   ❌ TikTok error: TIKTOK_SESSION_ID not set — skipping TikTok upload
+2026-03-26 03:24:33,039 [WARNING]   Topic 11 — partial upload (will retry next run)
+2026-03-26 03:24:38,708 [INFO] ──────────────────────────────────────────────────
+2026-03-26 03:24:38,710 [INFO]   id=12 | $13 Will Change How You See Money #Shorts
+2026-03-26 03:24:39,173 [INFO]   TikTok: using session cookie method
+2026-03-26 03:24:39,174 [ERROR]   ❌ TikTok error: TIKTOK_SESSION_ID not set — skipping TikTok upload
+2026-03-26 03:24:39,858 [WARNING]   Topic 12 — partial upload (will retry next run)
+2026-03-26 03:24:46,723 [INFO] ============================================================
+2026-03-26 03:24:46,724 [INFO] Done. 0 video(s) processed.
+2026-03-26 03:25:56,616 [INFO] ============================================================
+2026-03-26 03:25:56,618 [INFO] Adora Studios — uploader.py
+2026-03-26 03:25:56,619 [INFO]   YouTube : ON
+2026-03-26 03:25:56,621 [INFO]   TikTok  : ON
+2026-03-26 03:25:56,622 [INFO]   Limit   : 3/day
+2026-03-26 03:25:56,623 [INFO]   Dry run : False
+2026-03-26 03:25:56,624 [INFO] ============================================================
+2026-03-26 03:25:58,616 [INFO] Found 3 topics to upload
+2026-03-26 03:25:58,619 [ERROR] YouTube auth failed: client_secret.json not found at C:\Users\sheik\OneDrive\Desktop\ytsyspj2_shorts\modules\module4\config\client_secret.json
+Download from Google Cloud Console → YouTube Data API v3 → Credentials
+Or set YOUTUBE_CLIENT_SECRET_B64 env var with base64-encoded file.
+2026-03-26 03:25:58,623 [INFO] ──────────────────────────────────────────────────
+2026-03-26 03:25:58,625 [INFO]   id=10 | world's top Will Change How You See Money #Shorts
+2026-03-26 03:25:59,109 [INFO]   TikTok: using session cookie method
+2026-03-26 03:25:59,110 [ERROR]   ❌ TikTok error: TIKTOK_SESSION_ID not set — skipping TikTok upload
+2026-03-26 03:25:59,924 [WARNING]   Topic 10 — partial upload (will retry next run)
+2026-03-26 03:26:04,974 [INFO] ──────────────────────────────────────────────────
+2026-03-26 03:26:04,975 [INFO]   id=11 | 40% More Sales for Attractive Products #Shorts
+2026-03-26 03:26:05,457 [INFO]   TikTok: using session cookie method
+2026-03-26 03:26:05,459 [ERROR]   ❌ TikTok error: TIKTOK_SESSION_ID not set — skipping TikTok upload
+2026-03-26 03:26:06,267 [WARNING]   Topic 11 — partial upload (will retry next run)
+2026-03-26 03:26:10,227 [INFO] ──────────────────────────────────────────────────
+2026-03-26 03:26:10,230 [INFO]   id=12 | $13 Will Change How You See Money #Shorts
+2026-03-26 03:26:10,699 [INFO]   TikTok: using session cookie method
+2026-03-26 03:26:10,699 [ERROR]   ❌ TikTok error: TIKTOK_SESSION_ID not set — skipping TikTok upload
+2026-03-26 03:26:11,384 [WARNING]   Topic 12 — partial upload (will retry next run)
+2026-03-26 03:26:15,776 [INFO] ============================================================
+2026-03-26 03:26:15,776 [INFO] Done. 0 video(s) processed.
+2026-03-26 03:28:53,476 [INFO] ============================================================
+2026-03-26 03:28:53,477 [INFO] Adora Studios — uploader.py
+2026-03-26 03:28:53,477 [INFO]   YouTube : ON
+2026-03-26 03:28:53,478 [INFO]   TikTok  : ON
+2026-03-26 03:28:53,479 [INFO]   Limit   : 3/day
+2026-03-26 03:28:53,479 [INFO]   Dry run : False
+2026-03-26 03:28:53,480 [INFO] ============================================================
+2026-03-26 03:28:55,427 [INFO] Found 3 topics to upload
+2026-03-26 03:28:55,429 [INFO] Opening browser for YouTube OAuth (first-time setup)...
+2026-03-26 03:37:53,018 [INFO] Token saved → C:\Users\sheik\OneDrive\Desktop\ytsyspj2_shorts\modules\module4\config\token.pickle
+2026-03-26 03:37:53,099 [INFO] YouTube OAuth OK
+2026-03-26 03:37:53,108 [INFO] ──────────────────────────────────────────────────
+2026-03-26 03:37:53,110 [INFO]   id=10 | world's top Will Change How You See Money #Shorts
+2026-03-26 03:37:59,544 [WARNING] record_upload failed: new row for relation "uploads" violates check constraint "uploads_slot_check"
+DETAIL:  Failing row contains (1, 10, 2OyMQYfU2Yw, C:\Users\sheik\OneDrive\Desktop\ytsyspj2_shorts\modules\module3\..., yt, null, t, t, 2026-03-25 22:38:00.742828+00).
+
+2026-03-26 03:37:59,546 [INFO]   ✅ YouTube → youtube.com/watch?v=2OyMQYfU2Yw
+2026-03-26 03:37:59,548 [INFO]   TikTok: using session cookie method
+2026-03-26 03:37:59,549 [ERROR]   ❌ TikTok error: TIKTOK_SESSION_ID not set — skipping TikTok upload
+2026-03-26 03:38:00,308 [WARNING]   Topic 10 — partial upload (will retry next run)
+2026-03-26 03:38:03,638 [INFO] ──────────────────────────────────────────────────
+2026-03-26 03:38:03,640 [INFO]   id=11 | 40% More Sales for Attractive Products #Shorts
+2026-03-26 03:38:07,289 [WARNING] record_upload failed: new row for relation "uploads" violates check constraint "uploads_slot_check"
+DETAIL:  Failing row contains (2, 11, EMtxQPXuP04, C:\Users\sheik\OneDrive\Desktop\ytsyspj2_shorts\modules\module3\..., yt, null, t, t, 2026-03-25 22:38:08.601305+00).
+
+2026-03-26 03:38:07,292 [INFO]   ✅ YouTube → youtube.com/watch?v=EMtxQPXuP04
+2026-03-26 03:38:07,293 [INFO]   TikTok: using session cookie method
+2026-03-26 03:38:07,293 [ERROR]   ❌ TikTok error: TIKTOK_SESSION_ID not set — skipping TikTok upload
+2026-03-26 03:38:07,990 [WARNING]   Topic 11 — partial upload (will retry next run)
+2026-03-26 03:38:13,565 [INFO] ──────────────────────────────────────────────────
+2026-03-26 03:38:13,566 [INFO]   id=12 | $13 Will Change How You See Money #Shorts
+2026-03-26 03:38:17,076 [WARNING] record_upload failed: new row for relation "uploads" violates check constraint "uploads_slot_check"
+DETAIL:  Failing row contains (3, 12, siG4Z7fxhns, C:\Users\sheik\OneDrive\Desktop\ytsyspj2_shorts\modules\module3\..., yt, null, t, t, 2026-03-25 22:38:18.390458+00).
+
+2026-03-26 03:38:17,078 [INFO]   ✅ YouTube → youtube.com/watch?v=siG4Z7fxhns
+2026-03-26 03:38:17,079 [INFO]   TikTok: using session cookie method
+2026-03-26 03:38:17,080 [ERROR]   ❌ TikTok error: TIKTOK_SESSION_ID not set — skipping TikTok upload
+2026-03-26 03:38:17,872 [WARNING]   Topic 12 — partial upload (will retry next run)
+2026-03-26 03:38:23,235 [INFO] ============================================================
+2026-03-26 03:38:23,236 [INFO] Done. 3 video(s) processed.

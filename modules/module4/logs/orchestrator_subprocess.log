@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "/home/os1/ytsys/modules/module1/script.py", line 71, in <module>
+    raise RuntimeError("DATABASE_URL not set and not found in config.ini [db].")
+RuntimeError: DATABASE_URL not set and not found in config.ini [db].
+2025-09-26 18:57:25,885 [INFO] Loaded config from /home/os1/ytsys/config/config.ini
+2025-09-26 18:57:26,497 [INFO] Starting audio batch (size=5,backend=auto,workers=3)
+2025-09-26 18:57:26,497 [INFO] Soft cost est ~$0.25
+2025-09-26 18:57:26,548 [INFO] No scripted topics
+2025-09-26 18:57:27,071 [INFO] Fetching clips for tag 'gratitude'
+2025-09-26 23:05:36,566 [INFO] Loaded config from /home/os1/ytsys/config/config.ini
+2025-09-26 23:05:36,651 [INFO] Starting script.py (dry_run=False, short_batch=10, long_enabled=False)
+2025-09-26 23:05:36,685 [INFO] No new topics found.
+2025-09-26 23:05:37,126 [INFO] Loaded config from /home/os1/ytsys/config/config.ini
+2025-09-26 23:05:37,292 [INFO] Starting audio batch (size=5,backend=auto,workers=3)
+2025-09-26 23:05:37,293 [INFO] Soft cost est ~$0.25
+2025-09-26 23:05:37,325 [INFO] No scripted topics
+2025-09-26 23:05:37,703 [INFO] Fetching clips for tag 'gratitude'
+2025-09-26 23:18:28,978 [WARNING] Download failed https://videos.pexels.com/video-files/4057913/4057913-uhd_2160_4096_25fps.mp4: HTTPSConnectionPool(host='videos.pexels.com', port=443): Read timed out.

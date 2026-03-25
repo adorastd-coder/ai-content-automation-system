@@ -1,0 +1,152 @@
+[
+  {
+    "fact": "Nike paid a design student $35 for their swoosh logo in 1971.",
+    "key_phrase": "Logo for $35",
+    "mood": "neutral",
+    "niche": "founder"
+  },
+  {
+    "fact": "McDonald's makes more money from real estate than from selling burgers.",
+    "key_phrase": "Real estate empire",
+    "mood": "hype",
+    "niche": "business"
+  },
+  {
+    "fact": "Coca-Cola's secret formula has been kept in a vault since 1919.",
+    "key_phrase": "Formula in vault",
+    "mood": "neutral",
+    "niche": "business"
+  },
+  {
+    "fact": "Amazon was almost called Cadabra until a lawyer misheard it as Cadaver.",
+    "key_phrase": "Cadabra to Amazon",
+    "mood": "uplifting",
+    "niche": "founder"
+  },
+  {
+    "fact": "The word 'free' increases click-through rates by 25%.",
+    "key_phrase": "Free boosts clicks",
+    "mood": "hype",
+    "niche": "marketing"
+  },
+  {
+    "fact": "Red Bull gives you wings? The company lost $4 billion on the slogan.",
+    "key_phrase": "Wings cost billions",
+    "mood": "dark",
+    "niche": "business"
+  },
+  {
+    "fact": "Apple's first computer, the Apple I, sold for $666.66 in 1976.",
+    "key_phrase": "666.66 price tag",
+    "mood": "neutral",
+    "niche": "founder"
+  },
+  {
+    "fact": "Starbucks spends more on health insurance for employees than on coffee beans.",
+    "key_phrase": "Health over coffee",
+    "mood": "neutral",
+    "niche": "business"
+  },
+  {
+    "fact": "The average person sees 4,000 to 10,000 ads per day.",
+    "key_phrase": "Thousands of ads",
+    "mood": "hype",
+    "niche": "consumer"
+  },
+  {
+    "fact": "Google's original name was Backrub, inspired by its backlink analysis.",
+    "key_phrase": "Backrub to Google",
+    "mood": "uplifting",
+    "niche": "founder"
+  },
+  {
+    "fact": "The 'halo effect' makes people assume a good-looking product is also high quality.",
+    "key_phrase": "Halo effect",
+    "mood": "neutral",
+    "niche": "marketing"
+  },
+  {
+    "fact": "Walmart's net income in 2023 was over $13 billion.",
+    "key_phrase": "$13B net income",
+    "mood": "hype",
+    "niche": "business"
+  },
+  {
+    "fact": "The first YouTube video was uploaded in 2005 by co-founder Jawed Karim.",
+    "key_phrase": "First YouTube video",
+    "mood": "neutral",
+    "niche": "founder"
+  },
+  {
+    "fact": "People are more likely to buy a product if it's priced at $9.99 instead of $10.",
+    "key_phrase": "Left-digit effect",
+    "mood": "neutral",
+    "niche": "consumer"
+  },
+  {
+    "fact": "Tesla's market cap once exceeded the entire auto industry combined.",
+    "key_phrase": "Bigger than auto",
+    "mood": "hype",
+    "niche": "business"
+  },
+  {
+    "fact": "The 'scarcity principle' makes limited edition items 50% more desirable.",
+    "key_phrase": "Scarcity principle",
+    "mood": "neutral",
+    "niche": "marketing"
+  },
+  {
+    "fact": "Pepsi was originally called 'Brad's Drink' when it was invented in 1893.",
+    "key_phrase": "Brad's Drink",
+    "mood": "uplifting",
+    "niche": "founder"
+  },
+  {
+    "fact": "The average person spends 6 hours a day consuming media.",
+    "key_phrase": "6 hours media",
+    "mood": "hype",
+    "niche": "consumer"
+  },
+  {
+    "fact": "Facebook paid $19 billion for WhatsApp in 2014.",
+    "key_phrase": "$19B for WhatsApp",
+    "mood": "hype",
+    "niche": "business"
+  },
+  {
+    "fact": "The 'decoy effect' makes a third option influence your choice between two others.",
+    "key_phrase": "Decoy effect",
+    "mood": "neutral",
+    "niche": "marketing"
+  },
+  {
+    "fact": "Microsoft's first product was a BASIC interpreter for the Altair 8800.",
+    "key_phrase": "First Microsoft product",
+    "mood": "neutral",
+    "niche": "founder"
+  },
+  {
+    "fact": "The 'bandwagon effect' makes people buy products that others are buying.",
+    "key_phrase": "Bandwagon effect",
+    "mood": "neutral",
+    "niche": "marketing"
+  },
+  {
+    "fact": "Coca-Cola's market share in the soda industry is over 40%.",
+    "key_phrase": "40% market share",
+    "mood": "hype",
+    "niche": "business"
+  },
+  {
+    "fact": "The 'anchoring effect' makes the first price you see the reference point.",
+    "key_phrase": "Anchoring effect",
+    "mood": "neutral",
+    "niche": "marketing"
+  },
+  {
+    "fact": "Amazon's first office was a garage in Bellevue, Washington.",
+    "key_phrase": "Garage beginnings",
+    "mood": "uplifting",
+    "niche": "founder"
+  }
+]
