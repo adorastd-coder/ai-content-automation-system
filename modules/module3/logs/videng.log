@@ -1,0 +1,468 @@
+2026-03-25 01:51:46,955 [INFO] Loaded config from C:\Users\sheik\OneDrive\Desktop\ytsyspj2_shorts\env\config.ini
+2026-03-25 01:51:46,956 [INFO] =======================================================
+2026-03-25 01:51:46,957 [INFO] Adora Studios — videng.py starting
+2026-03-25 01:51:46,961 [INFO]   Resolution : 1080x1920 @ 42fps
+2026-03-25 01:51:46,962 [INFO]   Word timing: 0.5s base / 0.65s hook
+2026-03-25 01:51:46,963 [INFO]   Gap frames : 5 (119ms between words)
+2026-03-25 01:51:46,964 [INFO]   Pulse      : DISABLED (clean fixed scale)
+2026-03-25 01:51:46,965 [INFO]   Music vol  : 0.15
+2026-03-25 01:51:46,966 [INFO]   Batch size : 3
+2026-03-25 01:51:46,967 [INFO] =======================================================
+2026-03-25 01:51:48,962 [INFO] Processing 3 topics...
+2026-03-25 01:51:48,963 [INFO] 
+[1/3] fact: Nike paid a design student $35 for their swoosh logo in 1971
+2026-03-25 01:51:48,964 [INFO]   id=1 | mood=neutral | scheme=neutral | words=67 | fps=42
+2026-03-25 01:54:07,401 [INFO]   Rendered 67 words → 1772 frames (42.2s @ 42fps)
+2026-03-25 01:54:07,406 [WARNING]   No music found — video will be silent
+2026-03-25 01:54:57,973 [INFO]   Video saved: 1.mp4 (0.4 MB, 42.2s @ 42fps)
+2026-03-25 01:54:59,454 [INFO]   id=1 ✅ → video
+2026-03-25 01:54:59,457 [INFO] 
+[2/3] fact: McDonald's makes more money from real estate than from selli
+2026-03-25 01:54:59,458 [INFO]   id=2 | mood=hype | scheme=hype | words=62 | fps=42
+2026-03-25 01:57:45,504 [INFO]   Rendered 62 words → 1618 frames (38.5s @ 42fps)
+2026-03-25 01:57:45,513 [WARNING]   No music found — video will be silent
+2026-03-25 23:43:36,333 [INFO] Config loaded from C:\Users\sheik\OneDrive\Desktop\ytsyspj2_shorts\env\config.ini
+2026-03-25 23:43:36,341 [WARNING] JAMENDO_CLIENT_ID not set — Jamendo auto-download disabled
+2026-03-25 23:43:36,344 [WARNING] PIXABAY_API_KEY not set — Pixabay fallback disabled
+2026-03-25 23:43:38,536 [INFO] =======================================================
+2026-03-25 23:43:38,538 [INFO] Adora Studios — videng_ch2.py v3.0
+2026-03-25 23:43:38,543 [INFO]   1080x1920 @ 42fps | AI: llama-3.1-8b-instant
+2026-03-25 23:43:38,546 [INFO]   Word classes: ['emphasis', 'hook', 'normal', 'number', 'shock', 'whisper']
+2026-03-25 23:43:38,547 [INFO]   Jamendo  : DISABLED (set JAMENDO_CLIENT_ID)
+2026-03-25 23:43:38,548 [INFO]   Pixabay  : DISABLED (set PIXABAY_API_KEY)
+2026-03-25 23:43:38,548 [INFO]   Logo     : not found (skipping)
+2026-03-25 23:43:38,551 [INFO]   Music vol: 0.15 | Batch: 3
+2026-03-25 23:43:38,552 [INFO] =======================================================
+2026-03-25 23:43:41,327 [INFO] Music library: 0 tracks | Processing 3 topics...
+2026-03-25 23:43:41,327 [INFO] 
+───────────────────────────────────────────────────────
+2026-03-25 23:43:41,329 [INFO]   id=2 | mood=hype | words=62
+2026-03-25 23:43:41,329 [INFO]   fact: McDonald's makes more money from real estate than from selling bu
+2026-03-25 23:43:41,330 [INFO]   [1/4] AI word classification...
+2026-03-25 23:43:45,633 [WARNING]   AI attempt 1 failed: Error code: 400 - {'error': {'message': 'llama-3.1-8b-instant is not a valid model ID', 'code': 400}, 'user_id': 'user_3BPEWsmXGNAJUuFxjuUelfRab4j'}
+2026-03-25 23:43:47,991 [WARNING]   AI attempt 2 failed: Error code: 400 - {'error': {'message': 'llama-3.1-8b-instant is not a valid model ID', 'code': 400}, 'user_id': 'user_3BPEWsmXGNAJUuFxjuUelfRab4j'}
+2026-03-25 23:43:52,129 [WARNING]   AI attempt 3 failed: Error code: 400 - {'error': {'message': 'llama-3.1-8b-instant is not a valid model ID', 'code': 400}, 'user_id': 'user_3BPEWsmXGNAJUuFxjuUelfRab4j'}
+2026-03-25 23:43:58,130 [WARNING]   AI failed all retries — using rule-based fallback
+2026-03-25 23:43:58,132 [INFO]   [2/4] Music resolution...
+2026-03-25 23:43:58,135 [INFO]   No music in music/hype/ — attempting auto-download...
+2026-03-25 23:44:01,142 [WARNING]   Auto-download failed for mood=hype — will render silent
+2026-03-25 23:44:01,144 [WARNING]   No music found — silent video
+2026-03-25 23:44:01,145 [INFO]   [3/4] Rendering frames...
+2026-03-26 00:01:37,540 [INFO] Config loaded from C:\Users\sheik\OneDrive\Desktop\ytsyspj2_shorts\env\config.ini
+2026-03-26 00:01:37,545 [WARNING] JAMENDO_CLIENT_ID not set — Jamendo auto-download disabled
+2026-03-26 00:01:37,546 [WARNING] PIXABAY_API_KEY not set — Pixabay fallback disabled
+2026-03-26 00:01:38,915 [INFO] =======================================================
+2026-03-26 00:01:38,916 [INFO] Adora Studios — videng_ch2.py v3.0
+2026-03-26 00:01:38,917 [INFO]   1080x1920 @ 42fps | AI: llama-3.1-8b-instant
+2026-03-26 00:01:38,918 [INFO]   Word classes: ['emphasis', 'hook', 'normal', 'number', 'shock', 'whisper']
+2026-03-26 00:01:38,918 [INFO]   Jamendo  : DISABLED (set JAMENDO_CLIENT_ID)
+2026-03-26 00:01:38,919 [INFO]   Pixabay  : DISABLED (set PIXABAY_API_KEY)
+2026-03-26 00:01:38,920 [INFO]   Logo     : not found (skipping)
+2026-03-26 00:01:38,924 [INFO]   Music vol: 0.15 | Batch: 3
+2026-03-26 00:01:38,926 [INFO] =======================================================
+2026-03-26 00:01:41,495 [INFO] Music library: 0 tracks | Processing 3 topics...
+2026-03-26 00:01:41,497 [INFO] 
+───────────────────────────────────────────────────────
+2026-03-26 00:01:41,498 [INFO]   id=2 | mood=hype | words=62
+2026-03-26 00:01:41,500 [INFO]   fact: McDonald's makes more money from real estate than from selling bu
+2026-03-26 00:01:41,501 [INFO]   [1/4] AI word classification...
+2026-03-26 00:01:45,144 [WARNING]   AI attempt 1 failed: Error code: 400 - {'error': {'message': 'llama-3.1-8b-instant is not a valid model ID', 'code': 400}, 'user_id': 'user_3BPEWsmXGNAJUuFxjuUelfRab4j'}
+2026-03-26 00:01:47,293 [WARNING]   AI attempt 2 failed: Error code: 400 - {'error': {'message': 'llama-3.1-8b-instant is not a valid model ID', 'code': 400}, 'user_id': 'user_3BPEWsmXGNAJUuFxjuUelfRab4j'}
+2026-03-26 00:07:36,273 [INFO] Config loaded from C:\Users\sheik\OneDrive\Desktop\ytsyspj2_shorts\env\config.ini
+2026-03-26 00:07:36,274 [WARNING] JAMENDO_CLIENT_ID not set — Jamendo auto-download disabled
+2026-03-26 00:07:36,275 [WARNING] PIXABAY_API_KEY not set — Pixabay fallback disabled
+2026-03-26 00:07:37,540 [INFO] =======================================================
+2026-03-26 00:07:37,541 [INFO] Adora Studios — videng_ch2.py v3.0
+2026-03-26 00:07:37,541 [INFO]   1080x1920 @ 42fps | AI: llama-3.1-8b-instant
+2026-03-26 00:07:37,542 [INFO]   Word classes: ['emphasis', 'hook', 'normal', 'number', 'shock', 'whisper']
+2026-03-26 00:07:37,542 [INFO]   Jamendo  : DISABLED (set JAMENDO_CLIENT_ID)
+2026-03-26 00:07:37,543 [INFO]   Pixabay  : DISABLED (set PIXABAY_API_KEY)
+2026-03-26 00:07:37,543 [INFO]   Logo     : not found (skipping)
+2026-03-26 00:07:37,544 [INFO]   Music vol: 0.15 | Batch: 3
+2026-03-26 00:07:37,544 [INFO] =======================================================
+2026-03-26 00:07:39,828 [INFO] Music library: 0 tracks | Processing 3 topics...
+2026-03-26 00:07:39,831 [INFO] 
+───────────────────────────────────────────────────────
+2026-03-26 00:07:39,832 [INFO]   id=2 | mood=hype | words=62
+2026-03-26 00:07:39,833 [INFO]   fact: McDonald's makes more money from real estate than from selling bu
+2026-03-26 00:07:39,834 [INFO]   [1/4] AI word classification...
+2026-03-26 00:08:13,125 [INFO] Config loaded from C:\Users\sheik\OneDrive\Desktop\ytsyspj2_shorts\env\config.ini
+2026-03-26 00:08:13,127 [WARNING] JAMENDO_CLIENT_ID not set — Jamendo auto-download disabled
+2026-03-26 00:08:13,128 [WARNING] PIXABAY_API_KEY not set — Pixabay fallback disabled
+2026-03-26 00:08:14,337 [INFO] =======================================================
+2026-03-26 00:08:14,339 [INFO] Adora Studios — videng_ch2.py v3.0
+2026-03-26 00:08:14,340 [INFO]   1080x1920 @ 42fps | AI: llama-3.1-8b-instant
+2026-03-26 00:08:14,341 [INFO]   Word classes: ['emphasis', 'hook', 'normal', 'number', 'shock', 'whisper']
+2026-03-26 00:08:14,342 [INFO]   Jamendo  : DISABLED (set JAMENDO_CLIENT_ID)
+2026-03-26 00:08:14,343 [INFO]   Pixabay  : DISABLED (set PIXABAY_API_KEY)
+2026-03-26 00:08:14,344 [INFO]   Logo     : not found (skipping)
+2026-03-26 00:08:14,344 [INFO]   Music vol: 0.15 | Batch: 3
+2026-03-26 00:08:14,345 [INFO] =======================================================
+2026-03-26 00:08:16,534 [INFO] Music library: 0 tracks | Processing 3 topics...
+2026-03-26 00:08:16,535 [INFO] 
+───────────────────────────────────────────────────────
+2026-03-26 00:08:16,536 [INFO]   id=2 | mood=hype | words=62
+2026-03-26 00:08:16,537 [INFO]   fact: McDonald's makes more money from real estate than from selling bu
+2026-03-26 00:08:16,538 [INFO]   [1/4] AI word classification...
+2026-03-26 00:09:22,081 [INFO] Config loaded from C:\Users\sheik\OneDrive\Desktop\ytsyspj2_shorts\env\config.ini
+2026-03-26 00:09:23,437 [INFO] =======================================================
+2026-03-26 00:09:23,439 [INFO] Adora Studios — videng_ch2.py v3.0
+2026-03-26 00:09:23,440 [INFO]   1080x1920 @ 42fps | AI: llama-3.1-8b-instant
+2026-03-26 00:09:23,442 [INFO]   Word classes: ['emphasis', 'hook', 'normal', 'number', 'shock', 'whisper']
+2026-03-26 00:09:23,443 [INFO]   Jamendo  : enabled
+2026-03-26 00:09:23,444 [INFO]   Pixabay  : enabled
+2026-03-26 00:09:23,445 [INFO]   Logo     : not found (skipping)
+2026-03-26 00:09:23,446 [INFO]   Music vol: 0.15 | Batch: 3
+2026-03-26 00:09:23,447 [INFO] =======================================================
+2026-03-26 00:09:25,879 [INFO] Music library: 0 tracks | Processing 3 topics...
+2026-03-26 00:09:25,881 [INFO] 
+───────────────────────────────────────────────────────
+2026-03-26 00:09:25,883 [INFO]   id=2 | mood=hype | words=62
+2026-03-26 00:09:25,884 [INFO]   fact: McDonald's makes more money from real estate than from selling bu
+2026-03-26 00:09:25,886 [INFO]   [1/4] AI word classification...
+2026-03-26 00:09:29,742 [WARNING]   AI attempt 1 failed: Connection error.
+2026-03-26 00:09:36,714 [WARNING]   AI attempt 2 failed: Connection error.
+2026-03-26 00:11:37,677 [INFO] Config loaded from C:\Users\sheik\OneDrive\Desktop\ytsyspj2_shorts\env\config.ini
+2026-03-26 00:11:38,924 [INFO] =======================================================
+2026-03-26 00:11:38,925 [INFO] Adora Studios — videng_ch2.py v3.0
+2026-03-26 00:11:38,925 [INFO]   1080x1920 @ 42fps | AI: llama-3.1-8b-instant
+2026-03-26 00:11:38,926 [INFO]   Word classes: ['emphasis', 'hook', 'normal', 'number', 'shock', 'whisper']
+2026-03-26 00:11:38,927 [INFO]   Jamendo  : enabled
+2026-03-26 00:11:38,927 [INFO]   Pixabay  : enabled
+2026-03-26 00:11:38,928 [INFO]   Logo     : not found (skipping)
+2026-03-26 00:11:38,929 [INFO]   Music vol: 0.15 | Batch: 3
+2026-03-26 00:11:38,929 [INFO] =======================================================
+2026-03-26 00:11:47,337 [INFO] Music library: 0 tracks | Processing 3 topics...
+2026-03-26 00:11:47,339 [INFO] 
+───────────────────────────────────────────────────────
+2026-03-26 00:11:47,341 [INFO]   id=2 | mood=hype | words=62
+2026-03-26 00:11:47,343 [INFO]   fact: McDonald's makes more money from real estate than from selling bu
+2026-03-26 00:11:47,344 [INFO]   [1/4] AI word classification...
+2026-03-26 00:11:50,791 [INFO]   AI word classes: {'hook': 1, 'number': 3, 'whisper': 37, 'emphasis': 11, 'shock': 2} | music='epic-hype.mp3'
+2026-03-26 00:11:50,793 [INFO]   [2/4] Music resolution...
+2026-03-26 00:11:50,797 [INFO]   No music in music/hype/ — attempting auto-download...
+2026-03-26 00:11:58,609 [WARNING]   Auto-download failed for mood=hype — will render silent
+2026-03-26 00:11:58,613 [WARNING]   AI pick 'epic-hype.mp3' not found — using fallback
+2026-03-26 00:11:58,617 [WARNING]   No music found — silent video
+2026-03-26 00:11:58,618 [INFO]   [3/4] Rendering frames...
+2026-03-26 00:16:22,973 [INFO]   Frames: 62 words → 1494 frames (35.3s @ 42fps)
+2026-03-26 00:16:22,985 [INFO]   [4/4] Assembling → 2.mp4...
+2026-03-26 00:17:37,051 [INFO]   ✅ 2.mp4 (0.3 MB, 35.3s @ 42fps)
+2026-03-26 00:17:48,485 [INFO]   id=2 ✅ done | 35.3s | music=none
+2026-03-26 00:17:48,692 [INFO] 
+───────────────────────────────────────────────────────
+2026-03-26 00:17:48,706 [INFO]   id=3 | mood=neutral | words=63
+2026-03-26 00:17:48,726 [INFO]   fact: Coca-Cola's secret formula has been kept in a vault since 1919.
+2026-03-26 00:17:48,729 [INFO]   [1/4] AI word classification...
+2026-03-26 00:17:50,714 [WARNING]   AI attempt 1 failed: Expecting property name enclosed in double quotes: line 22 column 22 (char 510)
+2026-03-26 00:17:54,070 [WARNING]   AI attempt 2 failed: Expecting property name enclosed in double quotes: line 22 column 22 (char 510)
+2026-03-26 00:17:59,231 [INFO]   AI word classes: {'normal': 1, 'emphasis': 40, 'whisper': 10, 'number': 2, 'hook': 1} | music='mysterious-ambiance.mp3'
+2026-03-26 00:17:59,233 [INFO]   [2/4] Music resolution...
+2026-03-26 00:17:59,235 [INFO]   No music in music/neutral/ — attempting auto-download...
+2026-03-26 00:18:06,813 [WARNING]   Auto-download failed for mood=neutral — will render silent
+2026-03-26 00:18:06,815 [WARNING]   AI pick 'mysterious-ambiance.mp3' not found — using fallback
+2026-03-26 00:18:06,822 [WARNING]   No music found — silent video
+2026-03-26 00:18:06,824 [INFO]   [3/4] Rendering frames...
+2026-03-26 00:35:14,360 [INFO] Config loaded from C:\Users\sheik\OneDrive\Desktop\ytsyspj2_shorts\env\config.ini
+2026-03-26 00:35:15,873 [INFO] =======================================================
+2026-03-26 00:35:15,874 [INFO] Adora Studios — videng_ch2.py v4.0
+2026-03-26 00:35:15,875 [INFO]   1080x1920 @ 42fps | AI: llama-3.1-8b-instant
+2026-03-26 00:35:15,875 [INFO]   Word classes : ['emphasis', 'hook', 'normal', 'number', 'shock', 'whisper']
+2026-03-26 00:35:15,876 [INFO]   Max words    : 45 (~20s hard cap)  [UPGRADE 1]
+2026-03-26 00:35:15,877 [INFO]   Loop ending  : enabled                      [UPGRADE 2]
+2026-03-26 00:35:15,878 [INFO]   Hook first   : enabled                      [UPGRADE 3]
+2026-03-26 00:35:15,878 [INFO]   Shock gap    : 10 frames (~238ms) [UPGRADE 4]
+2026-03-26 00:35:15,879 [INFO]   Number pulse : [1.0, 1.08, 1.15, 1.08, 1.0]        [UPGRADE 5]
+2026-03-26 00:35:15,880 [INFO]   Jamendo      : enabled
+2026-03-26 00:35:15,881 [INFO]   Pixabay      : enabled
+2026-03-26 00:35:15,885 [INFO]   Logo         : not found
+2026-03-26 00:35:15,886 [INFO]   Music vol    : 0.15 | Batch: 3
+2026-03-26 00:35:15,887 [INFO] =======================================================
+2026-03-26 00:35:18,630 [INFO] Music library: 0 tracks | Processing 3 topics...
+2026-03-26 00:35:18,631 [INFO] 
+───────────────────────────────────────────────────────
+2026-03-26 00:35:18,632 [INFO]   id=3 | mood=neutral | words=63
+2026-03-26 00:35:18,633 [INFO]   fact: Coca-Cola's secret formula has been kept in a vault since 1919.
+2026-03-26 00:35:18,633 [INFO]   [1/4] AI word classification...
+2026-03-26 00:35:21,908 [INFO]   AI word classes: {'hook': 2, 'emphasis': 38, 'whisper': 11, 'normal': 3} | music='Epic_Drama.mp3'
+2026-03-26 00:35:21,910 [INFO]   [2/4] Music resolution...
+2026-03-26 00:35:21,914 [INFO]   No music in music/neutral/ — attempting auto-download...
+2026-03-26 00:35:29,033 [WARNING]   Auto-download failed for mood=neutral — will render silent
+2026-03-26 00:35:29,035 [WARNING]   AI pick 'Epic_Drama.mp3' not found — using fallback
+2026-03-26 00:35:29,041 [WARNING]   No music found — silent video
+2026-03-26 00:35:29,042 [INFO]   [3/4] Rendering frames...
+2026-03-26 00:35:29,044 [INFO]   Script trimmed: 63 → 42 words (20s cap, removed 21 words)
+2026-03-26 00:44:51,322 [INFO] Config loaded from C:\Users\sheik\OneDrive\Desktop\ytsyspj2_shorts\env\config.ini
+2026-03-26 00:44:52,852 [INFO] =======================================================
+2026-03-26 00:44:52,855 [INFO] Adora Studios — videng_ch2.py v4.0
+2026-03-26 00:44:52,861 [INFO]   1080x1920 @ 42fps | AI: llama-3.1-8b-instant
+2026-03-26 00:44:52,862 [INFO]   Word classes : ['emphasis', 'hook', 'normal', 'number', 'shock', 'whisper']
+2026-03-26 00:44:52,863 [INFO]   Max words    : 45 (~20s hard cap)  [UPGRADE 1]
+2026-03-26 00:44:52,865 [INFO]   Loop ending  : enabled                      [UPGRADE 2]
+2026-03-26 00:44:52,865 [INFO]   Hook first   : enabled                      [UPGRADE 3]
+2026-03-26 00:44:52,867 [INFO]   Shock gap    : 10 frames (~238ms) [UPGRADE 4]
+2026-03-26 00:44:52,868 [INFO]   Number pulse : [1.0, 1.08, 1.15, 1.08, 1.0]        [UPGRADE 5]
+2026-03-26 00:44:52,869 [INFO]   Jamendo      : enabled
+2026-03-26 00:44:52,876 [INFO]   Pixabay      : enabled
+2026-03-26 00:44:52,880 [INFO]   Logo         : not found
+2026-03-26 00:44:52,882 [INFO]   Music vol    : 0.15 | Batch: 3
+2026-03-26 00:44:52,883 [INFO] =======================================================
+2026-03-26 00:44:55,732 [INFO] Music library: 0 tracks | Processing 3 topics...
+2026-03-26 00:44:55,735 [INFO] 
+───────────────────────────────────────────────────────
+2026-03-26 00:44:55,738 [INFO]   id=3 | mood=neutral | words=63
+2026-03-26 00:44:55,741 [INFO]   fact: Coca-Cola's secret formula has been kept in a vault since 1919.
+2026-03-26 00:44:55,743 [INFO]   [1/4] AI word classification...
+2026-03-26 00:44:59,424 [WARNING]   AI attempt 1 failed: Expecting property name enclosed in double quotes: line 22 column 22 (char 510)
+2026-03-26 00:45:02,752 [INFO]   AI word classes: {'hook': 2, 'emphasis': 40, 'whisper': 10, 'normal': 3} | music='Epic_Mystery.mp3'
+2026-03-26 00:45:02,755 [INFO]   [2/4] Music resolution...
+2026-03-26 00:45:02,762 [INFO]   No music in music/neutral/ — attempting auto-download...
+2026-03-26 00:45:11,736 [WARNING]   Auto-download failed for mood=neutral — will render silent
+2026-03-26 00:45:11,745 [WARNING]   AI pick 'Epic_Mystery.mp3' not found — using fallback
+2026-03-26 00:45:11,756 [WARNING]   No music found — silent video
+2026-03-26 00:45:11,759 [INFO]   [3/4] Rendering frames...
+2026-03-26 00:45:11,763 [INFO]   Script trimmed: 63 → 42 words (20s cap, removed 21 words)
+2026-03-26 00:55:43,272 [INFO] Config loaded from C:\Users\sheik\OneDrive\Desktop\ytsyspj2_shorts\env\config.ini
+2026-03-26 00:55:44,044 [INFO] =======================================================
+2026-03-26 00:55:44,044 [INFO] Adora Studios — videng_ch2.py v4.0
+2026-03-26 00:55:44,045 [INFO]   1080x1920 @ 42fps | AI: llama-3.1-8b-instant
+2026-03-26 00:55:44,045 [INFO]   Word classes : ['emphasis', 'hook', 'normal', 'number', 'shock', 'whisper']
+2026-03-26 00:55:44,046 [INFO]   Max words    : 45 (~20s hard cap)  [UPGRADE 1]
+2026-03-26 00:55:44,046 [INFO]   Loop ending  : enabled                      [UPGRADE 2]
+2026-03-26 00:55:44,046 [INFO]   Hook first   : enabled                      [UPGRADE 3]
+2026-03-26 00:55:44,047 [INFO]   Shock gap    : 10 frames (~238ms) [UPGRADE 4]
+2026-03-26 00:55:44,048 [INFO]   Number pulse : [1.0, 1.08, 1.15, 1.08, 1.0]        [UPGRADE 5]
+2026-03-26 00:55:44,048 [INFO]   Jamendo      : enabled
+2026-03-26 00:55:44,049 [INFO]   Pixabay      : enabled
+2026-03-26 00:55:44,049 [INFO]   Logo         : not found
+2026-03-26 00:55:44,049 [INFO]   Music vol    : 0.15 | Batch: 3
+2026-03-26 00:55:44,050 [INFO] =======================================================
+2026-03-26 00:55:46,554 [INFO] Music library: 0 tracks | Processing 3 topics...
+2026-03-26 00:55:46,556 [INFO] 
+───────────────────────────────────────────────────────
+2026-03-26 00:55:46,557 [INFO]   id=3 | mood=neutral | words=63
+2026-03-26 00:55:46,558 [INFO]   fact: Coca-Cola's secret formula has been kept in a vault since 1919.
+2026-03-26 00:55:46,558 [INFO]   [1/4] AI word classification...
+2026-03-26 00:55:49,122 [WARNING]   AI attempt 1 failed: Expecting property name enclosed in double quotes: line 22 column 22 (char 510)
+2026-03-26 00:55:52,695 [WARNING]   AI attempt 2 failed: Expecting property name enclosed in double quotes: line 22 column 22 (char 510)
+2026-03-26 00:55:58,152 [INFO]   AI word classes: {'hook': 2, 'emphasis': 40, 'whisper': 10, 'number': 2} | music='epic-inspiring-business-motivation.mp3'
+2026-03-26 00:55:58,152 [INFO]   [2/4] Music resolution...
+2026-03-26 00:55:58,153 [WARNING]   AI pick 'epic-inspiring-business-motivation.mp3' not found — using fallback
+2026-03-26 00:55:58,154 [INFO]   Music: fallback → mondamusic-lofi-beats-499181.mp3
+2026-03-26 00:55:58,155 [INFO]   [3/4] Rendering frames...
+2026-03-26 00:55:58,155 [INFO]   Script trimmed: 63 → 42 words (20s cap, removed 21 words)
+2026-03-26 00:57:56,012 [INFO]   Loop ending: 3 frames appended
+2026-03-26 00:57:56,018 [INFO]   Frames: 42 words → 1158 frames (27.6s @ 42fps)
+2026-03-26 00:57:56,056 [INFO]   [4/4] Assembling → 3.mp4...
+2026-03-26 00:58:44,225 [INFO]   ✅ 3.mp4 (0.8 MB, 27.6s @ 42fps)
+2026-03-26 00:58:45,745 [INFO]   id=3 ✅ done | 27.6s | music=mondamusic-lofi-beats-499181.mp3
+2026-03-26 00:58:45,748 [INFO] 
+───────────────────────────────────────────────────────
+2026-03-26 00:58:45,748 [INFO]   id=4 | mood=uplifting | words=63
+2026-03-26 00:58:45,749 [INFO]   fact: Amazon was almost called Cadabra until a lawyer misheard it as Ca
+2026-03-26 00:58:45,750 [INFO]   [1/4] AI word classification...
+2026-03-26 00:58:46,870 [INFO]   AI word classes: {'hook': 2, 'normal': 16, 'whisper': 16, 'emphasis': 21, 'number': 1} | music='Uplifting-Energy.mp3'
+2026-03-26 00:58:46,871 [INFO]   [2/4] Music resolution...
+2026-03-26 00:58:46,872 [WARNING]   AI pick 'Uplifting-Energy.mp3' not found — using fallback
+2026-03-26 00:58:46,874 [INFO]   Music: fallback → alexgrohl-uplifting-summer-478801.mp3
+2026-03-26 00:58:46,875 [INFO]   [3/4] Rendering frames...
+2026-03-26 00:58:46,876 [INFO]   Script trimmed: 63 → 36 words (20s cap, removed 27 words)
+2026-03-26 01:00:28,877 [INFO]   Loop ending: 3 frames appended
+2026-03-26 01:00:28,881 [INFO]   Frames: 36 words → 912 frames (21.6s @ 42fps)
+2026-03-26 01:00:28,890 [INFO]   [4/4] Assembling → 4.mp4...
+2026-03-26 01:00:58,229 [INFO]   ✅ 4.mp4 (0.6 MB, 21.6s @ 42fps)
+2026-03-26 01:00:59,479 [INFO]   id=4 ✅ done | 21.6s | music=alexgrohl-uplifting-summer-478801.mp3
+2026-03-26 01:00:59,484 [INFO] 
+───────────────────────────────────────────────────────
+2026-03-26 01:00:59,485 [INFO]   id=5 | mood=hype | words=61
+2026-03-26 01:00:59,486 [INFO]   fact: The word 'free' increases click-through rates by 25%.
+2026-03-26 01:00:59,487 [INFO]   [1/4] AI word classification...
+2026-03-26 01:01:00,802 [INFO]   AI word classes: {'hook': 1, 'normal': 1, 'emphasis': 27, 'whisper': 21, 'number': 2} | music='epic-hype.mp3'
+2026-03-26 01:01:00,803 [INFO]   [2/4] Music resolution...
+2026-03-26 01:01:00,805 [WARNING]   AI pick 'epic-hype.mp3' not found — using fallback
+2026-03-26 01:01:00,806 [INFO]   Music: fallback → the_mountain-phonk-phonk-music-505180.mp3
+2026-03-26 01:01:00,807 [INFO]   [3/4] Rendering frames...
+2026-03-26 01:01:00,808 [INFO]   Script trimmed: 61 → 39 words (20s cap, removed 22 words)
+2026-03-26 01:02:39,418 [INFO]   Loop ending: 3 frames appended
+2026-03-26 01:02:39,420 [INFO]   Frames: 39 words → 1002 frames (23.8s @ 42fps)
+2026-03-26 01:02:39,426 [INFO]   [4/4] Assembling → 5.mp4...
+2026-03-26 01:03:07,865 [INFO]   ✅ 5.mp4 (0.7 MB, 23.8s @ 42fps)
+2026-03-26 01:03:08,729 [INFO]   id=5 ✅ done | 23.8s | music=the_mountain-phonk-phonk-music-505180.mp3
+2026-03-26 01:03:08,759 [INFO] =======================================================
+2026-03-26 01:03:08,769 [INFO] Done: 3 ok, 0 failed | C:\Users\sheik\OneDrive\Desktop\ytsyspj2_shorts\modules\module3\final_videos
+2026-03-26 01:30:57,070 [INFO] Config loaded from C:\Users\sheik\OneDrive\Desktop\ytsyspj2_shorts\env\config.ini
+2026-03-26 01:30:58,193 [INFO] =======================================================
+2026-03-26 01:30:58,193 [INFO] Adora Studios — videng_ch2.py v4.0
+2026-03-26 01:30:58,195 [INFO]   1080x1920 @ 42fps | AI: llama-3.1-8b-instant
+2026-03-26 01:30:58,196 [INFO]   Word classes : ['emphasis', 'hook', 'normal', 'number', 'shock', 'whisper']
+2026-03-26 01:30:58,197 [INFO]   Max words    : 45 (~20s hard cap)  [UPGRADE 1]
+2026-03-26 01:30:58,197 [INFO]   Loop ending  : enabled                      [UPGRADE 2]
+2026-03-26 01:30:58,198 [INFO]   Hook first   : enabled                      [UPGRADE 3]
+2026-03-26 01:30:58,199 [INFO]   Shock gap    : 10 frames (~238ms) [UPGRADE 4]
+2026-03-26 01:30:58,200 [INFO]   Number pulse : [1.0, 1.08, 1.15, 1.08, 1.0]        [UPGRADE 5]
+2026-03-26 01:30:58,201 [INFO]   Jamendo      : enabled
+2026-03-26 01:30:58,201 [INFO]   Pixabay      : enabled
+2026-03-26 01:30:58,202 [INFO]   Logo         : not found
+2026-03-26 01:30:58,202 [INFO]   Music vol    : 0.15 | Batch: 3
+2026-03-26 01:30:58,203 [INFO] =======================================================
+2026-03-26 01:31:00,556 [INFO] Music library: 0 tracks | Processing 3 topics...
+2026-03-26 01:31:00,556 [INFO] 
+───────────────────────────────────────────────────────
+2026-03-26 01:31:00,557 [INFO]   id=6 | mood=dark | words=49
+2026-03-26 01:31:00,557 [INFO]   fact: Red Bull gives you wings? The company lost $4 billion on the slog
+2026-03-26 01:31:00,558 [INFO]   [1/4] AI word classification...
+2026-03-26 01:31:02,982 [INFO]   AI word classes: {'hook': 1, 'number': 1, 'emphasis': 25, 'whisper': 16} | music='ominous-dark-ambiance.mp3'
+2026-03-26 01:31:02,983 [INFO]   [2/4] Music resolution...
+2026-03-26 01:31:02,984 [INFO]   Music: fallback → soulfuljamtracks-dark-ambient-dreamscape-495570.mp3
+2026-03-26 01:31:02,985 [INFO]   [3/4] Rendering frames...
+2026-03-26 01:31:02,986 [INFO]   Script trimmed: 49 → 44 words (20s cap, removed 5 words)
+2026-03-26 01:32:51,810 [INFO]   Loop ending: 3 frames appended
+2026-03-26 01:32:51,811 [INFO]   Frames: 44 words → 1162 frames (27.7s @ 42fps)
+2026-03-26 01:32:51,819 [INFO]   [4/4] Assembling → 6.mp4...
+2026-03-26 01:33:31,840 [INFO]   ✅ 6.mp4 (0.8 MB, 27.7s @ 42fps)
+2026-03-26 01:33:33,549 [INFO]   id=6 ✅ done | 27.7s | music=soulfuljamtracks-dark-ambient-dreamscape-495570.mp3
+2026-03-26 01:33:33,552 [INFO] 
+───────────────────────────────────────────────────────
+2026-03-26 01:33:33,553 [INFO]   id=7 | mood=neutral | words=55
+2026-03-26 01:33:33,554 [INFO]   fact: Apple's first computer, the Apple I, sold for $666.66 in 1976.
+2026-03-26 01:33:33,555 [INFO]   [1/4] AI word classification...
+2026-03-26 01:33:34,345 [INFO]   AI word classes: {'hook': 1, 'emphasis': 27, 'whisper': 19, 'number': 1} | music='epic-inspiring-business-music.mp3'
+2026-03-26 01:33:34,347 [INFO]   [2/4] Music resolution...
+2026-03-26 01:33:34,351 [INFO]   Music: fallback → lemonmusiclab-lofi-lofi-music-499264.mp3
+2026-03-26 01:33:34,352 [INFO]   [3/4] Rendering frames...
+2026-03-26 01:33:34,354 [INFO]   Script trimmed: 55 → 41 words (20s cap, removed 14 words)
+2026-03-26 01:35:04,529 [INFO]   Loop ending: 3 frames appended
+2026-03-26 01:35:04,531 [INFO]   Frames: 41 words → 1067 frames (25.4s @ 42fps)
+2026-03-26 01:35:04,540 [INFO]   [4/4] Assembling → 7.mp4...
+2026-03-26 01:35:39,413 [INFO]   ✅ 7.mp4 (0.7 MB, 25.4s @ 42fps)
+2026-03-26 01:35:40,564 [INFO]   id=7 ✅ done | 25.4s | music=lemonmusiclab-lofi-lofi-music-499264.mp3
+2026-03-26 01:35:40,566 [INFO] 
+───────────────────────────────────────────────────────
+2026-03-26 01:35:40,567 [INFO]   id=8 | mood=neutral | words=48
+2026-03-26 01:35:40,567 [INFO]   fact: Starbucks spends more on health insurance for employees than on c
+2026-03-26 01:35:40,568 [INFO]   [1/4] AI word classification...
+2026-03-26 01:35:41,973 [INFO]   AI word classes: {'hook': 4, 'emphasis': 19, 'whisper': 20, 'normal': 2} | music='relaxed-ambient-music.mp3'
+2026-03-26 01:35:41,974 [INFO]   [2/4] Music resolution...
+2026-03-26 01:35:41,976 [INFO]   Music: fallback → mondamusic-lofi-beats-499181.mp3
+2026-03-26 01:35:41,976 [INFO]   [3/4] Rendering frames...
+2026-03-26 01:35:41,977 [INFO]   Script trimmed: 48 → 38 words (20s cap, removed 10 words)
+2026-03-26 01:37:03,202 [INFO]   Loop ending: 3 frames appended
+2026-03-26 01:37:03,203 [INFO]   Frames: 38 words → 965 frames (22.9s @ 42fps)
+2026-03-26 01:37:03,211 [INFO]   [4/4] Assembling → 8.mp4...
+2026-03-26 01:37:28,895 [INFO]   ✅ 8.mp4 (0.6 MB, 22.9s @ 42fps)
+2026-03-26 01:37:30,249 [INFO]   id=8 ✅ done | 22.9s | music=mondamusic-lofi-beats-499181.mp3
+2026-03-26 01:37:30,294 [INFO] =======================================================
+2026-03-26 01:37:30,304 [INFO] Done: 3 ok, 0 failed | C:\Users\sheik\OneDrive\Desktop\ytsyspj2_shorts\modules\module3\final_videos
+2026-03-26 01:54:04,322 [INFO] Config loaded from C:\Users\sheik\OneDrive\Desktop\ytsyspj2_shorts\env\config.ini
+2026-03-26 01:54:05,256 [INFO] =======================================================
+2026-03-26 01:54:05,257 [INFO] Adora Studios — videng_ch2.py v4.0
+2026-03-26 01:54:05,258 [INFO]   1080x1920 @ 42fps | AI: llama-3.1-8b-instant
+2026-03-26 01:54:05,258 [INFO]   Word classes : ['emphasis', 'hook', 'normal', 'number', 'shock', 'whisper']
+2026-03-26 01:54:05,259 [INFO]   Max words    : 45 (~20s hard cap)  [UPGRADE 1]
+2026-03-26 01:54:05,259 [INFO]   Loop ending  : enabled                      [UPGRADE 2]
+2026-03-26 01:54:05,260 [INFO]   Hook first   : enabled                      [UPGRADE 3]
+2026-03-26 01:54:05,261 [INFO]   Shock gap    : 10 frames (~238ms) [UPGRADE 4]
+2026-03-26 01:54:05,262 [INFO]   Number pulse : [1.0, 1.08, 1.15, 1.08, 1.0]        [UPGRADE 5]
+2026-03-26 01:54:05,262 [INFO]   Jamendo      : enabled
+2026-03-26 01:54:05,263 [INFO]   Pixabay      : enabled
+2026-03-26 01:54:05,263 [INFO]   Logo         : found
+2026-03-26 01:54:05,264 [INFO]   Music vol    : 0.15 | Batch: 3
+2026-03-26 01:54:05,264 [INFO] =======================================================
+2026-03-26 01:54:07,824 [INFO] Music library: 0 tracks | Processing 1 topics...
+2026-03-26 01:54:07,825 [INFO] 
+───────────────────────────────────────────────────────
+2026-03-26 01:54:07,826 [INFO]   id=9 | mood=hype | words=55
+2026-03-26 01:54:07,827 [INFO]   fact: The average person sees 4,000 to 10,000 ads per day.
+2026-03-26 01:54:07,827 [INFO]   [1/4] AI word classification...
+2026-03-26 01:54:10,030 [INFO]   AI word classes: {'hook': 1, 'emphasis': 24, 'whisper': 16, 'normal': 3, 'number': 1} | music='energizing-electronic-beat.mp3'
+2026-03-26 01:54:10,035 [INFO]   [2/4] Music resolution...
+2026-03-26 01:54:10,046 [INFO]   Music: fallback → the_mountain-phonk-phonk-music-496452.mp3
+2026-03-26 01:54:10,049 [INFO]   [3/4] Rendering frames...
+2026-03-26 01:54:10,052 [INFO]   Script trimmed: 55 → 42 words (20s cap, removed 13 words)
+2026-03-26 01:54:10,493 [INFO] Logo loaded
+2026-03-26 01:56:46,020 [INFO]   Loop ending: 3 frames appended
+2026-03-26 01:56:46,024 [INFO]   Frames: 42 words → 1130 frames (26.9s @ 42fps)
+2026-03-26 01:56:46,052 [INFO]   [4/4] Assembling → 9.mp4...
+2026-03-26 01:57:42,623 [INFO]   ✅ 9.mp4 (0.7 MB, 26.9s @ 42fps)
+2026-03-26 01:57:46,759 [INFO]   id=9 ✅ done | 26.9s | music=the_mountain-phonk-phonk-music-496452.mp3
+2026-03-26 01:57:46,793 [INFO] =======================================================
+2026-03-26 01:57:46,795 [INFO] Done: 1 ok, 0 failed | C:\Users\sheik\OneDrive\Desktop\ytsyspj2_shorts\modules\module3\final_videos
+2026-03-26 02:56:26,449 [INFO] Config loaded from C:\Users\sheik\OneDrive\Desktop\ytsyspj2_shorts\env\config.ini
+2026-03-26 02:56:28,206 [INFO] =======================================================
+2026-03-26 02:56:28,255 [INFO] Adora Studios — videng_ch2.py v4.0
+2026-03-26 02:56:28,274 [INFO]   1080x1920 @ 42fps | AI: llama-3.1-8b-instant
+2026-03-26 02:56:28,278 [INFO]   Word classes : ['emphasis', 'hook', 'normal', 'number', 'shock', 'whisper']
+2026-03-26 02:56:28,289 [INFO]   Max words    : 45 (~20s hard cap)  [UPGRADE 1]
+2026-03-26 02:56:28,292 [INFO]   Loop ending  : enabled                      [UPGRADE 2]
+2026-03-26 02:56:28,339 [INFO]   Hook first   : enabled                      [UPGRADE 3]
+2026-03-26 02:56:28,375 [INFO]   Shock gap    : 10 frames (~238ms) [UPGRADE 4]
+2026-03-26 02:56:28,378 [INFO]   Number pulse : [1.0, 1.08, 1.15, 1.08, 1.0]        [UPGRADE 5]
+2026-03-26 02:56:28,384 [INFO]   Jamendo      : enabled
+2026-03-26 02:56:28,388 [INFO]   Pixabay      : enabled
+2026-03-26 02:56:28,393 [INFO]   Logo         : found
+2026-03-26 02:56:28,394 [INFO]   Music vol    : 0.15 | Batch: 3
+2026-03-26 02:56:28,405 [INFO] =======================================================
+2026-03-26 02:56:30,656 [INFO] No scripted topics. Run script.py first.
+2026-03-26 03:12:03,225 [INFO] Config loaded from C:\Users\sheik\OneDrive\Desktop\ytsyspj2_shorts\env\config.ini
+2026-03-26 03:12:04,937 [INFO] =======================================================
+2026-03-26 03:12:04,938 [INFO] Adora Studios — videng_ch2.py v4.0
+2026-03-26 03:12:04,939 [INFO]   1080x1920 @ 42fps | AI: llama-3.1-8b-instant
+2026-03-26 03:12:04,940 [INFO]   Word classes : ['emphasis', 'hook', 'normal', 'number', 'shock', 'whisper']
+2026-03-26 03:12:04,941 [INFO]   Max words    : 45 (~20s hard cap)  [UPGRADE 1]
+2026-03-26 03:12:04,942 [INFO]   Loop ending  : enabled                      [UPGRADE 2]
+2026-03-26 03:12:04,944 [INFO]   Hook first   : enabled                      [UPGRADE 3]
+2026-03-26 03:12:04,949 [INFO]   Shock gap    : 10 frames (~238ms) [UPGRADE 4]
+2026-03-26 03:12:04,951 [INFO]   Number pulse : [1.0, 1.08, 1.15, 1.08, 1.0]        [UPGRADE 5]
+2026-03-26 03:12:04,952 [INFO]   Jamendo      : enabled
+2026-03-26 03:12:04,953 [INFO]   Pixabay      : enabled
+2026-03-26 03:12:04,954 [INFO]   Logo         : found
+2026-03-26 03:12:04,955 [INFO]   Music vol    : 0.15 | Batch: 3
+2026-03-26 03:12:04,956 [INFO] =======================================================
+2026-03-26 03:12:07,603 [INFO] Music library: 0 tracks | Processing 3 topics...
+2026-03-26 03:12:07,605 [INFO] 
+───────────────────────────────────────────────────────
+2026-03-26 03:12:07,607 [INFO]   id=10 | mood=uplifting | words=50
+2026-03-26 03:12:07,609 [INFO]   fact: Google's original name was Backrub, inspired by its backlink anal
+2026-03-26 03:12:07,610 [INFO]   [1/4] AI word classification...
+2026-03-26 03:12:11,378 [INFO]   AI word classes: {'hook': 3, 'emphasis': 24, 'whisper': 16, 'shock': 1, 'number': 1} | music='Uplifting_Motivation.mp3'
+2026-03-26 03:12:11,380 [INFO]   [2/4] Music resolution...
+2026-03-26 03:12:11,388 [INFO]   Music: fallback → nikitakondrashev-uplifting-437014.mp3
+2026-03-26 03:12:11,389 [INFO]   [3/4] Rendering frames...
+2026-03-26 03:12:11,392 [INFO]   Script trimmed: 50 → 39 words (20s cap, removed 11 words)
+2026-03-26 03:12:11,722 [INFO] Logo loaded
+2026-03-26 03:14:12,286 [INFO]   Loop ending: 3 frames appended
+2026-03-26 03:14:12,288 [INFO]   Frames: 39 words → 1048 frames (24.9s @ 42fps)
+2026-03-26 03:14:12,298 [INFO]   [4/4] Assembling → 10.mp4...
+2026-03-26 03:14:47,743 [INFO]   ✅ 10.mp4 (0.7 MB, 24.9s @ 42fps)
+2026-03-26 03:14:49,395 [INFO]   id=10 ✅ done | 24.9s | music=nikitakondrashev-uplifting-437014.mp3
+2026-03-26 03:14:49,406 [INFO] 
+───────────────────────────────────────────────────────
+2026-03-26 03:14:49,407 [INFO]   id=11 | mood=neutral | words=40
+2026-03-26 03:14:49,407 [INFO]   fact: The 'halo effect' makes people assume a good-looking product is a
+2026-03-26 03:14:49,435 [INFO]   [1/4] AI word classification...
+2026-03-26 03:14:50,174 [INFO]   AI word classes: {'hook': 1, 'emphasis': 20, 'number': 1, 'whisper': 14} | music='energetic-upbeat-music.mp3'
+2026-03-26 03:14:50,175 [INFO]   [2/4] Music resolution...
+2026-03-26 03:14:50,180 [INFO]   Music: fallback → mondamusic-lofi-beats-499181.mp3
+2026-03-26 03:14:50,181 [INFO]   [3/4] Rendering frames...
+2026-03-26 03:17:35,362 [INFO]   Loop ending: 3 frames appended
+2026-03-26 03:17:35,365 [INFO]   Frames: 40 words → 1039 frames (24.7s @ 42fps)
+2026-03-26 03:17:35,384 [INFO]   [4/4] Assembling → 11.mp4...
+2026-03-26 03:18:27,370 [INFO]   ✅ 11.mp4 (0.7 MB, 24.7s @ 42fps)
+2026-03-26 03:18:30,631 [INFO]   id=11 ✅ done | 24.7s | music=mondamusic-lofi-beats-499181.mp3
+2026-03-26 03:18:30,637 [INFO] 
+───────────────────────────────────────────────────────
+2026-03-26 03:18:30,686 [INFO]   id=12 | mood=hype | words=52
+2026-03-26 03:18:30,722 [INFO]   fact: Walmart's net income in 2023 was over $13 billion.
+2026-03-26 03:18:30,754 [INFO]   [1/4] AI word classification...
+2026-03-26 03:18:32,796 [INFO]   AI word classes: {'number': 3, 'emphasis': 37, 'whisper': 6, 'normal': 2, 'hook': 1} | music='epic-hype-beat.mp3'
+2026-03-26 03:18:32,800 [INFO]   [2/4] Music resolution...
+2026-03-26 03:18:32,813 [INFO]   Music: fallback → the_mountain-phonk-phonk-music-505180.mp3
+2026-03-26 03:18:32,828 [INFO]   [3/4] Rendering frames...
+2026-03-26 03:18:32,831 [INFO]   Script trimmed: 52 → 39 words (20s cap, removed 13 words)
+2026-03-26 03:22:27,346 [INFO]   Loop ending: 3 frames appended
+2026-03-26 03:22:27,347 [INFO]   Frames: 39 words → 1110 frames (26.5s @ 42fps)
+2026-03-26 03:22:27,359 [INFO]   [4/4] Assembling → 12.mp4...
+2026-03-26 03:23:22,945 [INFO]   ✅ 12.mp4 (0.8 MB, 26.5s @ 42fps)
+2026-03-26 03:23:24,755 [INFO]   id=12 ✅ done | 26.5s | music=the_mountain-phonk-phonk-music-505180.mp3
+2026-03-26 03:23:24,769 [INFO] =======================================================
+2026-03-26 03:23:24,770 [INFO] Done: 3 ok, 0 failed | C:\Users\sheik\OneDrive\Desktop\ytsyspj2_shorts\modules\module3\final_videos

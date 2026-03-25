@@ -1,0 +1,146 @@
+[
+  {
+    "fact": "Nike paid a design student $35 for their swoosh logo in 1971.",
+    "key_phrase": "cheap logo deal",
+    "mood": "neutral",
+    "niche": "founder"
+  },
+  {
+    "fact": "McDonald's makes more money from real estate than from selling burgers.",
+    "key_phrase": "real estate profits",
+    "mood": "neutral",
+    "niche": "business"
+  },
+  {
+    "fact": "Coca-Cola's secret formula has been kept in a vault since 1919.",
+    "key_phrase": "secret vault",
+    "mood": "hype",
+    "niche": "founder"
+  },
+  {
+    "fact": "The word 'free' increases click-through rates by 25%.",
+    "key_phrase": "free boost",
+    "mood": "neutral",
+    "niche": "marketing"
+  },
+  {
+    "fact": "Amazon was almost called Cadabra until a lawyer misheard it as Cadaver.",
+    "key_phrase": "almost Cadaver",
+    "mood": "neutral",
+    "niche": "founder"
+  },
+  {
+    "fact": "Apple's first computer sold for $666.66 in 1976.",
+    "key_phrase": "devil price",
+    "mood": "neutral",
+    "niche": "business"
+  },
+  {
+    "fact": "Red Bull was created by an Austrian who copied a Thai energy drink.",
+    "key_phrase": "copycat success",
+    "mood": "neutral",
+    "niche": "founder"
+  },
+  {
+    "fact": "Pepsi once had a navy with 17 submarines and a cruiser.",
+    "key_phrase": "Pepsi navy",
+    "mood": "hype",
+    "niche": "business"
+  },
+  {
+    "fact": "The average person sees 4,000-10,000 ads per day.",
+    "key_phrase": "ad overload",
+    "mood": "neutral",
+    "niche": "consumer"
+  },
+  {
+    "fact": "Starbucks spends more on healthcare than on coffee beans.",
+    "key_phrase": "healthcare costs",
+    "mood": "neutral",
+    "niche": "business"
+  },
+  {
+    "fact": "Price tags ending in .99 make people perceive them as cheaper.",
+    "key_phrase": "left-digit effect",
+    "mood": "neutral",
+    "niche": "marketing"
+  },
+  {
+    "fact": "People trust brands with blue logos more than red ones.",
+    "key_phrase": "blue trust",
+    "mood": "neutral",
+    "niche": "marketing"
+  },
+  {
+    "fact": "The first iPhone cost $499 in 2007, now worth over $50,000 in rare auctions.",
+    "key_phrase": "iPhone value",
+    "mood": "hype",
+    "niche": "business"
+  },
+  {
+    "fact": "Google's first server was built in a Lego case.",
+    "key_phrase": "Lego server",
+    "mood": "neutral",
+    "niche": "founder"
+  },
+  {
+    "fact": "People are 80% more likely to buy when they see social proof.",
+    "key_phrase": "social proof power",
+    "mood": "neutral",
+    "niche": "marketing"
+  },
+  {
+    "fact": "The average person spends 6.3 hours daily on social media.",
+    "key_phrase": "social media hours",
+    "mood": "neutral",
+    "niche": "consumer"
+  },
+  {
+    "fact": "Tesla's market cap once exceeded the entire auto industry combined.",
+    "key_phrase": "Tesla dominance",
+    "mood": "hype",
+    "niche": "business"
+  },
+  {
+    "fact": "Coca-Cola once contained cocaine until 1929.",
+    "key_phrase": "cocaine drink",
+    "mood": "dark",
+    "niche": "founder"
+  },
+  {
+    "fact": "The average person makes 35,000 decisions daily, 200 about food.",
+    "key_phrase": "decision overload",
+    "mood": "neutral",
+    "niche": "consumer"
+  },
+  {
+    "fact": "Netflix's first business was renting DVDs by mail.",
+    "key_phrase": "DVD rentals",
+    "mood": "neutral",
+    "niche": "founder"
+  },
+  {
+    "fact": "70% of purchases are influenced by how a product is displayed.",
+    "key_phrase": "display influence",
+    "mood": "neutral",
+    "niche": "marketing"
+  },
+  {
+    "fact": "The first YouTube video was uploaded in 2005 by a founder.",
+    "key_phrase": "first video",
+    "mood": "neutral",
+    "niche": "founder"
+  },
+  {
+    "fact": "The average person sees 5,000 ads daily, but only remembers 12.",
+    "key_phrase": "ad recall",
+    "mood": "neutral",
+    "niche": "consumer"
+  },
+  {
+    "fact": "Instagram was bought by Facebook for $1 billion in 2012.",
+    "key_phrase": "billion-dollar deal",
+    "mood": "hype",
+    "niche": "business"
+  }
+]
