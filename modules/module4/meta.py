@@ -137,8 +137,88 @@ TAGS: exactly 15 YouTube keyword tags, what people actually search
 - Mix 1-2 word and 3-4 word phrases
 - Include brand names and topics from the fact
 
-Return ONLY valid JSON with double quotes. No markdown. No explanation:
-{{"title": "...", "description": "...", "hashtags": ["tag1", "tag2"], "tags": ["kw1", "kw2"]}}"""
+IMPORTANT: Return ONLY valid JSON with double quotes. No single quotes anywhere. No markdown. No explanation:
+{"title": "...", "description": "...", "hashtags": ["tag1", "tag2"], "tags": ["kw1", "kw2"]}"""
+
+
+def _safe_parse_json(raw: str) -> dict:
+    """
+    Robust JSON parser that handles:
+    - Markdown fences
+    - Single quotes instead of double quotes
+    - Apostrophes in values (Brad's Drink, etc.)
+    Tries clean parse first, only transforms on failure.
+    """
+    # Strip markdown fences
+    raw = re.sub(r"^```[a-zA-Z]*\n?", "", raw, flags=re.MULTILINE)
+    raw = re.sub(r"\n?```\s*$", "", raw, flags=re.MULTILINE).strip()
+
+    # Extract outermost JSON object
+    match = re.search(r"\{.*\}", raw, re.DOTALL)
+    if not match:
+        raise ValueError("No JSON object found in response")
+    raw = match.group()
+
+    # Attempt 1: direct parse (works when AI follows instructions)
+    try:
+        return json.loads(raw)
+    except json.JSONDecodeError:
+        pass
+
+    # Attempt 2: replace curly apostrophes / smart quotes
+    cleaned = raw.replace("\u2018", "'").replace("\u2019", "'") \
+                 .replace("\u201c", '"').replace("\u201d", '"')
+    try:
+        return json.loads(cleaned)
+    except json.JSONDecodeError:
+        pass
+
+    # Attempt 3: carefully replace only structural single quotes (not apostrophes)
+    # Strategy: replace single-quoted JSON keys/values but preserve apostrophes in words
+    # Works by only replacing ' that are preceded/followed by { , [ : whitespace
+    def fix_quotes(s: str) -> str:
+        result = []
+        in_string = False
+        in_double = False
+        i = 0
+        while i < len(s):
+            ch = s[i]
+            if ch == '"' and not in_string:
+                in_double = not in_double
+                result.append(ch)
+            elif ch == "'" and not in_double:
+                # Check if this looks like a JSON structural quote
+                # (preceded by : { [ , or whitespace after stripping)
+                before = s[:i].rstrip()
+                after  = s[i+1:]
+                if before and before[-1] in (':', '{', '[', ',') or \
+                   (not in_string and not any(c.isalpha() for c in before[-3:])):
+                    result.append('"')
+                    in_string = not in_string
+                else:
+                    result.append(ch)
+            else:
+                result.append(ch)
+            i += 1
+        return "".join(result)
+
+    try:
+        return json.loads(fix_quotes(cleaned))
+    except json.JSONDecodeError:
+        pass
+
+    # Attempt 4: nuclear option — extract each field individually with regex
+    title_m = re.search(r'["\']title["\']\s*:\s*["\'](.+?)["\'](?:\s*[,}])', raw, re.DOTALL)
+    desc_m  = re.search(r'["\']description["\']\s*:\s*["\'](.+?)["\'](?:\s*[,}])', raw, re.DOTALL)
+    if title_m and desc_m:
+        return {
+            "title":       title_m.group(1),
+            "description": desc_m.group(1),
+            "hashtags":    [],
+            "tags":        [],
+        }
+
+    raise ValueError(f"Could not parse JSON after all attempts. Raw: {raw[:200]}")
 
 
 def ai_generate_meta(
@@ -167,18 +247,7 @@ def ai_generate_meta(
             )
             raw = (resp.choices[0].message.content or "").strip()
 
-            # Strip markdown fences
-            raw = re.sub(r"^```[a-zA-Z]*\n?", "", raw, flags=re.MULTILINE)
-            raw = re.sub(r"\n?```\s*$",        "", raw, flags=re.MULTILINE).strip()
-
-            # Fix Python-style single quotes
-            raw = re.sub(r"(?<![\\])'", '"', raw)
-
-            match = re.search(r"\{.*\}", raw, re.DOTALL)
-            if not match:
-                raise ValueError("No JSON found in response")
-
-            data = json.loads(match.group())
+            data = _safe_parse_json(raw)
 
             title       = str(data.get("title",       "")).strip()[:95]
             description = str(data.get("description", "")).strip()[:4800]
@@ -269,14 +338,14 @@ def fetch_video_topics(conn, limit: int) -> List[Dict]:
               FROM topics
              WHERE status = 'video'
                AND video_path IS NOT NULL
-             ORDER BY created_at ASC
+             ORDER BY updated_at DESC
              LIMIT %s
         """, (limit,))
         return [dict(r) for r in cur.fetchall()]
 
 def save_meta_to_db(conn, tid: int, title: str, description: str,
                     tags: list, hashtags: list) -> None:
-    """Persist AI metadata to DB — powers admin panel + fine-tuning dataset."""
+    """Persist AI metadata to DB — powers admin panel + future fine-tuning dataset."""
     with conn.cursor() as cur:
         cur.execute("""
             UPDATE topics
