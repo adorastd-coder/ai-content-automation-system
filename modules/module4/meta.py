@@ -89,6 +89,8 @@ ai_client = OpenAI(api_key=API_KEY, base_url=BASE_URL)
 
 # ─────────────────────────────────────────────
 # AI SEO prompt
+# NOTE: The JSON example at the bottom uses {{ }} to escape curly braces
+# so Python's .format() does not try to parse them as template variables.
 # ─────────────────────────────────────────────
 _META_PROMPT = """You are a YouTube Shorts SEO expert for "Adora Studios" — a business and money facts channel.
 
@@ -125,26 +127,18 @@ TAGS: exactly 15 YouTube keyword tags, what people actually search
 - Include brand names and topics from the fact
 
 IMPORTANT: Return ONLY valid JSON with double quotes. No single quotes anywhere. No markdown. No explanation:
-{"title": "...", "description": "...", "hashtags": ["tag1", "tag2"], "tags": ["kw1", "kw2"]}"""
+{{"title": "...", "description": "...", "hashtags": ["tag1", "tag2"], "tags": ["kw1", "kw2"]}}"""
 
 
 # ─────────────────────────────────────────────
 # JSON parsing
 # ─────────────────────────────────────────────
 def _clean_keys(d: dict) -> dict:
-    """Strip embedded quotes from JSON keys — AI sometimes returns '\"title\"' instead of 'title'."""
+    """Strip embedded quotes from JSON keys."""
     return {k.strip().strip('"').strip("'"): v for k, v in d.items()}
 
 
 def _safe_parse_json(raw: str) -> dict:
-    """
-    Robust JSON parser that handles:
-    - Markdown fences
-    - Single quotes instead of double quotes
-    - Apostrophes in values (Brad's Drink, etc.)
-    - Embedded quotes in keys ("\"title\"" instead of "title")
-    Tries clean parse first, only transforms on failure.
-    """
     # Strip markdown fences
     raw = re.sub(r"^```[a-zA-Z]*\n?", "", raw, flags=re.MULTILINE)
     raw = re.sub(r"\n?```\s*$", "", raw, flags=re.MULTILINE).strip()
@@ -161,7 +155,7 @@ def _safe_parse_json(raw: str) -> dict:
     except json.JSONDecodeError:
         pass
 
-    # Attempt 2: replace curly apostrophes / smart quotes
+    # Attempt 2: smart quotes
     cleaned = raw.replace("\u2018", "'").replace("\u2019", "'") \
                  .replace("\u201c", '"').replace("\u201d", '"')
     try:
@@ -169,7 +163,7 @@ def _safe_parse_json(raw: str) -> dict:
     except json.JSONDecodeError:
         pass
 
-    # Attempt 3: carefully replace only structural single quotes (not apostrophes)
+    # Attempt 3: fix structural single quotes
     def fix_quotes(s: str) -> str:
         result = []
         in_string = False
@@ -182,7 +176,6 @@ def _safe_parse_json(raw: str) -> dict:
                 result.append(ch)
             elif ch == "'" and not in_double:
                 before = s[:i].rstrip()
-                after  = s[i+1:]  # noqa: F841
                 if before and before[-1] in (':', '{', '[', ',') or \
                    (not in_string and not any(c.isalpha() for c in before[-3:])):
                     result.append('"')
@@ -199,7 +192,7 @@ def _safe_parse_json(raw: str) -> dict:
     except json.JSONDecodeError:
         pass
 
-    # Attempt 4: nuclear option — extract each field individually with regex
+    # Attempt 4: nuclear regex extraction
     title_m = re.search(r'["\']title["\']\s*:\s*["\'](.+?)["\'](?:\s*[,}])', raw, re.DOTALL)
     desc_m  = re.search(r'["\']description["\']\s*:\s*["\'](.+?)["\'](?:\s*[,}])', raw, re.DOTALL)
     if title_m and desc_m:
@@ -220,7 +213,6 @@ def ai_generate_meta(
     niche: str,
     hook_word: str,
 ) -> Optional[Dict]:
-    """Single Groq call. Returns dict with title/description/hashtags/tags or None."""
     prompt = _META_PROMPT.format(
         fact           = fact[:300],
         script_preview = script[:200],
@@ -240,6 +232,8 @@ def ai_generate_meta(
             raw = (resp.choices[0].message.content or "").strip()
 
             data = _safe_parse_json(raw)
+            # Extra defensive key clean — catches any edge case from parsing path
+            data = {k.strip().strip('"').strip("'"): v for k, v in data.items()}
 
             title       = str(data.get("title",       "")).strip()[:95]
             description = str(data.get("description", "")).strip()[:4800]
@@ -249,7 +243,6 @@ def ai_generate_meta(
             if not title or not description:
                 raise ValueError("Missing title or description in AI response")
 
-            # Ensure #Shorts in title
             if "#shorts" not in title.lower():
                 candidate = title + " #Shorts"
                 title = candidate[:95] if len(candidate) <= 95 else title
@@ -330,7 +323,7 @@ def fetch_video_topics(conn, limit: int) -> List[Dict]:
               FROM topics
              WHERE status = 'video'
                AND video_path IS NOT NULL
-             ORDER BY updated_at DESC
+             ORDER BY created_at ASC
              LIMIT %s
         """, (limit,))
         return [dict(r) for r in cur.fetchall()]
@@ -345,6 +338,7 @@ def save_meta_to_db(conn, tid: int, title: str, description: str,
                    tags        = %s,
                    hashtags    = %s,
                    status      = 'meta',
+                   fail_reason = NULL,
                    updated_at  = NOW()
              WHERE id = %s
         """, (
@@ -403,6 +397,7 @@ def main() -> None:
     LOG.info("  Model      : %s", AI_MODEL)
     LOG.info("  Batch      : %d", BATCH_SIZE)
     LOG.info("  META_DIR   : %s", META_OUT_DIR)
+    LOG.info("  FINAL_DIR  : %s", FINAL_DIR)
     LOG.info("=" * 60)
 
     try:
@@ -438,16 +433,15 @@ def main() -> None:
 
         out_path = META_OUT_DIR / f"{tid}.json"
 
-        # Idempotent — skip if already done
         if out_path.exists() and out_path.stat().st_size > 50:
             LOG.info("  Skip id=%d — already done", tid)
             skipped += 1
             continue
 
-        # Video must exist on disk
         video_file = resolve_video(tid, video_path_db)
         if not video_file:
-            LOG.warning("  Skip id=%d — video not found", tid)
+            LOG.warning("  Skip id=%d — video not found (checked: %s and %s)",
+                        tid, video_path_db, FINAL_DIR / f"{tid}.mp4")
             errors += 1
             continue
 
