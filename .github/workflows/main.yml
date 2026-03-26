@@ -1,0 +1,10 @@
+- name: Debug meta
+    run: |
+      echo "=== FINAL_VIDEOS CONTENTS ==="
+      ls -la modules/module3/final_videos/ || echo "FOLDER NOT FOUND"
+      echo "=== META.PY FINAL_DIR LINE ==="
+      grep -n "FINAL_DIR" modules/module4/meta.py
+      echo "=== META.PY _clean_keys CHECK ==="
+      grep -n "_clean_keys" modules/module4/meta.py
+      echo "=== RUNNING META ==="
+      python modules/module4/meta.py
