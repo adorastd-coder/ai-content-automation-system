@@ -1,14 +1,11 @@
 name: Adora Studios Pipeline
-
 on:
   schedule:
     - cron: '0 2 * * *'
   workflow_dispatch:
-
 jobs:
   run-pipeline:
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout repo
         uses: actions/checkout@v4
@@ -25,11 +22,11 @@ jobs:
 
       - name: Install ffmpeg
         run: |
-            wget -q https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-amd64-static.tar.xz
-              tar xf ffmpeg-release-amd64-static.tar.xz
-                sudo mv ffmpeg-*-amd64-static/ffmpeg /usr/local/bin/
-                  sudo mv ffmpeg-*-amd64-static/ffprobe /usr/local/bin/
-                    ffmpeg -version
+          wget -q https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-amd64-static.tar.xz
+          tar xf ffmpeg-release-amd64-static.tar.xz
+          sudo mv ffmpeg-*-amd64-static/ffmpeg /usr/local/bin/
+          sudo mv ffmpeg-*-amd64-static/ffprobe /usr/local/bin/
+          ffmpeg -version
 
       - name: Run scraper
         env:
@@ -47,13 +44,15 @@ jobs:
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          JAMENDO_CLIENT_ID: ${{ secrets.JAMENDO_CLIENT_ID }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
         run: python modules/module3/videng.py
 
       - name: Run meta
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-        run: python modules/module3/meta.py
+        run: python modules/module4/meta.py
 
       - name: Run uploader
         env:
