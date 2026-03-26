@@ -4,19 +4,6 @@
 meta.py — AI-powered metadata generator for Adora Studios Channel 2
 =====================================================================
 Pipeline: scraper -> script -> videng -> [meta] -> uploader
-
-Uses Groq (llama-3.3-70b-versatile) for:
-  - Viral CTR-optimized title
-  - SEO description with CTA
-  - 25 targeted hashtags
-  - 15 keyword tags
-
-Falls back to rule-based if AI fails.
-Also saves meta to DB for admin panel + future fine-tuning dataset.
-
-Config priority:
-  1. Environment variables (GitHub Actions)
-  2. env/config.ini (local)
 """
 
 from __future__ import annotations
@@ -141,12 +128,21 @@ IMPORTANT: Return ONLY valid JSON with double quotes. No single quotes anywhere.
 {"title": "...", "description": "...", "hashtags": ["tag1", "tag2"], "tags": ["kw1", "kw2"]}"""
 
 
+# ─────────────────────────────────────────────
+# JSON parsing
+# ─────────────────────────────────────────────
+def _clean_keys(d: dict) -> dict:
+    """Strip embedded quotes from JSON keys — AI sometimes returns '\"title\"' instead of 'title'."""
+    return {k.strip().strip('"').strip("'"): v for k, v in d.items()}
+
+
 def _safe_parse_json(raw: str) -> dict:
     """
     Robust JSON parser that handles:
     - Markdown fences
     - Single quotes instead of double quotes
     - Apostrophes in values (Brad's Drink, etc.)
+    - Embedded quotes in keys ("\"title\"" instead of "title")
     Tries clean parse first, only transforms on failure.
     """
     # Strip markdown fences
@@ -159,9 +155,9 @@ def _safe_parse_json(raw: str) -> dict:
         raise ValueError("No JSON object found in response")
     raw = match.group()
 
-    # Attempt 1: direct parse (works when AI follows instructions)
+    # Attempt 1: direct parse
     try:
-        return json.loads(raw)
+        return _clean_keys(json.loads(raw))
     except json.JSONDecodeError:
         pass
 
@@ -169,13 +165,11 @@ def _safe_parse_json(raw: str) -> dict:
     cleaned = raw.replace("\u2018", "'").replace("\u2019", "'") \
                  .replace("\u201c", '"').replace("\u201d", '"')
     try:
-        return json.loads(cleaned)
+        return _clean_keys(json.loads(cleaned))
     except json.JSONDecodeError:
         pass
 
     # Attempt 3: carefully replace only structural single quotes (not apostrophes)
-    # Strategy: replace single-quoted JSON keys/values but preserve apostrophes in words
-    # Works by only replacing ' that are preceded/followed by { , [ : whitespace
     def fix_quotes(s: str) -> str:
         result = []
         in_string = False
@@ -187,10 +181,8 @@ def _safe_parse_json(raw: str) -> dict:
                 in_double = not in_double
                 result.append(ch)
             elif ch == "'" and not in_double:
-                # Check if this looks like a JSON structural quote
-                # (preceded by : { [ , or whitespace after stripping)
                 before = s[:i].rstrip()
-                after  = s[i+1:]
+                after  = s[i+1:]  # noqa: F841
                 if before and before[-1] in (':', '{', '[', ',') or \
                    (not in_string and not any(c.isalpha() for c in before[-3:])):
                     result.append('"')
@@ -203,7 +195,7 @@ def _safe_parse_json(raw: str) -> dict:
         return "".join(result)
 
     try:
-        return json.loads(fix_quotes(cleaned))
+        return _clean_keys(json.loads(fix_quotes(cleaned)))
     except json.JSONDecodeError:
         pass
 
@@ -345,7 +337,6 @@ def fetch_video_topics(conn, limit: int) -> List[Dict]:
 
 def save_meta_to_db(conn, tid: int, title: str, description: str,
                     tags: list, hashtags: list) -> None:
-    """Persist AI metadata to DB — powers admin panel + future fine-tuning dataset."""
     with conn.cursor() as cur:
         cur.execute("""
             UPDATE topics
