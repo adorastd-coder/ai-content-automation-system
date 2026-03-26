@@ -31,7 +31,7 @@ PROJECT_ROOT = BASE_DIR.parent.parent
 CONFIG_PATH  = PROJECT_ROOT / "env" / "config.ini"
 
 META_OUT_DIR = BASE_DIR / "meta"
-FINAL_DIR    = BASE_DIR / "final_videos"
+FINAL_DIR    = BASE_DIR.parent / "module3" / "final_videos"
 THUMB_DIR    = BASE_DIR / "thumbnails"
 LOG_DIR      = BASE_DIR / "logs"
 
