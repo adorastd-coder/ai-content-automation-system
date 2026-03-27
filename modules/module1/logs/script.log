@@ -4352,3 +4352,33 @@ $RC=function(a,b){if(b=document.getElementById(b))(a=document.getElementById(a))
 2026-03-26 03:10:46,044 [INFO]   Saved → scripted | 46 words | hook='2005'
 2026-03-26 03:10:46,054 [INFO] =======================================================
 2026-03-26 03:10:46,056 [INFO] Done: 4 processed → 4 scripted, 0 failed
+2026-03-27 14:47:21,857 [INFO] Loaded config from C:\Users\sheik\OneDrive\Desktop\ytsyspj2_shorts\env\config.ini
+2026-03-27 14:47:23,593 [INFO] =======================================================
+2026-03-27 14:47:23,594 [INFO] Adora Studios — script.py starting
+2026-03-27 14:47:23,595 [INFO]   Model        : deepseek/deepseek-r1
+2026-03-27 14:47:23,596 [INFO]   Reasoning    : True
+2026-03-27 14:47:23,596 [INFO]   Batch size   : 4
+2026-03-27 14:47:23,597 [INFO]   Dry run      : False
+2026-03-27 14:47:23,597 [INFO] =======================================================
+2026-03-27 14:48:00,009 [INFO] Loaded config from C:\Users\sheik\OneDrive\Desktop\ytsyspj2_shorts\env\config.ini
+2026-03-27 14:48:01,434 [INFO] =======================================================
+2026-03-27 14:48:01,436 [INFO] Adora Studios — script.py starting
+2026-03-27 14:48:01,437 [INFO]   Model        : deepseek/deepseek-r1
+2026-03-27 14:48:01,439 [INFO]   Reasoning    : False
+2026-03-27 14:48:01,442 [INFO]   Batch size   : 4
+2026-03-27 14:48:01,442 [INFO]   Dry run      : False
+2026-03-27 14:48:01,443 [INFO] =======================================================
+2026-03-27 14:48:04,296 [INFO] Processing 4 facts...
+2026-03-27 14:48:04,297 [INFO] [1/4] id=15 | Using social proof, such as customer reviews, can increase conversions by 1
+2026-03-27 14:48:41,791 [INFO] Loaded config from C:\Users\sheik\OneDrive\Desktop\ytsyspj2_shorts\env\config.ini
+2026-03-27 14:48:42,828 [INFO] =======================================================
+2026-03-27 14:48:42,829 [INFO] Adora Studios — script.py starting
+2026-03-27 14:48:42,829 [INFO]   Model        : anthropic/claude-sonnet-4.6
+2026-03-27 14:48:42,830 [INFO]   Reasoning    : True
+2026-03-27 14:48:42,831 [INFO]   Batch size   : 4
+2026-03-27 14:48:42,831 [INFO]   Dry run      : False
+2026-03-27 14:48:42,832 [INFO] =======================================================
+2026-03-27 14:48:46,030 [INFO] Processing 4 facts...
+2026-03-27 14:48:46,032 [INFO] [1/4] id=15 | Using social proof, such as customer reviews, can increase conversions by 1
+2026-03-27 14:48:50,479 [WARNING]   API error attempt 1: Error code: 402 - {'error': {'message': 'Insufficient credits. This account never purchased credits. Make sure your key is on the correct account or org, and if so, purchase more at https://openrouter.ai/settings/credits', 'code': 402}}
+2026-03-27 14:48:52,597 [WARNING]   API error attempt 2: Error code: 402 - {'error': {'message': 'Insufficient credits. This account never purchased credits. Make sure your key is on the correct account or org, and if so, purchase more at https://openrouter.ai/settings/credits', 'code': 402}}

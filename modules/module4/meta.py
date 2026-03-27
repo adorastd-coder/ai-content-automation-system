@@ -310,6 +310,25 @@ def fallback_meta(fact: str, hook_word: str) -> Dict:
 # ─────────────────────────────────────────────
 # DB helpers
 # ─────────────────────────────────────────────
+
+def fetch_recent_titles(conn, limit: int = 50) -> list:
+    with conn.cursor() as cur:
+        cur.execute("""
+            SELECT title FROM topics
+             WHERE status IN ('uploaded','meta','video')
+               AND title IS NOT NULL
+             ORDER BY created_at DESC LIMIT %s
+        """, (limit,))
+        return [row[0] for row in cur.fetchall()]
+
+def titles_too_similar(new_title: str, existing: list, threshold: float = 0.72) -> bool:
+    from difflib import SequenceMatcher
+    nl = new_title.lower()
+    for t in existing:
+        if SequenceMatcher(None, nl, t.lower()).ratio() >= threshold:
+            return True
+    return False
+
 def connect_db() -> psycopg2.extensions.connection:
     conn = psycopg2.connect(DATABASE_URL)
     conn.autocommit = True
@@ -413,6 +432,8 @@ def main() -> None:
         conn.close()
         return
 
+    recent_titles = fetch_recent_titles(conn, limit=50)
+    
     if not rows:
         LOG.info("No video-ready topics. Run videng.py first.")
         conn.close()
@@ -451,12 +472,31 @@ def main() -> None:
             hook      = hook_word or key_phrase
             ai_result = ai_generate_meta(fact, script, mood, niche, hook)
 
+            # --- Initial metadata generation ---
             if ai_result:
                 meta_content = ai_result
                 ai_ok += 1
             else:
                 meta_content = fallback_meta(fact, hook)
                 ai_fallback += 1
+
+            # --- Title deduplication ---
+            if titles_too_similar(meta_content["title"], recent_titles):
+                LOG.warning("  id=%d — title too similar to existing, regenerating", tid)
+                if ai_result:
+                    retry_meta = ai_generate_meta(fact, script, mood, niche, hook + " (unique title)")
+                    if retry_meta and not titles_too_similar(retry_meta["title"], recent_titles):
+                        meta_content = retry_meta
+                        LOG.info("  id=%d — regenerated unique title: %s", tid, meta_content["title"][:50])
+                    else:
+                        meta_content["title"] = meta_content["title"].rstrip(" #Shorts") + f" #{random.randint(2, 99)} #Shorts"
+                        LOG.info("  id=%d — forced unique title suffix", tid)
+                else:
+                    meta_content["title"] = meta_content["title"].rstrip(" #Shorts") + f" #{random.randint(2, 99)} #Shorts"
+                    LOG.info("  id=%d — forced unique title suffix (fallback)", tid)
+
+            # Add the final title to recent_titles to prevent duplicates within the same batch
+            recent_titles.append(meta_content["title"])
 
             meta: Dict = {
                 "id":             tid,

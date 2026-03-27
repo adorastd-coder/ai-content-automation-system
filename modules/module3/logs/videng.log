@@ -466,3 +466,19 @@
 2026-03-26 03:23:24,755 [INFO]   id=12 ✅ done | 26.5s | music=the_mountain-phonk-phonk-music-505180.mp3
 2026-03-26 03:23:24,769 [INFO] =======================================================
 2026-03-26 03:23:24,770 [INFO] Done: 3 ok, 0 failed | C:\Users\sheik\OneDrive\Desktop\ytsyspj2_shorts\modules\module3\final_videos
+2026-03-28 00:20:59,806 [INFO] Config loaded from C:\Users\sheik\OneDrive\Desktop\ytsyspj2_shorts\env\config.ini
+2026-03-28 00:21:01,553 [INFO] =======================================================
+2026-03-28 00:21:01,554 [INFO] Adora Studios — videng_ch2.py v4.0
+2026-03-28 00:21:01,555 [INFO]   1080x1920 @ 42fps | AI: llama-3.1-8b-instant
+2026-03-28 00:21:01,556 [INFO]   Word classes : ['emphasis', 'hook', 'normal', 'number', 'shock', 'whisper']
+2026-03-28 00:21:01,557 [INFO]   Max words    : 45 (~20s hard cap)  [UPGRADE 1]
+2026-03-28 00:21:01,558 [INFO]   Loop ending  : enabled                      [UPGRADE 2]
+2026-03-28 00:21:01,559 [INFO]   Hook first   : enabled                      [UPGRADE 3]
+2026-03-28 00:21:01,562 [INFO]   Shock gap    : 10 frames (~238ms) [UPGRADE 4]
+2026-03-28 00:21:01,563 [INFO]   Number pulse : [1.0, 1.08, 1.15, 1.08, 1.0]        [UPGRADE 5]
+2026-03-28 00:21:01,564 [INFO]   Jamendo      : enabled
+2026-03-28 00:21:01,565 [INFO]   Pixabay      : enabled
+2026-03-28 00:21:01,567 [INFO]   Logo         : found
+2026-03-28 00:21:01,569 [INFO]   Music vol    : 0.15 | Batch: 3
+2026-03-28 00:21:01,570 [INFO] =======================================================
+2026-03-28 00:21:04,256 [INFO] No scripted topics. Run script.py first.

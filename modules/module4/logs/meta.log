@@ -79,3 +79,30 @@
 2026-03-26 03:24:13,639 [INFO]   ✅ id=12 — "$13 Will Change How You See Money #Shorts"
 2026-03-26 03:24:13,641 [INFO] ============================================================
 2026-03-26 03:24:13,642 [INFO] Done. written=3 skipped=0 errors=0 ai_ok=1 fallback=2
+2026-03-26 07:17:11,269 [INFO] ============================================================
+2026-03-26 07:17:11,273 [INFO] Adora Studios — meta.py (AI-powered SEO)
+2026-03-26 07:17:11,274 [INFO]   Model      : llama-3.3-70b-versatile
+2026-03-26 07:17:11,275 [INFO]   Batch      : 10
+2026-03-26 07:17:11,276 [INFO]   META_DIR   : C:\Users\sheik\OneDrive\Desktop\ytsyspj2_shorts\modules\module4\meta
+2026-03-26 07:17:11,276 [INFO] ============================================================
+2026-03-26 07:17:13,419 [INFO] Found 6 topics to process
+2026-03-26 07:17:13,421 [WARNING]   Skip id=21 — video not found
+2026-03-26 07:17:13,424 [WARNING]   Skip id=20 — video not found
+2026-03-26 07:17:13,426 [WARNING]   Skip id=19 — video not found
+2026-03-26 07:17:13,428 [WARNING]   Skip id=15 — video not found
+2026-03-26 07:17:13,430 [WARNING]   Skip id=14 — video not found
+2026-03-26 07:17:13,432 [WARNING]   Skip id=13 — video not found
+2026-03-26 07:17:13,433 [INFO] ============================================================
+2026-03-26 07:17:13,434 [INFO] Done. written=0 skipped=0 errors=6 ai_ok=0 fallback=0
+2026-03-28 00:14:28,846 [INFO] ============================================================
+2026-03-28 00:14:28,868 [INFO] Adora Studios — meta.py (AI-powered SEO)
+2026-03-28 00:14:28,881 [INFO]   Model      : llama-3.3-70b-versatile
+2026-03-28 00:14:28,904 [INFO]   Batch      : 10
+2026-03-28 00:14:28,914 [INFO]   META_DIR   : C:\Users\sheik\OneDrive\Desktop\ytsyspj2_shorts\modules\module4\meta
+2026-03-28 00:14:28,945 [INFO] ============================================================
+2026-03-28 00:14:31,257 [INFO] Found 3 topics to process
+2026-03-28 00:14:31,295 [INFO]   Skip id=12 — already done
+2026-03-28 00:14:31,302 [INFO]   Skip id=11 — already done
+2026-03-28 00:14:31,344 [INFO]   Skip id=10 — already done
+2026-03-28 00:14:31,349 [INFO] ============================================================
+2026-03-28 00:14:31,350 [INFO] Done. written=0 skipped=3 errors=0 ai_ok=0 fallback=0

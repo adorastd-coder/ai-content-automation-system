@@ -38,6 +38,7 @@ import configparser
 import subprocess
 from pathlib import Path
 from typing import Optional
+import hashlib
 
 import psycopg2
 import psycopg2.extras
@@ -167,6 +168,15 @@ def pick_schedule_time(slot_index: int) -> dt.datetime:
 # ─────────────────────────────────────────────
 # Helpers
 # ─────────────────────────────────────────────
+
+def compute_file_hash(path: Path) -> str:
+    sha256 = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(65536), b""):
+            sha256.update(chunk)
+    return sha256.hexdigest()
+
+
 def now_utc() -> dt.datetime:
     return dt.datetime.now(dt.timezone.utc)
 
@@ -231,16 +241,23 @@ def already_uploaded(conn, file_path: str) -> bool:
         cur.execute("SELECT 1 FROM uploads WHERE file_path = %s AND upload_ok = TRUE", (file_path,))
         return cur.fetchone() is not None
 
+def already_uploaded_by_hash(conn, file_hash: str) -> bool:
+    with conn.cursor() as cur:
+        cur.execute("SELECT 1 FROM uploads WHERE file_hash = %s AND upload_ok = TRUE LIMIT 1", (file_hash,))
+        return cur.fetchone() is not None
+
+
 def record_upload(conn, topic_id: int, file_path: str, video_id: str,
-                  platform: str, scheduled_at: Optional[dt.datetime]) -> None:
-    """Record upload. Uses slot column to store platform (yt/tt)."""
+                  platform: str, scheduled_at: Optional[dt.datetime],
+                  file_hash: Optional[str] = None) -> None:
+    """Record upload. Uses platform column to store platform (yt/tt)."""
     try:
         with conn.cursor() as cur:
             cur.execute("""
-                INSERT INTO uploads (topic_id, file_path, video_id, slot,
-                                     scheduled_at, is_short, upload_ok)
-                VALUES (%s, %s, %s, %s, %s, TRUE, TRUE)
-            """, (topic_id, file_path, video_id, platform, scheduled_at))
+                INSERT INTO uploads (topic_id, file_path, video_id, platform,
+                                     scheduled_at, is_short, upload_ok, file_hash)
+                VALUES (%s, %s, %s, %s, %s, TRUE, TRUE, %s)
+            """, (topic_id, file_path, video_id, platform, scheduled_at, file_hash))
     except Exception as e:
         logger.warning("record_upload failed: %s", e)
 
@@ -266,7 +283,7 @@ def fetch_meta_topics(conn, limit: int) -> list[dict]:
     with conn.cursor(cursor_factory=psycopg2.extras.DictCursor) as cur:
         cur.execute("""
             SELECT t.id, t.title, t.description, t.tags, t.hashtags,
-                   t.video_path, t.mood, t.fact
+                   t.video_path, t.mood, t.fact,t.retry_count
               FROM topics t
              WHERE t.status = 'meta'
                AND t.video_path IS NOT NULL
@@ -280,7 +297,7 @@ def already_uploaded_platform(conn, topic_id: int, platform: str) -> bool:
     """Check if this topic was already uploaded to this specific platform."""
     with conn.cursor() as cur:
         cur.execute(
-            "SELECT 1 FROM uploads WHERE topic_id=%s AND slot=%s AND upload_ok=TRUE",
+            "SELECT 1 FROM uploads WHERE topic_id=%s AND platform=%s AND upload_ok=TRUE",
             (topic_id, platform)
         )
         return cur.fetchone() is not None
@@ -588,8 +605,29 @@ def main() -> None:
 
         video_path = resolve_video(tid, video_path_db)
         if not video_path:
-            logger.warning("  id=%d — video file not found, skipping", tid)
-            log_error_db(conn, tid, "Video file not found at upload time")
+            logger.warning("  id=%d — video file missing (db=%r), marking failed", tid, video_path_db)
+            with conn.cursor() as cur:
+                cur.execute(
+                    "UPDATE topics SET status='failed', fail_reason=%s, updated_at=NOW() WHERE id=%s",
+                    ("video file missing", tid)
+                )
+            continue
+
+        # ── Retry cap ──
+        if int(row.get("retry_count") or 0) >= 3:
+            logger.warning("  id=%d — max retries (3) reached, marking as failed", tid)
+            with conn.cursor() as cur:
+                cur.execute(
+                    "UPDATE topics SET status='failed', fail_reason=%s WHERE id=%s",
+                    ("max retries exceeded", tid)
+                )
+            continue
+
+        # ── Hash‑based dedup (catches path‑change re‑uploads) ──
+        file_hash = compute_file_hash(video_path)
+        if already_uploaded_by_hash(conn, file_hash):
+            logger.info("  id=%d — hash match, already uploaded. Marking done.", tid)
+            mark_topic_uploaded(conn, tid)
             continue
 
         logger.info("─" * 50)
@@ -623,7 +661,7 @@ def main() -> None:
                 yt_id = upload_youtube(
                     youtube, video_path, title, description, tags, scheduled_at
                 )
-                record_upload(conn, tid, str(video_path), yt_id, "yt", scheduled_at)
+                record_upload(conn, tid, str(video_path), yt_id, "yt", scheduled_at, file_hash=file_hash)
                 logger.info("  ✅ YouTube uploaded → will publish %s PKT | id=%s",
                             scheduled_at.astimezone(PKT).strftime("%Y-%m-%d %H:%M"), yt_id)
                 uploaded += 1
@@ -642,7 +680,7 @@ def main() -> None:
         if UPLOAD_TIKTOK and not tt_done:
             try:
                 tt_url = upload_tiktok(video_path, title)
-                record_upload(conn, tid, str(video_path), tt_url, "tt", scheduled_at)
+                record_upload(conn, tid, str(video_path), tt_url, "tt", scheduled_at, file_hash=file_hash)
                 logger.info("  ✅ TikTok → %s", tt_url)
                 if not (UPLOAD_YOUTUBE and not yt_done):
                     uploaded += 1

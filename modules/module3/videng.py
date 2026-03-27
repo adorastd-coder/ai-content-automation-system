@@ -272,7 +272,17 @@ def get_logo() -> Optional[Image.Image]:
     _logo_checked = True
     if LOGO_PATH.exists():
         try:
-            img = Image.open(LOGO_PATH).convert("RGBA").resize((80, 80), Image.LANCZOS)
+            img = Image.open(LOGO_PATH).convert("RGBA")
+            # Strip white/near-white background pixels → transparent
+            data = img.getdata()
+            new_data = []
+            for r, g, b, a in data:
+                if r > 230 and g > 230 and b > 230:
+                    new_data.append((r, g, b, 0))
+                else:
+                    new_data.append((r, g, b, a))
+            img.putdata(new_data)
+            img = img.resize((120, 120), Image.LANCZOS)
             _logo_cache = img
             logger.info("Logo loaded")
         except Exception as e:
@@ -285,26 +295,27 @@ def get_vignette() -> Image.Image:
         return _vignette_cache
     vig  = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     draw = ImageDraw.Draw(vig)
-    for i in range(42):
-        r = i / 42
-        a = int(165 * (r ** 2.3))
-        m = int(r * min(W, H) * 0.53)
-        box = [m, m * 2, W - m, H - m * 2]
+    steps = 60
+    for i in range(steps):
+        ratio = i / steps
+        alpha = int(180 * ((1 - ratio) ** 2.5))
+        m = int(ratio * min(W, H) * 0.5)
+        box = [m, m, W - m, H - m]
         if box[2] > box[0] and box[3] > box[1]:
-            draw.ellipse(box, fill=(0, 0, 0, a))
+            draw.rectangle(box, outline=(0, 0, 0, alpha), width=3)
     _vignette_cache = vig
     return vig
 
 def apply_vignette_logo(img: Image.Image) -> Image.Image:
-    vig   = get_vignette()
-    black = Image.new("RGB", (W, H), (0, 0, 0))
-    img.paste(black, mask=vig.split()[3])
+    vig  = get_vignette()
+    base = img.convert("RGBA")
+    base.alpha_composite(vig)
     logo = get_logo()
     if logo:
-        base = img.convert("RGBA")
-        base.alpha_composite(logo, dest=(W - 120, H - 120))
-        img = base.convert("RGB")
-    return img
+        lx = W - logo.width - 30
+        ly = H - logo.height - 30
+        base.alpha_composite(logo, dest=(lx, ly))
+    return base.convert("RGB")
 
 
 # ═══════════════════════════════════════════════════════════════
