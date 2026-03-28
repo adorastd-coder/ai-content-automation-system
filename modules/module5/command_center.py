@@ -42,11 +42,6 @@ import hashlib
 
 import psycopg2
 import psycopg2.extras
-from googleapiclient.discovery import build
-from googleapiclient.http import MediaFileUpload
-from googleapiclient.errors import HttpError
-from google_auth_oauthlib.flow import InstalledAppFlow
-from google.auth.transport.requests import Request
 
 # ─────────────────────────────────────────────
 # Paths
