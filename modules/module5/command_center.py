@@ -291,7 +291,7 @@ BASE_HTML = """<!DOCTYPE html>
   {% for cat, msg in get_flashed_messages(with_categories=True) %}
     <div class="alert alert-{{ cat }}">{{ msg }}</div>
   {% endfor %}
-  {{ content }}
+  {{ content | safe }}
 </div>
 </body>
 </html>"""
