@@ -537,7 +537,7 @@ def topics():
                  onclick="return confirm('Reset to new?')">↺ new</a>
               {'<a href="' + url_for('reset_topic', tid=r['id'], to='scripted') + '" class="btn btn-ghost btn-sm" onclick="return confirm(\'Reset to scripted?\')">↺ script</a>' if r['status'] not in ('new','scripted') else ''}
               <a href="{url_for('delete_topic', tid=r['id'])}" class="btn btn-danger btn-sm"
-                 onclick="return confirm('Delete topic {r[&quot;id&quot;]}?')">✕</a>
+                 onclick="return confirm('Delete topic?')">✕</a>>
             </div>
           </td>
         </tr>"""
