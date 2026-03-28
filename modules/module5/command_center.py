@@ -299,7 +299,7 @@ BASE_HTML = """<!DOCTYPE html>
 def render_page(content: str, page_title: str = "", active_page: str = "") -> str:
     from flask import get_flashed_messages
     return render_template_string(
-        BASE_HTML| safe,
+        BASE_HTML,
         content=content,
         page_title=page_title,
         active_page=active_page,
