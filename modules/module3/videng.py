@@ -1029,7 +1029,7 @@ def process_topic(conn, row: Dict, music_library: List[Dict]) -> bool:
 
     # 2. Music
     logger.info("  [2/4] Music resolution...")
-    music = resolve_music(mood, "")
+    music = resolve_music(mood, ai_music)
 
     # 3. Build frames (all 5 upgrades applied inside)
     logger.info("  [3/4] Rendering frames...")

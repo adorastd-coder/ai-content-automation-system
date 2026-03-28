@@ -438,3 +438,70 @@ First, I need to break down the 25 facts into the specified categories: 10 shock
 2026-03-26 03:02:47,289 [INFO] Moods  : {'hype': 6, 'dark': 2, 'neutral': 7, 'uplifting': 8}
 2026-03-26 03:02:47,290 [INFO] Niches : {'business': 6, 'founder': 8, 'marketing': 7, 'consumer': 2}
 2026-03-26 03:02:47,290 [INFO] Done. 23 new facts added to queue.
+2026-03-28 16:40:52,978 [INFO] Loaded config from C:\Users\sheik\OneDrive\Desktop\ytsyspj2_shorts\env\config.ini
+2026-03-28 16:40:59,148 [INFO] Gemini client initialized (search grounding enabled)
+2026-03-28 16:40:59,150 [INFO] ============================================================
+2026-03-28 16:40:59,150 [INFO] Adora Studios — scraper.py (multi-agent)
+2026-03-28 16:40:59,151 [INFO]   Gemini   : ON (search grounding)
+2026-03-28 16:40:59,152 [INFO]   Groq     : ON (fallback + verifier)
+2026-03-28 16:40:59,152 [INFO]   Model    : llama-3.3-70b-versatile
+2026-03-28 16:40:59,152 [INFO]   Target   : 30 facts in queue
+2026-03-28 16:40:59,153 [INFO]   Batch    : 25 per run
+2026-03-28 16:40:59,153 [INFO]   Viral ≥  : 8
+2026-03-28 16:40:59,154 [INFO] ============================================================
+2026-03-28 16:41:08,869 [INFO]   Migration: ALTER TABLE topics ADD COLUMN IF NOT EXISTS source_url TEXT
+2026-03-28 16:41:09,109 [INFO]   Migration: ALTER TABLE topics ADD COLUMN IF NOT EXISTS viral_score INTE
+2026-03-28 16:41:09,361 [INFO] Active topics in pipeline: 0
+2026-03-28 16:44:14,194 [INFO] Loaded config from C:\Users\sheik\OneDrive\Desktop\ytsyspj2_shorts\env\config.ini
+2026-03-28 16:44:22,968 [INFO] Gemini client initialized (search grounding enabled)
+2026-03-28 16:44:22,972 [INFO] ============================================================
+2026-03-28 16:44:22,972 [INFO] Adora Studios — scraper.py (multi-agent)
+2026-03-28 16:44:22,974 [INFO]   Gemini   : ON (search grounding)
+2026-03-28 16:44:22,974 [INFO]   Groq     : ON (fallback + verifier)
+2026-03-28 16:44:22,975 [INFO]   Model    : llama-3.3-70b-versatile
+2026-03-28 16:44:22,976 [INFO]   Target   : 30 facts in queue
+2026-03-28 16:44:22,976 [INFO]   Batch    : 25 per run
+2026-03-28 16:44:22,977 [INFO]   Viral ≥  : 8
+2026-03-28 16:44:22,978 [INFO] ============================================================
+2026-03-28 16:44:25,603 [INFO]   Migration: ALTER TABLE topics ADD COLUMN IF NOT EXISTS source_url TEXT
+2026-03-28 16:44:25,827 [INFO]   Migration: ALTER TABLE topics ADD COLUMN IF NOT EXISTS viral_score INTE
+2026-03-28 16:44:26,074 [INFO] Active topics in pipeline: 0
+2026-03-28 16:48:30,426 [INFO] Loaded config from C:\Users\sheik\OneDrive\Desktop\ytsyspj2_shorts\env\config.ini
+2026-03-28 16:48:33,555 [INFO] Gemini client initialized (search grounding enabled)
+2026-03-28 16:48:33,556 [INFO] ============================================================
+2026-03-28 16:48:33,556 [INFO] Adora Studios — scraper.py (multi-agent)
+2026-03-28 16:48:33,557 [INFO]   Gemini   : ON (search grounding)
+2026-03-28 16:48:33,557 [INFO]   Groq     : ON (fallback + verifier)
+2026-03-28 16:48:33,557 [INFO]   Model    : llama-3.3-70b-versatile
+2026-03-28 16:48:33,557 [INFO]   Target   : 30 facts in queue
+2026-03-28 16:48:33,557 [INFO]   Batch    : 25 per run
+2026-03-28 16:48:33,558 [INFO]   Viral ≥  : 8
+2026-03-28 16:48:33,558 [INFO] ============================================================
+2026-03-28 16:48:35,365 [INFO]   Migration: ALTER TABLE topics ADD COLUMN IF NOT EXISTS source_url TEXT
+2026-03-28 16:48:35,607 [INFO]   Migration: ALTER TABLE topics ADD COLUMN IF NOT EXISTS viral_score INTE
+2026-03-28 16:48:35,851 [INFO] Active topics in pipeline: 0
+2026-03-28 16:48:35,853 [INFO]   [Gemini] attempt 1 — searching web for viral facts...
+2026-03-28 16:48:45,835 [INFO]   [Gemini] got 25 facts, 0 grounding URLs
+2026-03-28 16:48:45,835 [INFO]   ✅ Gemini generated 25 facts
+2026-03-28 16:48:45,836 [INFO] Raw facts: 25
+2026-03-28 16:48:45,836 [INFO]   Viral filter: 25 → 25 (score >= 8)
+2026-03-28 16:48:45,838 [INFO]   Freshness filter: 25 → 21
+2026-03-28 16:48:45,838 [INFO]   Verifying 21 facts...
+2026-03-28 16:48:59,065 [INFO]   Rejected: Google's founders, Page and Brin, rented a garage from Susan
+2026-03-28 16:48:59,372 [INFO]   Rejected: To combat its image as a budget airline, Ryanair ran a Super
+2026-03-28 16:49:00,581 [INFO]   Rejected: IKEA's founder, Ingvar Kamprad, was once placed on a US sanc
+2026-03-28 16:49:00,582 [INFO]   Verification: 21 → 18 passed
+2026-03-28 16:49:00,582 [INFO]   After verification: 18 facts
+2026-03-28 16:49:00,583 [INFO]   Distribution: {'business': 3, 'marketing': 6, 'founder': 3, 'consumer': 6}
+2026-03-28 16:49:00,662 [INFO]   Dedup: 18 → 18
+2026-03-28 16:49:00,667 [INFO]   Cached 18 facts → facts_20260328_164900.json
+2026-03-28 16:49:05,057 [INFO]   Inserted 18 new facts into DB
+2026-03-28 16:49:05,058 [INFO] ============================================================
+2026-03-28 16:49:05,058 [INFO]   Generated : 25
+2026-03-28 16:49:05,058 [INFO]   After filters: 18
+2026-03-28 16:49:05,059 [INFO]   Inserted  : 18
+2026-03-28 16:49:05,059 [INFO]   Avg viral score: 8.4
+2026-03-28 16:49:05,059 [INFO]   Moods  : {'hype': 7, 'dark': 4, 'neutral': 6, 'uplifting': 1}
+2026-03-28 16:49:05,059 [INFO]   Niches : {'business': 3, 'marketing': 6, 'founder': 3, 'consumer': 6}
+2026-03-28 16:49:05,060 [INFO]   Gemini : used
+2026-03-28 16:49:05,060 [INFO] ============================================================

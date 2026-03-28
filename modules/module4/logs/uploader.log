@@ -1009,3 +1009,15 @@ DETAIL:  Failing row contains (3, 12, siG4Z7fxhns, C:\Users\sheik\OneDrive\Deskt
 2026-03-26 03:38:17,872 [WARNING]   Topic 12 — partial upload (will retry next run)
 2026-03-26 03:38:23,235 [INFO] ============================================================
 2026-03-26 03:38:23,236 [INFO] Done. 3 video(s) processed.
+2026-03-28 19:22:49,448 [INFO] ============================================================
+2026-03-28 19:22:49,450 [INFO] Adora Studios — uploader.py
+2026-03-28 19:22:49,451 [INFO]   YouTube : ON
+2026-03-28 19:22:49,452 [INFO]   TikTok  : OFF
+2026-03-28 19:22:49,453 [INFO]   Limit   : 3/day
+2026-03-28 19:22:49,453 [INFO]   Dry run : False
+2026-03-28 19:22:49,454 [INFO]   Windows : morning 06-09h | noon 12-15h | night 20-23h (PKT)
+2026-03-28 19:22:49,456 [INFO] ============================================================
+2026-03-28 19:22:51,246 [INFO] Found 3 topics to upload
+2026-03-28 19:22:51,247 [ERROR] YouTube auth failed: client_secret.json not found at modules\module4\config\client_secret.json
+Download from Google Cloud Console → YouTube Data API v3 → Credentials
+Or set YOUTUBE_CLIENT_SECRET_B64 env var with base64-encoded file.

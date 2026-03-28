@@ -1,0 +1,146 @@
+[
+  {
+    "fact": "Red Bull, a global beverage giant, sells over 12 billion cans annually but owns zero factories, relying entirely on outsourced production.",
+    "key_phrase": "Red Bull zero factories",
+    "mood": "hype",
+    "niche": "business",
+    "viral_score": 9,
+    "source_url": "https://www.linkedin.com/pulse/red-bull-secret-strategy-outsourcing-dominating-energy-drink-market-/"
+  },
+  {
+    "fact": "The U.S. Secret Service was originally founded in 1865 to combat widespread counterfeiting of currency.",
+    "key_phrase": "Secret Service counterfeiting",
+    "mood": "dark",
+    "niche": "business",
+    "viral_score": 8,
+    "source_url": "https://www.sofi.com/learn/content/fun-facts-about-money/"
+  },
+  {
+    "fact": "Rolls-Royce generates more revenue from its aerospace division, manufacturing airplane engines, than from its iconic luxury car business.",
+    "key_phrase": "Rolls-Royce engines more",
+    "mood": "hype",
+    "niche": "business",
+    "viral_score": 9,
+    "source_url": "https://www.hotcars.com/rolls-royce-makes-more-money-from-jet-engines-than-cars/"
+  },
+  {
+    "fact": "Duolingo's formerly 'dead' owl mascot, Duo, was intentionally made to look more menacing, leading to a 40% spike in app downloads.",
+    "key_phrase": "Duolingo owl downloads",
+    "mood": "hype",
+    "niche": "marketing",
+    "viral_score": 8,
+    "source_url": "https://www.businessinsider.com/duolingo-tiktok-strategy-2021-10"
+  },
+  {
+    "fact": "Avis famously marketed itself as 'We're number two. We try harder.' to differentiate from Hertz in the 1960s.",
+    "key_phrase": "Avis number two",
+    "mood": "neutral",
+    "niche": "marketing",
+    "viral_score": 8,
+    "source_url": "https://www.superside.com/blog/counterintuitive-content-marketing-strategies/"
+  },
+  {
+    "fact": "Patagonia, an outdoor apparel company, has run ads telling consumers 'Don't Buy This Jacket' to promote sustainability and conscious consumption.",
+    "key_phrase": "Patagonia don't buy",
+    "mood": "neutral",
+    "niche": "marketing",
+    "viral_score": 9,
+    "source_url": "https://www.superside.com/blog/counterintuitive-content-marketing-strategies/"
+  },
+  {
+    "fact": "Liquid Death, a canned water company, gained massive traction on TikTok with a marketing strategy that mimics heavy-metal aesthetics and absurd humor.",
+    "key_phrase": "Liquid Death TikTok",
+    "mood": "hype",
+    "niche": "marketing",
+    "viral_score": 9,
+    "source_url": "https://www.casamedia.co/blog/brands-killing-it-on-social-media"
+  },
+  {
+    "fact": "Despite its reputation for edgy marketing, Duolingo's TikTok account manager, Zaria Parvez, built a strategy around authentic, timely content and roasting naysayers.",
+    "key_phrase": "Duolingo TikTok strategy",
+    "mood": "hype",
+    "niche": "marketing",
+    "viral_score": 9,
+    "source_url": "https://www.kapwing.com/blog/unhinged-marketing-and-why-its-taking-over-social-media/"
+  },
+  {
+    "fact": "When Wendy's started roasting competitors on Twitter, it gained attention for its sharp humor and sarcasm, making the brand feel more human.",
+    "key_phrase": "Wendy's roasts competitors",
+    "mood": "hype",
+    "niche": "marketing",
+    "viral_score": 9,
+    "source_url": "https://www.casamedia.co/blog/brands-killing-it-on-social-media"
+  },
+  {
+    "fact": "In 2014, Steve Wozniak stated that the widely believed story of Apple being founded in Steve Jobs' garage was 'overblown' and little actual work was done there.",
+    "key_phrase": "Apple garage myth Wozniak",
+    "mood": "dark",
+    "niche": "founder",
+    "viral_score": 9,
+    "source_url": "https://www.entrepreneur.com/article/257245"
+  },
+  {
+    "fact": "Canva's co-founder, Melanie Perkins, started the company in 2013 with the mission to make design accessible to everyone.",
+    "key_phrase": "Canva founder accessible design",
+    "mood": "uplifting",
+    "niche": "founder",
+    "viral_score": 8,
+    "source_url": "https://www.rocketdevs.com/blog/inspiring-startup-founder-stories-2025/"
+  },
+  {
+    "fact": "The popular dating app Bumble was founded by Whitney Wolfe Herd in 2014 after she left Tinder, where she was a co-founder.",
+    "key_phrase": "Bumble founder Tinder",
+    "mood": "neutral",
+    "niche": "founder",
+    "viral_score": 8,
+    "source_url": "https://www.rocketdevs.com/blog/inspiring-startup-founder-stories-2025/"
+  },
+  {
+    "fact": "It costs the U.S. Mint approximately 3.1 cents to produce a single penny, making it worth more to produce than its face value.",
+    "key_phrase": "Penny costs 3.1 cents",
+    "mood": "dark",
+    "niche": "consumer",
+    "viral_score": 8,
+    "source_url": "https://www.sofi.com/learn/content/fun-facts-about-money/"
+  },
+  {
+    "fact": "Only 8% of the world's currency exists as physical cash; the rest is digital.",
+    "key_phrase": "8% world currency physical",
+    "mood": "hype",
+    "niche": "consumer",
+    "viral_score": 8,
+    "source_url": "https://www.sofi.com/learn/content/fun-facts-about-money/"
+  },
+  {
+    "fact": "A 2023 report indicated that it costs nearly 3 cents to make a penny, which is more than its 1-cent face value.",
+    "key_phrase": "Penny costs more than face value",
+    "mood": "dark",
+    "niche": "consumer",
+    "viral_score": 8,
+    "source_url": "https://www.sofi.com/learn/content/fun-facts-about-money/"
+  },
+  {
+    "fact": "A dollar bill can be folded 4,000 times before tearing, as it's made of a blend of 75% cotton and 25% linen, not paper.",
+    "key_phrase": "Dollar bill not paper",
+    "mood": "neutral",
+    "niche": "consumer",
+    "viral_score": 8,
+    "source_url": "https://www.sofi.com/learn/content/fun-facts-about-money/"
+  },
+  {
+    "fact": "Selling to an existing customer is 5 to 25 times cheaper than acquiring a new customer.",
+    "key_phrase": "Sell to existing customer cheaper",
+    "mood": "neutral",
+    "niche": "consumer",
+    "viral_score": 8,
+    "source_url": "https://aphorconsulting.com/20-fun-facts-about-consumer-behavior/"
+  },
+  {
+    "fact": "89% of shoppers research products online before making a purchase.",
+    "key_phrase": "89% research online",
+    "mood": "neutral",
+    "niche": "consumer",
+    "viral_score": 8,
+    "source_url": "https://aphorconsulting.com/20-fun-facts-about-consumer-behavior/"
+  }
+]

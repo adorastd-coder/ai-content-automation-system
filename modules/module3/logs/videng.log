@@ -482,3 +482,112 @@
 2026-03-28 00:21:01,569 [INFO]   Music vol    : 0.15 | Batch: 3
 2026-03-28 00:21:01,570 [INFO] =======================================================
 2026-03-28 00:21:04,256 [INFO] No scripted topics. Run script.py first.
+2026-03-28 19:06:35,251 [INFO] Config loaded from C:\Users\sheik\OneDrive\Desktop\ytsyspj2_shorts\env\config.ini
+2026-03-28 19:06:35,260 [WARNING] JAMENDO_CLIENT_ID not set — Jamendo auto-download disabled
+2026-03-28 19:06:35,274 [WARNING] PIXABAY_API_KEY not set — Pixabay fallback disabled
+2026-03-28 19:06:37,741 [INFO] =======================================================
+2026-03-28 19:06:37,747 [INFO] Adora Studios — videng_ch2.py v4.0
+2026-03-28 19:06:37,749 [INFO]   1080x1920 @ 42fps | AI: llama-3.1-8b-instant
+2026-03-28 19:06:37,750 [INFO]   Word classes : ['emphasis', 'hook', 'normal', 'number', 'shock', 'whisper']
+2026-03-28 19:06:37,754 [INFO]   Max words    : 45 (~20s hard cap)  [UPGRADE 1]
+2026-03-28 19:06:37,756 [INFO]   Loop ending  : enabled                      [UPGRADE 2]
+2026-03-28 19:06:37,758 [INFO]   Hook first   : enabled                      [UPGRADE 3]
+2026-03-28 19:06:37,802 [INFO]   Shock gap    : 10 frames (~238ms) [UPGRADE 4]
+2026-03-28 19:06:37,808 [INFO]   Number pulse : [1.0, 1.08, 1.15, 1.08, 1.0]        [UPGRADE 5]
+2026-03-28 19:06:37,881 [INFO]   Jamendo      : DISABLED
+2026-03-28 19:06:37,890 [INFO]   Pixabay      : DISABLED
+2026-03-28 19:06:37,902 [INFO]   Logo         : found
+2026-03-28 19:06:37,949 [INFO]   Music vol    : 0.15 | Batch: 3
+2026-03-28 19:06:37,979 [INFO] =======================================================
+2026-03-28 19:06:43,881 [INFO] Music library: 0 tracks | Processing 3 topics...
+2026-03-28 19:06:43,885 [INFO] 
+───────────────────────────────────────────────────────
+2026-03-28 19:06:43,889 [INFO]   id=1 | mood=hype | words=54
+2026-03-28 19:06:43,894 [INFO]   fact: Red Bull, a global beverage giant, sells over 12 billion cans ann
+2026-03-28 19:06:43,898 [INFO]   [1/4] AI word classification...
+2026-03-28 19:06:48,923 [INFO]   AI word classes: {'hook': 1, 'number': 1, 'emphasis': 17, 'normal': 3, 'whisper': 27} | music='energetic_hype.mp3'
+2026-03-28 19:06:48,925 [INFO]   [2/4] Music resolution...
+2026-03-28 19:06:48,931 [INFO]   Music: fallback → mixkit-epical-drums-04-679.mp3
+2026-03-28 19:06:48,931 [INFO]   [3/4] Rendering frames...
+2026-03-28 19:06:48,933 [INFO]   Script trimmed: 54 → 40 words (20s cap, removed 14 words)
+2026-03-28 19:06:53,593 [INFO] Logo loaded
+2026-03-28 19:08:41,302 [INFO]   Loop ending: 3 frames appended
+2026-03-28 19:08:41,308 [INFO]   Frames: 40 words → 984 frames (23.3s @ 42fps)
+2026-03-28 19:08:41,331 [INFO]   [4/4] Assembling → 1.mp4...
+2026-03-28 19:09:49,432 [INFO]   ✅ 1.mp4 (0.6 MB, 23.3s @ 42fps)
+2026-03-28 19:09:51,067 [INFO]   id=1 ✅ done | 23.3s | music=mixkit-epical-drums-04-679.mp3
+2026-03-28 19:09:51,084 [INFO] 
+───────────────────────────────────────────────────────
+2026-03-28 19:09:51,086 [INFO]   id=2 | mood=dark | words=56
+2026-03-28 19:09:51,087 [INFO]   fact: The U.S. Secret Service was originally founded in 1865 to combat 
+2026-03-28 19:09:51,090 [INFO]   [1/4] AI word classification...
+2026-03-28 19:09:52,285 [WARNING]   AI attempt 1 failed: Expecting property name enclosed in double quotes: line 21 column 22 (char 486)
+2026-03-28 19:11:06,691 [INFO] Config loaded from C:\Users\sheik\OneDrive\Desktop\ytsyspj2_shorts\env\config.ini
+2026-03-28 19:11:06,694 [WARNING] JAMENDO_CLIENT_ID not set — Jamendo auto-download disabled
+2026-03-28 19:11:06,695 [WARNING] PIXABAY_API_KEY not set — Pixabay fallback disabled
+2026-03-28 19:11:08,231 [INFO] =======================================================
+2026-03-28 19:11:08,232 [INFO] Adora Studios — videng_ch2.py v4.0
+2026-03-28 19:11:08,234 [INFO]   1080x1920 @ 42fps | AI: llama-3.1-8b-instant
+2026-03-28 19:11:08,236 [INFO]   Word classes : ['emphasis', 'hook', 'normal', 'number', 'shock', 'whisper']
+2026-03-28 19:11:08,237 [INFO]   Max words    : 45 (~20s hard cap)  [UPGRADE 1]
+2026-03-28 19:11:08,237 [INFO]   Loop ending  : enabled                      [UPGRADE 2]
+2026-03-28 19:11:08,238 [INFO]   Hook first   : enabled                      [UPGRADE 3]
+2026-03-28 19:11:08,239 [INFO]   Shock gap    : 10 frames (~238ms) [UPGRADE 4]
+2026-03-28 19:11:08,240 [INFO]   Number pulse : [1.0, 1.08, 1.15, 1.08, 1.0]        [UPGRADE 5]
+2026-03-28 19:11:08,241 [INFO]   Jamendo      : DISABLED
+2026-03-28 19:11:08,242 [INFO]   Pixabay      : DISABLED
+2026-03-28 19:11:08,245 [INFO]   Logo         : found
+2026-03-28 19:11:08,246 [INFO]   Music vol    : 0.15 | Batch: 3
+2026-03-28 19:11:08,247 [INFO] =======================================================
+2026-03-28 19:11:14,485 [INFO] Music library: 0 tracks | Processing 3 topics...
+2026-03-28 19:11:14,486 [INFO] 
+───────────────────────────────────────────────────────
+2026-03-28 19:11:14,487 [INFO]   id=2 | mood=dark | words=56
+2026-03-28 19:11:14,487 [INFO]   fact: The U.S. Secret Service was originally founded in 1865 to combat 
+2026-03-28 19:11:14,488 [INFO]   [1/4] AI word classification...
+2026-03-28 19:11:17,614 [WARNING]   AI attempt 1 failed: Expecting property name enclosed in double quotes: line 21 column 22 (char 486)
+2026-03-28 19:11:20,310 [INFO]   AI word classes: {'hook': 2, 'emphasis': 34, 'whisper': 13, 'normal': 3, 'shock': 1, 'number': 1} | music='dark-mystery.mp3'
+2026-03-28 19:11:20,310 [INFO]   [2/4] Music resolution...
+2026-03-28 19:11:20,315 [WARNING]   AI pick 'dark-mystery.mp3' not found — using fallback
+2026-03-28 19:11:20,319 [INFO]   Music: fallback → everything_is_dead-cinematic-dark-ambient-503450.mp3
+2026-03-28 19:11:20,320 [INFO]   [3/4] Rendering frames...
+2026-03-28 19:11:20,322 [INFO]   Script trimmed: 56 → 43 words (20s cap, removed 13 words)
+2026-03-28 19:11:22,306 [INFO] Logo loaded
+2026-03-28 19:13:43,781 [INFO]   Loop ending: 3 frames appended
+2026-03-28 19:13:43,793 [INFO]   Frames: 43 words → 1144 frames (27.2s @ 42fps)
+2026-03-28 19:13:43,809 [INFO]   [4/4] Assembling → 2.mp4...
+2026-03-28 19:14:29,504 [INFO]   ✅ 2.mp4 (0.9 MB, 27.2s @ 42fps)
+2026-03-28 19:14:33,092 [INFO]   id=2 ✅ done | 27.2s | music=everything_is_dead-cinematic-dark-ambient-503450.mp3
+2026-03-28 19:14:33,231 [INFO] 
+───────────────────────────────────────────────────────
+2026-03-28 19:14:33,249 [INFO]   id=3 | mood=hype | words=54
+2026-03-28 19:14:33,259 [INFO]   fact: Rolls-Royce generates more revenue from its aerospace division, m
+2026-03-28 19:14:33,261 [INFO]   [1/4] AI word classification...
+2026-03-28 19:14:34,744 [INFO]   AI word classes: {'hook': 2, 'emphasis': 26, 'whisper': 19} | music='epic-hype-beat.mp3'
+2026-03-28 19:14:34,746 [INFO]   [2/4] Music resolution...
+2026-03-28 19:14:34,753 [WARNING]   AI pick 'epic-hype-beat.mp3' not found — using fallback
+2026-03-28 19:14:34,767 [INFO]   Music: fallback → mixkit-epical-drums-02-677.mp3
+2026-03-28 19:14:34,768 [INFO]   [3/4] Rendering frames...
+2026-03-28 19:14:34,769 [INFO]   Script trimmed: 54 → 41 words (20s cap, removed 13 words)
+2026-03-28 19:16:23,320 [INFO]   Loop ending: 3 frames appended
+2026-03-28 19:16:23,322 [INFO]   Frames: 41 words → 1062 frames (25.2s @ 42fps)
+2026-03-28 19:16:23,330 [INFO]   [4/4] Assembling → 3.mp4...
+2026-03-28 19:16:57,462 [INFO]   ✅ 3.mp4 (0.8 MB, 25.2s @ 42fps)
+2026-03-28 19:16:59,051 [INFO]   id=3 ✅ done | 25.2s | music=mixkit-epical-drums-02-677.mp3
+2026-03-28 19:16:59,056 [INFO] 
+───────────────────────────────────────────────────────
+2026-03-28 19:16:59,058 [INFO]   id=4 | mood=hype | words=45
+2026-03-28 19:16:59,059 [INFO]   fact: Duolingo's formerly 'dead' owl mascot, Duo, was intentionally mad
+2026-03-28 19:16:59,059 [INFO]   [1/4] AI word classification...
+2026-03-28 19:17:00,338 [INFO]   AI word classes: {'hook': 1, 'emphasis': 31, 'whisper': 10, 'normal': 3} | music='energetic-electronic.mp3'
+2026-03-28 19:17:00,345 [INFO]   [2/4] Music resolution...
+2026-03-28 19:17:00,364 [WARNING]   AI pick 'energetic-electronic.mp3' not found — using fallback
+2026-03-28 19:17:00,391 [INFO]   Music: fallback → mixkit-epical-drums-01-676.mp3
+2026-03-28 19:17:00,405 [INFO]   [3/4] Rendering frames...
+2026-03-28 19:18:40,229 [INFO]   Loop ending: 3 frames appended
+2026-03-28 19:18:40,230 [INFO]   Frames: 45 words → 1235 frames (29.5s @ 42fps)
+2026-03-28 19:18:40,236 [INFO]   [4/4] Assembling → 4.mp4...
+2026-03-28 19:19:20,672 [INFO]   ✅ 4.mp4 (0.9 MB, 29.5s @ 42fps)
+2026-03-28 19:19:22,587 [INFO]   id=4 ✅ done | 29.5s | music=mixkit-epical-drums-01-676.mp3
+2026-03-28 19:19:22,848 [INFO] =======================================================
+2026-03-28 19:19:22,851 [INFO] Done: 3 ok, 0 failed | C:\Users\sheik\OneDrive\Desktop\ytsyspj2_shorts\modules\module3\final_videos

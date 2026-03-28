@@ -106,3 +106,25 @@
 2026-03-28 00:14:31,344 [INFO]   Skip id=10 — already done
 2026-03-28 00:14:31,349 [INFO] ============================================================
 2026-03-28 00:14:31,350 [INFO] Done. written=0 skipped=3 errors=0 ai_ok=0 fallback=0
+2026-03-28 19:20:07,523 [INFO] ============================================================
+2026-03-28 19:20:07,524 [INFO] Adora Studios — meta.py (AI-powered SEO)
+2026-03-28 19:20:07,525 [INFO]   Model      : llama-3.3-70b-versatile
+2026-03-28 19:20:07,526 [INFO]   Batch      : 10
+2026-03-28 19:20:07,526 [INFO]   META_DIR   : C:\Users\sheik\OneDrive\Desktop\ytsyspj2_shorts\modules\module4\meta
+2026-03-28 19:20:07,527 [INFO]   FINAL_DIR  : C:\Users\sheik\OneDrive\Desktop\ytsyspj2_shorts\modules\module3\final_videos
+2026-03-28 19:20:07,527 [INFO] ============================================================
+2026-03-28 19:20:12,628 [INFO] Found 4 topics to process
+2026-03-28 19:20:12,628 [INFO]   id=1 | hype | Red Bull, a global beverage giant, sells over 12 billion cans ann
+2026-03-28 19:20:14,561 [INFO]   AI meta OK | 12 Billion Cans Sold, 0 Factories Owned #Shorts
+2026-03-28 19:20:14,823 [INFO]   ✅ id=1 — "12 Billion Cans Sold, 0 Factories Owned #Shorts"
+2026-03-28 19:20:14,824 [INFO]   id=2 | dark | The U.S. Secret Service was originally founded in 1865 to combat 
+2026-03-28 19:20:15,650 [INFO]   AI meta OK | 1865: The Year Secret Service Saved the Dollar #Shorts
+2026-03-28 19:20:15,898 [INFO]   ✅ id=2 — "1865: The Year Secret Service Saved the Dollar #Shorts"
+2026-03-28 19:20:15,899 [INFO]   id=3 | hype | Rolls-Royce generates more revenue from its aerospace division, m
+2026-03-28 19:20:17,197 [INFO]   AI meta OK | Rolls-Royce Makes More From Airplane Engines #Shorts
+2026-03-28 19:20:17,441 [INFO]   ✅ id=3 — "Rolls-Royce Makes More From Airplane Engines #Shorts"
+2026-03-28 19:20:17,442 [INFO]   id=4 | hype | Duolingo's formerly 'dead' owl mascot, Duo, was intentionally mad
+2026-03-28 19:20:18,348 [INFO]   AI meta OK | 40% Spike in Duolingo Downloads #Shorts
+2026-03-28 19:20:18,589 [INFO]   ✅ id=4 — "40% Spike in Duolingo Downloads #Shorts"
+2026-03-28 19:20:18,590 [INFO] ============================================================
+2026-03-28 19:20:18,590 [INFO] Done. written=4 skipped=0 errors=0 ai_ok=4 fallback=0
