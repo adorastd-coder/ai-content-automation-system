@@ -104,7 +104,7 @@ def _get(env_key: str, section: str, option: str, fallback: str = "") -> str:
 DB_URL              = _get("DATABASE_URL",        "db",         "database_url")
 OPENROUTER_API_KEY  = _get("OPENROUTER_API_KEY",  "openrouter", "api_key")
 OPENROUTER_BASE_URL = _get("OPENROUTER_BASE_URL", "openrouter", "base_url") or "https://openrouter.ai/api/v1"
-OPENROUTER_MODEL    = _get("OPENROUTER_MODEL",    "openrouter", "model")    or "openai/gpt-oss-120b:free"
+OPENROUTER_MODEL    = _get("OPENROUTER_MODEL",    "openrouter", "model")    or "nousresearch/hermes-3-llama-3.1-405b:free"
 GROQ_API_KEY        = _get("OPENAI_API_KEY",      "groq",       "api_key")
 GROQ_BASE_URL       = _get("OPENAI_BASE_URL",     "groq",       "base_url") or "https://api.groq.com/openai/v1"
 GROQ_MODEL          = _get("OPENAI_MODEL",        "groq",       "model")    or "llama-3.3-70b-versatile"
@@ -465,6 +465,7 @@ def verify_accuracy(fact: str, script: str) -> Tuple[bool, str]:
 # Agent 1 — OpenRouter script generator
 # ================================================================
 
+# FROM (calls Gemini):
 def _openrouter_call(prompt: str, temperature: float) -> Optional[str]:
     try:
         import google.generativeai as genai
@@ -478,6 +479,37 @@ def _openrouter_call(prompt: str, temperature: float) -> Optional[str]:
         return content.strip()
     except Exception as e:
         logger.warning(f"  [Gemini] API error: {e}")
+        return None
+
+# TO (actually uses OpenRouter):
+def _openrouter_call(prompt: str, temperature: float) -> Optional[str]:
+    if not OPENROUTER_API_KEY:
+        logger.warning("  [OpenRouter] OPENROUTER_API_KEY not set — falling back to Groq")
+        try:
+            resp = groq_client.chat.completions.create(
+                model=GROQ_MODEL,
+                messages=[{"role": "user", "content": prompt}],
+                max_tokens=600,
+                temperature=temperature,
+            )
+            return (resp.choices[0].message.content or "").strip() or None
+        except Exception as e:
+            logger.warning(f"  [Groq fallback] error: {e}")
+            return None
+    try:
+        resp = openrouter_client.chat.completions.create(
+            model=OPENROUTER_MODEL,
+            messages=[{"role": "user", "content": prompt}],
+            max_tokens=600,
+            temperature=temperature,
+        )
+        content = (resp.choices[0].message.content or "").strip()
+        if not content:
+            logger.warning("  [OpenRouter] empty response")
+            return None
+        return content
+    except Exception as e:
+        logger.warning(f"  [OpenRouter] API error: {e}")
         return None
 
 def generate_and_verify(
