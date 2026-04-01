@@ -60,5 +60,7 @@ jobs:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
           YOUTUBE_CLIENT_SECRET_B64: ${{ secrets.YOUTUBE_CLIENT_SECRET_B64 }}
           YOUTUBE_TOKEN_PICKLE_B64: ${{ secrets.YOUTUBE_TOKEN_PICKLE_B64 }}
-          UPLOAD_TIKTOK: "0"
+          TIKTOK_SESSION_ID: ${{ secrets.TIKTOK_SESSION_ID }}
+          UPLOAD_YOUTUBE: "1"
+          UPLOAD_TIKTOK: "1"
         run: python modules/module4/uploader.py
