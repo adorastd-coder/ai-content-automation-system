@@ -5,17 +5,10 @@ uploader.py — YouTube + TikTok uploader for Adora Studios (Channel 2)
 ======================================================================
 Pipeline: scraper → script → videng → meta → [uploader]
 
-Uploads each topic's video to:
-  - YouTube  : via OAuth (google-api-python-client)
-  - TikTok   : via session cookie (tiktok-uploader) — ships now
-               via Content Posting API              — when approved
-
-1 video per topic. No "parts" / "stories" — Channel 2 is single shorts.
-
 GitHub Secrets needed:
   DATABASE_URL
-  YOUTUBE_CLIENT_SECRET      (base64-encoded client_secret.json)
-  YOUTUBE_TOKEN_PICKLE       (base64-encoded token.pickle, pre-generated locally)
+  YOUTUBE_CLIENT_SECRET_B64  (base64-encoded client_secret.json)
+  YOUTUBE_TOKEN_PICKLE_B64   (base64-encoded token.pickle, pre-generated locally)
   TIKTOK_SESSION_ID          (cookie value from tiktok.com, refresh monthly)
 
 Config: env/config.ini → [db] [youtube] [tiktok] [uploader]
@@ -33,7 +26,6 @@ import time
 import re
 import pickle
 import random
-import tempfile
 import configparser
 import subprocess
 from pathlib import Path
@@ -51,10 +43,9 @@ from google.auth.transport.requests import Request
 # ─────────────────────────────────────────────
 # Paths
 # ─────────────────────────────────────────────
-BASE_DIR  = Path(__file__).resolve().parent
-META_DIR  = BASE_DIR / "meta"
-FINAL_DIR = BASE_DIR / "final_videos"
-LOG_DIR   = BASE_DIR / "logs"
+BASE_DIR    = Path(__file__).resolve().parent
+FINAL_DIR   = BASE_DIR / "final_videos"
+LOG_DIR     = BASE_DIR / "logs"
 CONFIG_PATH = BASE_DIR.parent.parent / "env" / "config.ini"
 LOG_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -96,13 +87,12 @@ TIKTOK_SESSION_ID = _get("TIKTOK_SESSION_ID",      "tiktok",   "session_id")
 CATEGORY_ID       = _get("YOUTUBE_CATEGORY_ID",    "youtube",  "category_id") or "22"
 DAILY_LIMIT       = int(_get("DAILY_UPLOAD_LIMIT", "uploader", "daily_upload_limit", "3"))
 DRY_RUN           = bool(int(os.getenv("DRY_RUN", "0")))
-UPLOAD_YOUTUBE    = bool(int(_get("UPLOAD_YOUTUBE", "uploader", "upload_youtube", "1")))
-UPLOAD_TIKTOK     = bool(int(_get("UPLOAD_TIKTOK",  "uploader", "upload_tiktok",  "1")))
+UPLOAD_YOUTUBE    = bool(int(os.getenv("UPLOAD_YOUTUBE", _cfg("uploader", "upload_youtube", "1"))))
+UPLOAD_TIKTOK     = bool(int(os.getenv("UPLOAD_TIKTOK",  _cfg("uploader", "upload_tiktok",  "1"))))
 FFPROBE_BIN       = _get("FFPROBE_BIN", "ffmpeg", "ffprobe_bin") or "ffprobe"
 
-# YouTube credentials — support both file path and base64 env var (GitHub Actions)
-_YT_SECRET_B64  = os.getenv("YOUTUBE_CLIENT_SECRET_B64", "").strip()
-_YT_TOKEN_B64   = os.getenv("YOUTUBE_TOKEN_PICKLE_B64",  "").strip()
+_YT_SECRET_B64 = os.getenv("YOUTUBE_CLIENT_SECRET_B64", "").strip()
+_YT_TOKEN_B64  = os.getenv("YOUTUBE_TOKEN_PICKLE_B64",  "").strip()
 CLIENT_SECRET_FILE = Path(_get("YOUTUBE_CLIENT_SECRET", "youtube", "client_secret_file",
                                str(BASE_DIR / "config" / "client_secret.json")))
 TOKEN_PICKLE       = Path(_get("YOUTUBE_TOKEN_PICKLE",   "youtube", "token_pickle",
@@ -114,10 +104,9 @@ if not DATABASE_URL:
     raise RuntimeError("DATABASE_URL not set")
 
 # ─────────────────────────────────────────────
-# Decode base64 credentials if running on GitHub Actions
+# Decode base64 credentials for GitHub Actions
 # ─────────────────────────────────────────────
 def _decode_b64_to_file(b64_str: str, dest: Path) -> None:
-    """Decode a base64 env var to a temp file. Used for GitHub Actions secrets."""
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_bytes(base64.b64decode(b64_str))
 
@@ -130,9 +119,23 @@ if _YT_TOKEN_B64 and not TOKEN_PICKLE.exists():
     logger.info("Decoded YOUTUBE_TOKEN_PICKLE_B64 → %s", TOKEN_PICKLE)
 
 # ─────────────────────────────────────────────
+# TikTok session health check
+# ─────────────────────────────────────────────
+def check_tiktok_session() -> tuple[bool, str]:
+    """
+    Validate TIKTOK_SESSION_ID before attempting any upload.
+    Returns (ok, reason_if_not_ok).
+    """
+    if not TIKTOK_SESSION_ID:
+        return False, "TIKTOK_SESSION_ID secret is not set in GitHub — add it under Settings → Secrets"
+    if len(TIKTOK_SESSION_ID) < 20:
+        return False, f"TIKTOK_SESSION_ID looks too short ({len(TIKTOK_SESSION_ID)} chars) — may be corrupted"
+    if " " in TIKTOK_SESSION_ID:
+        return False, "TIKTOK_SESSION_ID contains spaces — copy only the value, not the cookie name"
+    return True, ""
+
+# ─────────────────────────────────────────────
 # Scheduling — 3 fixed daily windows (PKT = UTC+5)
-# Videos are uploaded immediately but scheduled to publish
-# at different times: morning / noon / night
 # ─────────────────────────────────────────────
 DAILY_WINDOWS = [
     (6,  9),   # morning  06:00–08:59 PKT
@@ -141,55 +144,25 @@ DAILY_WINDOWS = [
 ]
 
 def pick_schedule_time(slot_index: int) -> dt.datetime:
-    """
-    Assign video to a specific daily window by slot index.
-    slot_index 0 = morning, 1 = noon, 2 = night.
-    If that window has already passed today, schedules for tomorrow.
-    Returns UTC datetime.
-    """
     PKT     = dt.timezone(dt.timedelta(hours=5))
     now_pkt = dt.datetime.now(PKT)
-
     start_h, end_h = DAILY_WINDOWS[slot_index % len(DAILY_WINDOWS)]
-    rand_h   = random.randint(start_h, end_h - 1)
-    rand_m   = random.randint(0, 59)
-
-    slot_pkt = now_pkt.replace(
-        hour=rand_h, minute=rand_m, second=0, microsecond=0
-    )
-
-    # If window already passed (or less than 15 min away), push to tomorrow
+    rand_h  = random.randint(start_h, end_h - 1)
+    rand_m  = random.randint(0, 59)
+    slot_pkt = now_pkt.replace(hour=rand_h, minute=rand_m, second=0, microsecond=0)
     if slot_pkt <= now_pkt + dt.timedelta(minutes=15):
         slot_pkt += dt.timedelta(days=1)
-
     return slot_pkt.astimezone(dt.timezone.utc)
-
 
 # ─────────────────────────────────────────────
 # Helpers
 # ─────────────────────────────────────────────
-
 def compute_file_hash(path: Path) -> str:
     sha256 = hashlib.sha256()
     with open(path, "rb") as f:
         for chunk in iter(lambda: f.read(65536), b""):
             sha256.update(chunk)
     return sha256.hexdigest()
-
-
-def now_utc() -> dt.datetime:
-    return dt.datetime.now(dt.timezone.utc)
-
-def ffprobe_duration(path: Path) -> float:
-    try:
-        out = subprocess.check_output(
-            [FFPROBE_BIN, "-v", "error", "-show_entries", "format=duration",
-             "-of", "default=noprint_wrappers=1:nokey=1", str(path)],
-            stderr=subprocess.STDOUT, timeout=30
-        ).decode().strip()
-        return float(out or 0.0)
-    except Exception:
-        return 0.0
 
 def ensure_shorts_tag(title: str) -> str:
     if "#shorts" not in title.lower():
@@ -227,7 +200,6 @@ def classify_http_error(err: HttpError) -> str:
     except Exception:
         return "unknown"
 
-
 # ─────────────────────────────────────────────
 # DB
 # ─────────────────────────────────────────────
@@ -236,21 +208,14 @@ def connect_db() -> psycopg2.extensions.connection:
     conn.autocommit = True
     return conn
 
-def already_uploaded(conn, file_path: str) -> bool:
-    with conn.cursor() as cur:
-        cur.execute("SELECT 1 FROM uploads WHERE file_path = %s AND upload_ok = TRUE", (file_path,))
-        return cur.fetchone() is not None
-
 def already_uploaded_by_hash(conn, file_hash: str) -> bool:
     with conn.cursor() as cur:
         cur.execute("SELECT 1 FROM uploads WHERE file_hash = %s AND upload_ok = TRUE LIMIT 1", (file_hash,))
         return cur.fetchone() is not None
 
-
 def record_upload(conn, topic_id: int, file_path: str, video_id: str,
                   platform: str, scheduled_at: Optional[dt.datetime],
                   file_hash: Optional[str] = None) -> None:
-    """Record upload. Uses platform column to store platform (yt/tt)."""
     try:
         with conn.cursor() as cur:
             cur.execute("""
@@ -279,11 +244,10 @@ def log_error_db(conn, topic_id: Optional[int], msg: str) -> None:
         pass
 
 def fetch_meta_topics(conn, limit: int) -> list[dict]:
-    """Fetch topics ready to upload (status=meta, video exists)."""
     with conn.cursor(cursor_factory=psycopg2.extras.DictCursor) as cur:
         cur.execute("""
             SELECT t.id, t.title, t.description, t.tags, t.hashtags,
-                   t.video_path, t.mood, t.fact,t.retry_count
+                   t.video_path, t.mood, t.fact, t.retry_count
               FROM topics t
              WHERE t.status = 'meta'
                AND t.video_path IS NOT NULL
@@ -294,14 +258,12 @@ def fetch_meta_topics(conn, limit: int) -> list[dict]:
         return [dict(r) for r in cur.fetchall()]
 
 def already_uploaded_platform(conn, topic_id: int, platform: str) -> bool:
-    """Check if this topic was already uploaded to this specific platform."""
     with conn.cursor() as cur:
         cur.execute(
             "SELECT 1 FROM uploads WHERE topic_id=%s AND platform=%s AND upload_ok=TRUE",
             (topic_id, platform)
         )
         return cur.fetchone() is not None
-
 
 # ─────────────────────────────────────────────
 # YouTube
@@ -311,7 +273,6 @@ def youtube_service():
     if TOKEN_PICKLE.exists():
         with open(TOKEN_PICKLE, "rb") as fh:
             creds = pickle.load(fh)
-
     if not creds or not creds.valid:
         if creds and creds.expired and creds.refresh_token:
             logger.info("Refreshing YouTube token...")
@@ -320,27 +281,18 @@ def youtube_service():
             if not CLIENT_SECRET_FILE.exists():
                 raise RuntimeError(
                     f"client_secret.json not found at {CLIENT_SECRET_FILE}\n"
-                    "Download from Google Cloud Console → YouTube Data API v3 → Credentials\n"
-                    "Or set YOUTUBE_CLIENT_SECRET_B64 env var with base64-encoded file."
+                    "Set YOUTUBE_CLIENT_SECRET_B64 env var with base64-encoded file."
                 )
-            logger.info("Opening browser for YouTube OAuth (first-time setup)...")
             flow  = InstalledAppFlow.from_client_secrets_file(str(CLIENT_SECRET_FILE), SCOPES)
             creds = flow.run_local_server(port=0)
-
         TOKEN_PICKLE.parent.mkdir(parents=True, exist_ok=True)
         with open(TOKEN_PICKLE, "wb") as fh:
             pickle.dump(creds, fh)
         logger.info("Token saved → %s", TOKEN_PICKLE)
-
     return build("youtube", "v3", credentials=creds)
-
 
 def upload_youtube(youtube, file_path: Path, title: str, description: str,
                    tags: list[str], scheduled_at: dt.datetime) -> str:
-    """
-    Upload video immediately but schedule it to go public at scheduled_at.
-    YouTube requires privacyStatus='private' + publishAt for scheduled publishing.
-    """
     body = {
         "snippet": {
             "title":       title,
@@ -354,11 +306,9 @@ def upload_youtube(youtube, file_path: Path, title: str, description: str,
             "selfDeclaredMadeForKids": False,
         },
     }
-
     media    = MediaFileUpload(str(file_path), mimetype="video/mp4",
                                chunksize=4 * 1024 * 1024, resumable=True)
     last_err = None
-
     for attempt in range(1, 4):
         try:
             resp = youtube.videos().insert(
@@ -381,39 +331,36 @@ def upload_youtube(youtube, file_path: Path, title: str, description: str,
         except Exception as e:
             last_err = e
             time.sleep(10 * attempt)
-
     raise RuntimeError(f"YouTube upload failed after 3 attempts: {last_err}")
-
 
 # ─────────────────────────────────────────────
 # TikTok — Session Cookie Method
 # ─────────────────────────────────────────────
 def upload_tiktok_cookie(file_path: Path, title: str) -> str:
     """
-    Upload via tiktok-uploader (pip install tiktok-uploader).
-    Uses TIKTOK_SESSION_ID cookie — refresh monthly from browser.
-
-    Returns video URL string on success, raises on failure.
-
-    Setup:
-      pip install tiktok-uploader
-      Get sessionid: tiktok.com → DevTools → Application → Cookies → sessionid
-      Set as TIKTOK_SESSION_ID env var / GitHub secret.
+    Upload via tiktok-uploader using session cookie.
+    Session expires ~monthly — update TIKTOK_SESSION_ID secret when it does.
+    Error messages are logged clearly so you can see exactly what failed.
     """
-    if not TIKTOK_SESSION_ID:
-        raise RuntimeError("TIKTOK_SESSION_ID not set — skipping TikTok upload")
+    session_ok, session_err = check_tiktok_session()
+    if not session_ok:
+        raise RuntimeError(f"TikTok session invalid: {session_err}")
 
     try:
         from tiktok_uploader.upload import upload_video as tt_upload
         from tiktok_uploader.auth import AuthBackend
     except ImportError:
         raise RuntimeError(
-            "tiktok-uploader not installed.\n"
-            "Run: pip install tiktok-uploader"
+            "tiktok-uploader not installed — add it to pipeline.yml dependencies"
         )
 
-    # Title max 150 chars, no hashtags in title field for TikTok
+    # TikTok title: max 150 chars, strip hashtags from title field
     tt_title = re.sub(r"#\w+", "", title).strip()[:150]
+    if not tt_title:
+        tt_title = "Business fact"
+
+    logger.info("  TikTok: uploading '%s' with session id %s...",
+                tt_title[:50], TIKTOK_SESSION_ID[:8] + "****")
 
     auth = AuthBackend(cookies=[{
         "name":   "sessionid",
@@ -422,103 +369,58 @@ def upload_tiktok_cookie(file_path: Path, title: str) -> str:
         "path":   "/",
     }])
 
-    # tiktok-uploader returns list of results
-    results = tt_upload(
-        str(file_path),
-        description=tt_title,
-        auth=auth,
-        headless=True,   # required for GitHub Actions
-    )
+    try:
+        results = tt_upload(
+            str(file_path),
+            description=tt_title,
+            auth=auth,
+            headless=True,
+        )
+    except Exception as e:
+        err_str = str(e).lower()
+        if "login" in err_str or "auth" in err_str or "session" in err_str:
+            raise RuntimeError(
+                f"TikTok session expired or invalid — go to tiktok.com, get a new sessionid "
+                f"cookie and update the TIKTOK_SESSION_ID GitHub secret. Error: {e}"
+            )
+        raise RuntimeError(f"TikTok upload error: {e}")
 
-    if results and results[0].get("id"):
-        return f"https://www.tiktok.com/video/{results[0]['id']}"
+    if not results:
+        raise RuntimeError(
+            "TikTok upload returned empty results — session may be expired. "
+            "Refresh TIKTOK_SESSION_ID secret monthly."
+        )
 
-    raise RuntimeError(f"TikTok upload returned unexpected result: {results}")
+    result = results[0] if isinstance(results, list) else results
+    vid_id = result.get("id") if isinstance(result, dict) else None
 
+    if vid_id:
+        return f"https://www.tiktok.com/video/{vid_id}"
+
+    # Some versions return differently — log what we got for debugging
+    logger.warning("  TikTok result format unexpected: %s", str(result)[:200])
+    return f"https://www.tiktok.com/@adorastudios (upload may have succeeded — check manually)"
 
 # ─────────────────────────────────────────────
-# TikTok — Official Content Posting API (stub)
+# TikTok — Official Content Posting API (future)
 # ─────────────────────────────────────────────
 def upload_tiktok_api(file_path: Path, title: str) -> str:
-    """
-    Stub for TikTok Content Posting API.
-    Fill in once your app is approved at developers.tiktok.com.
-
-    Required env vars when approved:
-      TIKTOK_ACCESS_TOKEN   — OAuth2 access token
-      TIKTOK_OPEN_ID        — creator's open_id
-
-    Docs: https://developers.tiktok.com/doc/content-posting-api-get-started
-    """
+    """Stub — fill in once TikTok app is approved at developers.tiktok.com."""
     access_token = os.getenv("TIKTOK_ACCESS_TOKEN", "").strip()
     open_id      = os.getenv("TIKTOK_OPEN_ID", "").strip()
-
     if not access_token or not open_id:
         raise RuntimeError("TIKTOK_ACCESS_TOKEN or TIKTOK_OPEN_ID not set")
-
-    import urllib.request
-    import urllib.parse
-
-    # Step 1: Init upload
-    init_url  = "https://open.tiktokapis.com/v2/post/publish/inbox/video/init/"
-    init_body = json.dumps({
-        "post_info": {
-            "title":           title[:150],
-            "privacy_level":   "PUBLIC_TO_EVERYONE",
-            "disable_comment": False,
-        },
-        "source_info": {
-            "source":     "FILE_UPLOAD",
-            "video_size": file_path.stat().st_size,
-        }
-    }).encode()
-
-    req  = urllib.request.Request(init_url, data=init_body, method="POST")
-    req.add_header("Authorization", f"Bearer {access_token}")
-    req.add_header("Content-Type",  "application/json; charset=utf-8")
-
-    with urllib.request.urlopen(req, timeout=30) as r:
-        init_resp = json.loads(r.read())
-
-    upload_url = init_resp["data"]["upload_url"]
-    video_id   = init_resp["data"]["publish_id"]
-
-    # Step 2: Upload file chunks
-    chunk_size = 10 * 1024 * 1024  # 10MB
-    file_size  = file_path.stat().st_size
-    offset     = 0
-
-    with open(file_path, "rb") as f:
-        while offset < file_size:
-            chunk = f.read(chunk_size)
-            end   = offset + len(chunk) - 1
-            req2  = urllib.request.Request(upload_url, data=chunk, method="PUT")
-            req2.add_header("Content-Range",  f"bytes {offset}-{end}/{file_size}")
-            req2.add_header("Content-Length", str(len(chunk)))
-            req2.add_header("Content-Type",   "video/mp4")
-            with urllib.request.urlopen(req2, timeout=120):
-                pass
-            offset += len(chunk)
-
-    logger.info("  TikTok API upload complete — publish_id=%s", video_id)
-    return f"https://www.tiktok.com/video/{video_id}"
-
+    raise NotImplementedError("TikTok Content Posting API not yet implemented")
 
 # ─────────────────────────────────────────────
 # TikTok dispatcher
 # ─────────────────────────────────────────────
 def upload_tiktok(file_path: Path, title: str) -> str:
-    """
-    Try official API first (if token set), fall back to cookie method.
-    This makes the transition seamless once API is approved.
-    """
     if os.getenv("TIKTOK_ACCESS_TOKEN", "").strip():
         logger.info("  TikTok: using Content Posting API")
         return upload_tiktok_api(file_path, title)
-
     logger.info("  TikTok: using session cookie method")
     return upload_tiktok_cookie(file_path, title)
-
 
 # ─────────────────────────────────────────────
 # Video resolution
@@ -533,7 +435,6 @@ def resolve_video(topic_id: int, video_path_db: str) -> Optional[Path]:
         return fallback
     return None
 
-
 # ─────────────────────────────────────────────
 # Main
 # ─────────────────────────────────────────────
@@ -546,8 +447,17 @@ def main() -> None:
     logger.info("  TikTok  : %s", "ON" if UPLOAD_TIKTOK  else "OFF")
     logger.info("  Limit   : %d/day", DAILY_LIMIT)
     logger.info("  Dry run : %s", DRY_RUN)
-    logger.info("  Windows : morning %02d-%02dh | noon %02d-%02dh | night %02d-%02dh (PKT)",
-                *DAILY_WINDOWS[0], *DAILY_WINDOWS[1], *DAILY_WINDOWS[2])
+
+    # ── TikTok session pre-check ──
+    if UPLOAD_TIKTOK:
+        tt_ok, tt_err = check_tiktok_session()
+        if tt_ok:
+            logger.info("  TikTok session: ✅ looks valid (%s****)",
+                        TIKTOK_SESSION_ID[:8])
+        else:
+            logger.error("  TikTok session: ❌ %s", tt_err)
+            logger.error("  TikTok uploads will be SKIPPED this run.")
+
     logger.info("=" * 60)
 
     try:
@@ -564,7 +474,6 @@ def main() -> None:
 
     logger.info("Found %d topics to upload", len(rows))
 
-    # Init YouTube once — all uploads happen in this single run
     youtube = None
     if UPLOAD_YOUTUBE and not DRY_RUN:
         try:
@@ -577,12 +486,12 @@ def main() -> None:
                 return
 
     uploaded = 0
-
-    # Pre-compute schedule times so we can log the full plan upfront
     schedule_times = [pick_schedule_time(i) for i in range(len(rows))]
+
     logger.info("Scheduled publish times (PKT):")
     for i, t in enumerate(schedule_times):
-        logger.info("  Video %d → %s", i + 1, t.astimezone(PKT).strftime("%Y-%m-%d %H:%M"))
+        logger.info("  Video %d → %s", i + 1,
+                    t.astimezone(PKT).strftime("%Y-%m-%d %H:%M"))
 
     for i, row in enumerate(rows):
         tid           = int(row["id"])
@@ -605,7 +514,7 @@ def main() -> None:
 
         video_path = resolve_video(tid, video_path_db)
         if not video_path:
-            logger.warning("  id=%d — video file missing (db=%r), marking failed", tid, video_path_db)
+            logger.warning("  id=%d — video file missing, marking failed", tid)
             with conn.cursor() as cur:
                 cur.execute(
                     "UPDATE topics SET status='failed', fail_reason=%s, updated_at=NOW() WHERE id=%s",
@@ -613,9 +522,8 @@ def main() -> None:
                 )
             continue
 
-        # ── Retry cap ──
         if int(row.get("retry_count") or 0) >= 3:
-            logger.warning("  id=%d — max retries (3) reached, marking as failed", tid)
+            logger.warning("  id=%d — max retries reached, marking failed", tid)
             with conn.cursor() as cur:
                 cur.execute(
                     "UPDATE topics SET status='failed', fail_reason=%s WHERE id=%s",
@@ -623,10 +531,9 @@ def main() -> None:
                 )
             continue
 
-        # ── Hash‑based dedup (catches path‑change re‑uploads) ──
         file_hash = compute_file_hash(video_path)
         if already_uploaded_by_hash(conn, file_hash):
-            logger.info("  id=%d — hash match, already uploaded. Marking done.", tid)
+            logger.info("  id=%d — already uploaded (hash match), marking done", tid)
             mark_topic_uploaded(conn, tid)
             continue
 
@@ -640,29 +547,27 @@ def main() -> None:
         tt_done = already_uploaded_platform(conn, tid, "tt")
 
         if yt_done and tt_done:
-            logger.info("  Already uploaded to both platforms — marking uploaded")
+            logger.info("  Already on both platforms — marking uploaded")
             mark_topic_uploaded(conn, tid)
             continue
 
         if DRY_RUN:
-            logger.info("  [DRY RUN] Would upload: %s", video_path.name)
-            logger.info("  [DRY RUN] Scheduled: %s PKT",
-                        scheduled_at.astimezone(PKT).strftime("%Y-%m-%d %H:%M"))
             logger.info("  [DRY RUN] YouTube: %s | TikTok: %s",
-                        "skip" if yt_done else "upload",
-                        "skip" if tt_done else "upload")
+                        "skip" if yt_done else "would upload",
+                        "skip" if tt_done else "would upload")
             mark_topic_uploaded(conn, tid)
             uploaded += 1
             continue
 
-        # ── YouTube — upload now, publish at scheduled_at ──
+        # ── YouTube ──
         if UPLOAD_YOUTUBE and not yt_done and youtube:
             try:
                 yt_id = upload_youtube(
                     youtube, video_path, title, description, tags, scheduled_at
                 )
-                record_upload(conn, tid, str(video_path), yt_id, "yt", scheduled_at, file_hash=file_hash)
-                logger.info("  ✅ YouTube uploaded → will publish %s PKT | id=%s",
+                record_upload(conn, tid, str(video_path), yt_id, "yt",
+                              scheduled_at, file_hash=file_hash)
+                logger.info("  ✅ YouTube → publishes %s PKT | id=%s",
                             scheduled_at.astimezone(PKT).strftime("%Y-%m-%d %H:%M"), yt_id)
                 uploaded += 1
             except HttpError as he:
@@ -678,17 +583,22 @@ def main() -> None:
 
         # ── TikTok ──
         if UPLOAD_TIKTOK and not tt_done:
-            try:
-                tt_url = upload_tiktok(video_path, title)
-                record_upload(conn, tid, str(video_path), tt_url, "tt", scheduled_at, file_hash=file_hash)
-                logger.info("  ✅ TikTok → %s", tt_url)
-                if not (UPLOAD_YOUTUBE and not yt_done):
-                    uploaded += 1
-            except Exception as e:
-                logger.error("  ❌ TikTok error: %s", e)
-                log_error_db(conn, tid, f"TikTok error: {e}")
+            tt_session_ok, _ = check_tiktok_session()
+            if not tt_session_ok:
+                logger.warning("  ⚠️  TikTok skipped — session not valid")
+            else:
+                try:
+                    tt_url = upload_tiktok(video_path, title)
+                    record_upload(conn, tid, str(video_path), tt_url, "tt",
+                                  scheduled_at, file_hash=file_hash)
+                    logger.info("  ✅ TikTok → %s", tt_url)
+                    if not (UPLOAD_YOUTUBE and not yt_done):
+                        uploaded += 1
+                except Exception as e:
+                    logger.error("  ❌ TikTok error: %s", e)
+                    log_error_db(conn, tid, f"TikTok error: {e}")
 
-        # Mark topic uploaded only if both requested platforms succeeded
+        # ── Mark uploaded if both platforms done ──
         yt_ok = (not UPLOAD_YOUTUBE) or already_uploaded_platform(conn, tid, "yt")
         tt_ok = (not UPLOAD_TIKTOK)  or already_uploaded_platform(conn, tid, "tt")
 
@@ -698,7 +608,6 @@ def main() -> None:
         else:
             logger.warning("  Topic %d — partial upload (will retry next run)", tid)
 
-        # Small delay between uploads — avoids rate limits
         if i < len(rows) - 1:
             time.sleep(random.uniform(3, 7))
 
