@@ -5,24 +5,25 @@ script.py — RSVP script generator for Adora Studios (Channel 2)
 Pipeline: scraper → [script] → videng → meta → uploader
 
 ARCHITECTURE:
-  Agent 1 — Gemini 2.0 Flash (primary)
+  Agent 1 — DeepSeek-V3.2 (primary, deepseek-chat)
+              ~$0.33/year at 3 videos/day. No thinking, no search.
               Generates the full 8-sentence psychological RSVP script.
               On retry, receives Groq's specific feedback in the prompt.
 
   Agent 2 — Groq llama-3.3-70b (backup + verifier)
-              Backup if Gemini fails.
+              Backup if DeepSeek fails.
               ALSO checks fact accuracy: numbers, names, years.
               Returns {"accurate": true/false, "issues": "..."}
 
 PSYCHOLOGICAL ARC (8 sentences):
   1. Scroll stop    — shocking number/outcome first, never brand name
-  2. Open loop      — withholds one detail, brain can't scroll away
-  3. Credibility    — exact year/dollar/name from the fact
-  4. Interrupt      — sharp contrast, resets attention
-  5. Reframe        — flips mental model, share trigger
-  6. Mechanism      — one short actionable insight
+  2. Open loop      — withholds one detail, Zeigarnik Effect, brain can't scroll away
+  3. Credibility    — exact year/dollar/name from the fact, resolves the loop
+  4. Interrupt      — sharp contrast, gear shift, resets attention
+  5. Accusation     — starts with "You assumed", highest-retention trigger
+  6. Mechanism      — one insight, share trigger, makes viewer feel smarter
   7. Fixed CTA      — EXACTLY: "Follow for one business fact every day."
-  8. Kicker         — under 10 words, echoes opening, makes them replay
+  8. Kicker         — echoes sentence 1, digits not words, triggers loop replay
 """
 
 from __future__ import annotations
@@ -86,103 +87,111 @@ def _cfg(section: str, option: str, fallback: str = "") -> str:
 def _get(env_key: str, section: str, option: str, fallback: str = "") -> str:
     return os.getenv(env_key, "").strip() or _cfg(section, option, fallback)
 
+# ================================================================
 # Credentials
-DB_URL         = _get("DATABASE_URL",   "db",     "database_url")
-GEMINI_API_KEY = _get("GEMINI_API_KEY", "google", "gemini_api_key")
-GROQ_API_KEY   = _get("OPENAI_API_KEY", "groq",   "api_key")
-GROQ_BASE_URL  = _get("OPENAI_BASE_URL","groq",   "base_url") or "https://api.groq.com/openai/v1"
-GROQ_MODEL     = _get("OPENAI_MODEL",   "groq",   "model")    or "llama-3.3-70b-versatile"
+# ================================================================
+DB_URL           = _get("DATABASE_URL",     "db",       "database_url")
+DEEPSEEK_API_KEY = _get("DEEPSEEK_API_KEY", "deepseek", "api_key")
+DEEPSEEK_URL     = "https://api.deepseek.com"
+DEEPSEEK_MODEL   = "deepseek-chat"
+GROQ_API_KEY     = _get("OPENAI_API_KEY",   "groq",     "api_key")
+GROQ_BASE_URL    = _get("OPENAI_BASE_URL",  "groq",     "base_url") or "https://api.groq.com/openai/v1"
+GROQ_MODEL       = _get("OPENAI_MODEL",     "groq",     "model")    or "llama-3.3-70b-versatile"
 
-if not DB_URL:       raise RuntimeError("DATABASE_URL not set")
-if not GROQ_API_KEY: raise RuntimeError("OPENAI_API_KEY (Groq) not set")
+if not DB_URL:
+    raise RuntimeError("DATABASE_URL not set")
+if not GROQ_API_KEY:
+    raise RuntimeError("OPENAI_API_KEY (Groq) not set")
+if not DEEPSEEK_API_KEY:
+    raise RuntimeError(
+        "DEEPSEEK_API_KEY not set — add to GitHub secrets "
+        "or config.ini under [deepseek] api_key"
+    )
 
 DRY_RUN    = bool(int(os.getenv("DRY_RUN", "0")))
-BATCH_SIZE = int(os.getenv("SCRIPT_BATCH_SIZE", _cfg("script", "batch_size", "4")))
+BATCH_SIZE = int(os.getenv("SCRIPT_BATCH_SIZE", _cfg("script", "batch_size", "6")))
 
 # ================================================================
 # Clients
 # ================================================================
-groq_client = OpenAI(api_key=GROQ_API_KEY, base_url=GROQ_BASE_URL)
-
-GEMINI_AVAILABLE = False
-if GEMINI_API_KEY:
-    try:
-        import google.generativeai as genai
-        genai.configure(api_key=GEMINI_API_KEY)
-        GEMINI_AVAILABLE = True
-        logger.info("Gemini client initialized (gemini-2.0-flash)")
-    except ImportError:
-        logger.warning("google-generativeai not installed — pip install google-generativeai")
-    except Exception as e:
-        logger.warning(f"Gemini init failed: {e}")
-else:
-    logger.warning("GEMINI_API_KEY not set — Groq only")
+deepseek_client = OpenAI(api_key=DEEPSEEK_API_KEY, base_url=DEEPSEEK_URL)
+groq_client     = OpenAI(api_key=GROQ_API_KEY,     base_url=GROQ_BASE_URL)
 
 # ================================================================
-# SCRIPT GENERATION PROMPT
+# Prompts
 # ================================================================
 
 SCRIPT_PROMPT = """You write psychological RSVP scripts for Adora Studios — a YouTube Shorts channel about Business and Money facts.
 
-RSVP format: each word flashes individually at 0.40 seconds. Viewer reads word by word. Every word must earn its place. Dead words kill the video.
+RSVP format: no audio, no voiceover. Each word flashes individually on screen at 0.40 seconds. The viewer reads word by word silently. Every word must earn its place. The script must feel like ONE continuous revelation — not separate facts, not bullet points.
 
 RAW FACT: {fact}
 MOOD: {mood}
 
-Write exactly 8 sentences following this arc:
+Write exactly 8 sentences in this order:
 
-Sentence 1 — The most shocking part of the fact. Lead with the number, dollar amount, or impossible-sounding outcome. Do NOT start with the company name. Do NOT start with "Did you know." Make the brain say "wait, what?"
+Sentence 1 — SCROLL STOP: The single most shocking element. Never the brand name first. Under 6 words. The brain must say "wait — that cannot be right."
 
-Sentence 2 — Open loop. Short. Withholds one key detail. The brain cannot scroll away from an unfinished thought.
+Sentence 2 — OPEN LOOP (Zeigarnik Effect): Withhold one key detail. Do not resolve it yet. Brain cannot scroll past an unfinished thought. Under 8 words.
 
-Sentence 3 — Credibility anchor. Use the exact year, dollar, name from the raw fact. "About $30" feels fake. "$35" feels real.
+Sentence 3 — CREDIBILITY ANCHOR: Resolve the open loop. Name the exact person, company, year, or number from the raw fact. Specificity = trust.
 
-Sentence 4 — Pattern interrupt. One sharp contrast specific to this fact. Resets attention. Buys 10 more seconds.
+Sentence 4 — PATTERN INTERRUPT: A sharp contrast or comparison. Gear shift. Resets attention. Under 8 words. Must feel different in rhythm from sentence 3.
 
-Sentence 5 — Reframe. Flip the viewer's mental model about something specific. This is the share-trigger — people share things that make them feel smarter.
+Sentence 5 — THE ACCUSATION: Start with exactly "You assumed" — no exceptions. State the wrong belief every viewer holds. Make it sting slightly. This is the highest-retention trigger. Brain replays to defend itself.
 
-Sentence 6 — The mechanism. One short insight that makes the fact actionable or unforgettable.
+Sentence 6 — THE MECHANISM: The one insight that explains everything and makes the viewer feel smarter. This is what gets shared.
 
-Sentence 7 — Write this EXACTLY and nothing else: "Follow for one business fact every day."
+Sentence 7 — Write EXACTLY: "Follow for one business fact every day."
 
-Sentence 8 — Kicker. Under 10 words. Echoes the opening number or claim in a completely fresh way. Makes them replay or share.
+Sentence 8 — KICKER: Echo sentence 1 in a completely fresh way. Under 8 words. Last frame connects back to first — triggers loop replay.
 
-RULES — non-negotiable:
-- Use ONLY numbers, names, years from the raw fact. Do not invent anything.
-- All numbers as digits: $35 not "thirty-five dollars", 1971 not "nineteen seventy-one"
-- Total: 45 to 58 words. Count carefully.
-- End with a period.
+FLOW RULES — these matter more than any single sentence:
+- Each sentence must pull the viewer into the next. End of sentence N creates hunger for sentence N+1.
+- Never repeat a word from the previous sentence.
+- Rhythm must alternate: short → long → short → long. Short alone = bullet points. Alternating = music.
+- Read the full script aloud. Must sound like one thought unfolding, not a list.
+
+LENGTH RULE: The script is exactly as long as the arc requires. At 0.40s per word this should land between 15-25 seconds naturally. Never pad to hit a number. Never cut a line that serves the arc. Rhythm decides length.
+
+HARD RULES:
+- Numbers as digits only: $35 not "thirty-five dollars", 1971 not "nineteen seventy-one"
+- Use ONLY data from the raw fact. Never invent numbers or names.
+- Sentence 5 MUST start with "You assumed" — no exceptions.
+- Kicker (sentence 8) must use digits not words: "$35" not "Thirty-five dollars"
 - Zero exclamation marks. Zero hashtags.
-- Banned phrases (never use):
-  "now you see what most people", "that is the playbook", "welcome to how money works",
-  "the rest is history", "history was made", "hits differently", "most people never",
-  "stop scrolling", "you won't believe", "did you know", "what if i told you",
-  "this changed everything", "the real game", "brand first", "billion dollar",
-  "million dollar", "thousand dollar"
+- End with a complete sentence ending in a period.
+- BANNED PHRASES:
+  "did you know", "you won't believe", "stop scrolling", "the rest is history",
+  "hits differently", "most people never", "what if i told you",
+  "this changed everything", "the real game", "welcome to how money works",
+  "that is the playbook", "billion dollar", "million dollar", "thousand dollar"
 
-WORKED EXAMPLES:
+WORKED EXAMPLES — study the rhythm, the accusation line, and the loop kicker:
 
 EXAMPLE A:
 Fact: Nike paid a design student $35 for their swoosh logo in 1971.
-Script: $35 bought the most recognized logo on earth. One check. One afternoon. Carolyn Davidson drew it in 1971 for Nike's co-founder Phil Knight. Less than a tank of gas. Knight initially hated it but wore it anyway. The brand made the logo iconic, not the designer. Follow for one business fact every day. $35. One stroke worth billions.
+Script: $35. That bought the most recognized logo on earth. Nobody knew who would wear it yet. Carolyn Davidson sketched it in one afternoon for Phil Knight. Less than a dinner for two. You assumed iconic brands were built on big budgets. The logo became valuable because of the brand, not the price tag. Follow for one business fact every day. $35. Now worth billions.
 
 EXAMPLE B:
-Fact: Pepsi once had a navy with 17 submarines and a cruiser.
-Script: 17 submarines. Owned by a soda company. In 1989 the Soviet Union had no hard currency to pay Pepsi. So they traded warships instead. Pepsi sold the entire fleet for scrap metal. For one brief moment, Pepsi had the world's sixth largest navy. Branding is just controlled reality. Follow for one business fact every day. 17 vessels. Traded for Pepsi.
+Fact: Walmart made $13 billion profit during the 2008 recession while competitors closed stores.
+Script: $13 billion profit. During a recession. While other retailers were shutting doors, Walmart had its best year ever. More empty wallets meant more customers at the cheapest store. You assumed hard times hurt every business equally. Scarcity does not kill markets — it redirects them to the lowest price. Follow for one business fact every day. A recession. Walmart's best year on record.
 
 EXAMPLE C:
-Fact: Coca-Cola's secret formula has been kept in a vault since 1919.
-Script: A vault in Atlanta holds the world's most protected recipe. Only 2 executives alive know the full formula. Since 1919, Coca-Cola locked it away from chemists, competitors, and courts. The formula has never been patented — patents expire, secrets do not. The mystery is not accidental. Secrecy became their most powerful marketing tool. Follow for one business fact every day. A vault. More valuable than the drink inside it.
+Fact: Red Bull doesn't own a single factory — manufacturing is handled entirely by Rauch in Austria.
+Script: Zero factories. Owned by one of the world's biggest energy drink brands. A company called Rauch in Austria manufactures every single can. Red Bull spends nothing on plants and everything on presence. You assumed big brands controlled their own supply chains. Owning the image is more valuable than owning the equipment. Follow for one business fact every day. Zero factories. Infinite brand value.
 
-Return ONLY the 8 sentences. No labels, no explanation, nothing else.{feedback_block}"""
+Return ONLY the 8 sentences as one flowing paragraph. No labels. No numbers. No explanation.{feedback_block}"""
+
 
 FEEDBACK_TEMPLATE = """
 
-IMPORTANT — PREVIOUS ATTEMPT FAILED FACT ACCURACY CHECK.
-Groq found these specific issues:
+CRITICAL — PREVIOUS ATTEMPT FAILED. Groq fact-checker found these specific errors:
 {issues}
 
-Fix ONLY the inaccurate numbers/names/years. Keep the psychological structure intact."""
+Fix ONLY the inaccurate numbers, names, or years. Keep the full 8-sentence structure intact.
+Sentence 5 must still start with "You assumed". Do not change anything that was already correct."""
+
 
 VERIFY_PROMPT = """You are a fact-checker for a YouTube Shorts pipeline.
 
@@ -200,6 +209,7 @@ Return ONLY this JSON with no markdown, no explanation:
 
 If any number, name, or year in the script does NOT match the original fact exactly, return:
 {{"accurate": false, "issues": "Describe exactly what is wrong"}}"""
+
 
 # ================================================================
 # Banned phrases
@@ -226,6 +236,7 @@ def check_banned(script: str) -> Tuple[bool, str]:
         if phrase in lower:
             return False, phrase
     return True, ""
+
 
 # ================================================================
 # DB helpers
@@ -299,6 +310,7 @@ def log_error_db(conn, topic_id: Optional[int], message: str):
         except Exception:
             pass
 
+
 # ================================================================
 # Response parsing
 # ================================================================
@@ -341,11 +353,12 @@ def _parse_json_safe(text: str) -> Optional[dict]:
             pass
     return None
 
+
 # ================================================================
 # Validation
 # ================================================================
 
-def validate_script(script: str, min_words: int = 38, max_words: int = 68) -> Tuple[bool, str]:
+def validate_script(script: str, min_words: int = 30, max_words: int = 80) -> Tuple[bool, str]:
     if not script:
         return False, "empty script"
     words = script.split()
@@ -356,7 +369,10 @@ def validate_script(script: str, min_words: int = 38, max_words: int = 68) -> Tu
         return False, f"too long ({count} words, max {max_words})"
     if script.strip()[-1] not in ".?!":
         return False, f"incomplete ending: ...{script[-25:]!r}"
-    BLOCKED = re.compile(r'\b(sex|porn|nude|explicit|rape|occult|suicide|self.harm)\b', re.IGNORECASE)
+    BLOCKED = re.compile(
+        r'\b(sex|porn|nude|explicit|rape|occult|suicide|self.harm)\b',
+        re.IGNORECASE
+    )
     if m := BLOCKED.search(script):
         return False, f"blocked content: {m.group()}"
     clean, banned = check_banned(script)
@@ -364,15 +380,18 @@ def validate_script(script: str, min_words: int = 38, max_words: int = 68) -> Tu
         return False, f"banned phrase: '{banned}'"
     if "follow for one business fact every day" not in script.lower():
         return False, "CTA missing"
+    if "you assumed" not in script.lower():
+        return False, "accusation line missing — sentence 5 must start with 'You assumed'"
     return True, ""
 
-def trim_to_limit(script: str, max_words: int = 68) -> str:
+def trim_to_limit(script: str, max_words: int = 80) -> str:
     words = script.split()
     if len(words) <= max_words:
         return script
     truncated = " ".join(words[:max_words])
     m = re.search(r'^(.*[.!?])\s', truncated)
     return m.group(1).strip() if m else truncated
+
 
 # ================================================================
 # Agent 2 — Groq fact verifier
@@ -397,36 +416,41 @@ def verify_accuracy(fact: str, script: str) -> Tuple[bool, str]:
         logger.warning(f"  [Groq verify] API error — accepting: {e}")
         return True, ""
 
+
 # ================================================================
-# Agent 1 — Gemini generator + Groq fallback
+# Agent 1 — DeepSeek generator + Groq fallback
 # ================================================================
 
 def _generate_script_call(prompt: str, temperature: float) -> Optional[str]:
-    """Try Gemini first, fall back to Groq."""
-    if GEMINI_AVAILABLE:
-        try:
-            model    = genai.GenerativeModel("gemini-2.0-flash")
-            response = model.generate_content(prompt)
-            content  = (response.text or "").strip()
-            if content:
-                logger.info("  [Gemini] script generated")
-                return content
-            logger.warning("  [Gemini] empty response")
-        except Exception as e:
-            logger.warning(f"  [Gemini] error: {e}")
+    """Try DeepSeek first, fall back to Groq."""
+    try:
+        resp = deepseek_client.chat.completions.create(
+            model=DEEPSEEK_MODEL,
+            messages=[{"role": "user", "content": prompt}],
+            max_tokens=400,
+            temperature=temperature,
+        )
+        content = (resp.choices[0].message.content or "").strip()
+        if content:
+            logger.info("  [DeepSeek] script generated")
+            return content
+        logger.warning("  [DeepSeek] empty response")
+    except Exception as e:
+        logger.warning(f"  [DeepSeek] error: {e}")
 
     logger.info("  [Groq] fallback...")
     try:
         resp = groq_client.chat.completions.create(
             model=GROQ_MODEL,
             messages=[{"role": "user", "content": prompt}],
-            max_tokens=600,
+            max_tokens=400,
             temperature=temperature,
         )
         return (resp.choices[0].message.content or "").strip() or None
     except Exception as e:
         logger.warning(f"  [Groq] error: {e}")
         return None
+
 
 def generate_and_verify(
     fact: str,
@@ -443,14 +467,14 @@ def generate_and_verify(
 
         if DRY_RUN:
             script = (
-                "$35 bought the most recognized logo on earth. "
-                "One check. One afternoon. "
-                "Carolyn Davidson drew it in 1971 for Nike's co-founder Phil Knight. "
-                "Less than a tank of gas. "
-                "Knight initially hated it but wore it anyway. "
-                "The brand made the logo iconic, not the designer. "
+                "$35. That bought the most recognized logo on earth. "
+                "Nobody knew who would wear it yet. "
+                "Carolyn Davidson sketched it in one afternoon for Phil Knight. "
+                "Less than a dinner for two. "
+                "You assumed iconic brands were built on big budgets. "
+                "The logo became valuable because of the brand, not the price tag. "
                 "Follow for one business fact every day. "
-                "$35. One stroke worth billions."
+                "$35. Now worth billions."
             )
             return script, "$35"
 
@@ -471,7 +495,7 @@ def generate_and_verify(
 
         script, hook_word = parse_response(raw)
 
-        if len(script.split()) > 68:
+        if len(script.split()) > 80:
             script = trim_to_limit(script)
             _, hook_word = parse_response(script)
 
@@ -494,6 +518,7 @@ def generate_and_verify(
 
     return None
 
+
 # ================================================================
 # Within-batch deduplication
 # ================================================================
@@ -504,14 +529,15 @@ def _norm(s: str) -> str:
 def _similar(a: str, b: str, threshold: float = 0.72) -> bool:
     return SequenceMatcher(None, _norm(a), _norm(b)).ratio() >= threshold
 
+
 # ================================================================
 # Main
 # ================================================================
 
 def main():
     logger.info("=" * 60)
-    logger.info("Adora Studios — script.py (Gemini + Groq verifier)")
-    logger.info(f"  Gemini   : {'ON (gemini-2.0-flash)' if GEMINI_AVAILABLE else 'OFF — Groq only'}")
+    logger.info("Adora Studios — script.py (DeepSeek primary + Groq verifier)")
+    logger.info(f"  DeepSeek : ON ({DEEPSEEK_MODEL}) — primary")
     logger.info(f"  Groq     : ON (backup + verifier) | {GROQ_MODEL}")
     logger.info(f"  Batch    : {BATCH_SIZE} | Dry run: {DRY_RUN}")
     logger.info("=" * 60)
