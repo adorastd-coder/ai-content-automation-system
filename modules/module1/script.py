@@ -5,20 +5,14 @@ script.py — RSVP script generator for Adora Studios (Channel 2)
 Pipeline: scraper → [script] → videng → meta → uploader
 
 ARCHITECTURE:
-  Agent 1 — OpenRouter (openai/gpt-oss-120b:free)
+  Agent 1 — Gemini 2.0 Flash (primary)
               Generates the full 8-sentence psychological RSVP script.
               On retry, receives Groq's specific feedback in the prompt.
 
-  Agent 2 — Groq llama-3.3-70b
-              ONLY checks fact accuracy: numbers, names, years.
+  Agent 2 — Groq llama-3.3-70b (backup + verifier)
+              Backup if Gemini fails.
+              ALSO checks fact accuracy: numbers, names, years.
               Returns {"accurate": true/false, "issues": "..."}
-              Does NOT judge writing quality or structure.
-
-RETRY FLOW per topic:
-  Attempt 1 → OpenRouter generates → Groq verifies
-  If inaccurate → Attempt 2 → OpenRouter regenerates with Groq feedback
-  If still inaccurate → Attempt 3 → final try
-  If all 3 fail → mark_failed, move to next topic
 
 PSYCHOLOGICAL ARC (8 sentences):
   1. Scroll stop    — shocking number/outcome first, never brand name
@@ -29,14 +23,6 @@ PSYCHOLOGICAL ARC (8 sentences):
   6. Mechanism      — one short actionable insight
   7. Fixed CTA      — EXACTLY: "Follow for one business fact every day."
   8. Kicker         — under 10 words, echoes opening, makes them replay
-
-VALIDATION GATES (in order):
-  1. Word count 38-68 (target 45-58)
-  2. Ends with complete sentence
-  3. No blocked content
-  4. No banned phrases
-  5. Exact CTA present
-  6. Groq accuracy check (accurate=true required)
 """
 
 from __future__ import annotations
@@ -54,7 +40,7 @@ from typing import Dict, List, Optional, Tuple
 
 import psycopg2
 import psycopg2.extras
-from openai import OpenAI, APIError, RateLimitError
+from openai import OpenAI
 
 # ================================================================
 # Paths
@@ -101,16 +87,14 @@ def _get(env_key: str, section: str, option: str, fallback: str = "") -> str:
     return os.getenv(env_key, "").strip() or _cfg(section, option, fallback)
 
 # Credentials
-DB_URL              = _get("DATABASE_URL",        "db",         "database_url")
-OPENROUTER_API_KEY  = _get("OPENROUTER_API_KEY",  "openrouter", "api_key")
-OPENROUTER_BASE_URL = _get("OPENROUTER_BASE_URL", "openrouter", "base_url") or "https://openrouter.ai/api/v1"
-OPENROUTER_MODEL    = _get("OPENROUTER_MODEL",    "openrouter", "model")    or "nousresearch/hermes-3-llama-3.1-405b:free"
-GROQ_API_KEY        = _get("OPENAI_API_KEY",      "groq",       "api_key")
-GROQ_BASE_URL       = _get("OPENAI_BASE_URL",     "groq",       "base_url") or "https://api.groq.com/openai/v1"
-GROQ_MODEL          = _get("OPENAI_MODEL",        "groq",       "model")    or "llama-3.3-70b-versatile"
+DB_URL         = _get("DATABASE_URL",   "db",     "database_url")
+GEMINI_API_KEY = _get("GEMINI_API_KEY", "google", "gemini_api_key")
+GROQ_API_KEY   = _get("OPENAI_API_KEY", "groq",   "api_key")
+GROQ_BASE_URL  = _get("OPENAI_BASE_URL","groq",   "base_url") or "https://api.groq.com/openai/v1"
+GROQ_MODEL     = _get("OPENAI_MODEL",   "groq",   "model")    or "llama-3.3-70b-versatile"
 
-if not DB_URL:        raise RuntimeError("DATABASE_URL not set")
-if not GROQ_API_KEY:  raise RuntimeError("OPENAI_API_KEY (Groq) not set")
+if not DB_URL:       raise RuntimeError("DATABASE_URL not set")
+if not GROQ_API_KEY: raise RuntimeError("OPENAI_API_KEY (Groq) not set")
 
 DRY_RUN    = bool(int(os.getenv("DRY_RUN", "0")))
 BATCH_SIZE = int(os.getenv("SCRIPT_BATCH_SIZE", _cfg("script", "batch_size", "4")))
@@ -118,11 +102,24 @@ BATCH_SIZE = int(os.getenv("SCRIPT_BATCH_SIZE", _cfg("script", "batch_size", "4"
 # ================================================================
 # Clients
 # ================================================================
-openrouter_client = OpenAI(api_key=OPENROUTER_API_KEY, base_url=OPENROUTER_BASE_URL)
-groq_client       = OpenAI(api_key=GROQ_API_KEY,       base_url=GROQ_BASE_URL)
+groq_client = OpenAI(api_key=GROQ_API_KEY, base_url=GROQ_BASE_URL)
+
+GEMINI_AVAILABLE = False
+if GEMINI_API_KEY:
+    try:
+        import google.generativeai as genai
+        genai.configure(api_key=GEMINI_API_KEY)
+        GEMINI_AVAILABLE = True
+        logger.info("Gemini client initialized (gemini-2.0-flash)")
+    except ImportError:
+        logger.warning("google-generativeai not installed — pip install google-generativeai")
+    except Exception as e:
+        logger.warning(f"Gemini init failed: {e}")
+else:
+    logger.warning("GEMINI_API_KEY not set — Groq only")
 
 # ================================================================
-# SCRIPT GENERATION PROMPT (OpenRouter)
+# SCRIPT GENERATION PROMPT
 # ================================================================
 
 SCRIPT_PROMPT = """You write psychological RSVP scripts for Adora Studios — a YouTube Shorts channel about Business and Money facts.
@@ -156,14 +153,14 @@ RULES — non-negotiable:
 - Total: 45 to 58 words. Count carefully.
 - End with a period.
 - Zero exclamation marks. Zero hashtags.
-- Banned phrases (never use these — they are generic and kill credibility):
+- Banned phrases (never use):
   "now you see what most people", "that is the playbook", "welcome to how money works",
   "the rest is history", "history was made", "hits differently", "most people never",
   "stop scrolling", "you won't believe", "did you know", "what if i told you",
   "this changed everything", "the real game", "brand first", "billion dollar",
   "million dollar", "thousand dollar"
 
-WORKED EXAMPLES — study rhythm, word economy, arc:
+WORKED EXAMPLES:
 
 EXAMPLE A:
 Fact: Nike paid a design student $35 for their swoosh logo in 1971.
@@ -182,14 +179,10 @@ Return ONLY the 8 sentences. No labels, no explanation, nothing else.{feedback_b
 FEEDBACK_TEMPLATE = """
 
 IMPORTANT — PREVIOUS ATTEMPT FAILED FACT ACCURACY CHECK.
-Groq found these specific issues with the last script:
+Groq found these specific issues:
 {issues}
 
 Fix ONLY the inaccurate numbers/names/years. Keep the psychological structure intact."""
-
-# ================================================================
-# FACT VERIFICATION PROMPT (Groq)
-# ================================================================
 
 VERIFY_PROMPT = """You are a fact-checker for a YouTube Shorts pipeline.
 
@@ -213,37 +206,18 @@ If any number, name, or year in the script does NOT match the original fact exac
 # ================================================================
 
 BANNED_PHRASES: List[str] = [
-    "now you see what most people",
-    "you now see what most people",
-    "that is the playbook",
-    "that's the playbook",
-    "welcome to how money",
-    "welcome to how business",
-    "the rest is history",
-    "history was made",
-    "hits differently",
-    "most people never",
-    "stop scrolling",
-    "you won't believe",
-    "you wont believe",
-    "did you know",
-    "what if i told you",
-    "this changed everything",
-    "that changed everything",
-    "the real game",
-    "brand first",
-    "smash that like",
-    "turn on notifications",
-    "comment below",
-    "like and subscribe",
-    "hit the bell",
-    "billion dollar",
-    "million dollar",
-    "thousand dollar",
-    "thirty-five dollar",
-    "thirty five dollar",
-    "twenty-five percent",
-    "twenty five percent",
+    "now you see what most people", "you now see what most people",
+    "that is the playbook", "that's the playbook",
+    "welcome to how money", "welcome to how business",
+    "the rest is history", "history was made", "hits differently",
+    "most people never", "stop scrolling", "you won't believe",
+    "you wont believe", "did you know", "what if i told you",
+    "this changed everything", "that changed everything",
+    "the real game", "brand first", "smash that like",
+    "turn on notifications", "comment below", "like and subscribe",
+    "hit the bell", "billion dollar", "million dollar", "thousand dollar",
+    "thirty-five dollar", "thirty five dollar",
+    "twenty-five percent", "twenty five percent",
 ]
 
 def check_banned(script: str) -> Tuple[bool, str]:
@@ -321,10 +295,7 @@ def log_error_db(conn, topic_id: Optional[int], message: str):
     except Exception as e:
         try:
             with open(ERROR_FALLBACK_LOG, "a", encoding="utf-8") as fh:
-                fh.write(
-                    f"{datetime.utcnow().isoformat()} "
-                    f"topic={topic_id} {message} | {e}\n"
-                )
+                fh.write(f"{datetime.utcnow().isoformat()} topic={topic_id} {message} | {e}\n")
         except Exception:
             pass
 
@@ -333,25 +304,14 @@ def log_error_db(conn, topic_id: Optional[int], message: str):
 # ================================================================
 
 def parse_response(raw: str) -> Tuple[str, str]:
-    """
-    Clean model output → (script_text, hook_word).
-    Strips: think blocks, markdown fences, beat labels, surrounding quotes.
-    Hook word: first dollar/number found, else first 2 meaningful words.
-    """
-    # Strip <think>...</think>
     raw = re.sub(r'<think>[\s\S]*?</think>', '', raw, flags=re.DOTALL).strip()
-    # Strip markdown fences
     raw = re.sub(r'^```[a-zA-Z]*\n?', '', raw, flags=re.MULTILINE)
     raw = re.sub(r'\n?```\s*$', '', raw, flags=re.MULTILINE).strip()
-    # Strip sentence/beat labels
     raw = re.sub(r'(?m)^(BEAT\s*\d+|Sentence\s*\d+)[:\-—]\s*', '', raw)
-    # Collapse whitespace
     script = re.sub(r'\s+', ' ', raw).strip()
-    # Strip surrounding quotes
     if script.startswith('"') and script.endswith('"'):
         script = script[1:-1].strip()
 
-    # Extract hook word
     match = re.search(
         r'\$[\d,]+(?:\.\d+)?[BMKbmk]?|\b\d+(?:,\d+)*(?:\.\d+)?[BMKbmk]?\b',
         script
@@ -364,10 +324,6 @@ def parse_response(raw: str) -> Tuple[str, str]:
         hook_word = " ".join(words[:2]) if words else ""
 
     return script, hook_word
-
-# ================================================================
-# JSON parser (for Groq verification response)
-# ================================================================
 
 def _parse_json_safe(text: str) -> Optional[dict]:
     text = re.sub(r'<think>[\s\S]*?</think>', '', text).strip()
@@ -386,40 +342,29 @@ def _parse_json_safe(text: str) -> Optional[dict]:
     return None
 
 # ================================================================
-# Validation (gates 1-5)
+# Validation
 # ================================================================
 
 def validate_script(script: str, min_words: int = 38, max_words: int = 68) -> Tuple[bool, str]:
     if not script:
         return False, "empty script"
-
     words = script.split()
     count = len(words)
-
     if count < min_words:
         return False, f"too short ({count} words, need {min_words}+)"
     if count > max_words:
         return False, f"too long ({count} words, max {max_words})"
-
     if script.strip()[-1] not in ".?!":
         return False, f"incomplete ending: ...{script[-25:]!r}"
-
-    BLOCKED = re.compile(
-        r'\b(sex|porn|nude|explicit|rape|occult|suicide|self.harm)\b',
-        re.IGNORECASE
-    )
+    BLOCKED = re.compile(r'\b(sex|porn|nude|explicit|rape|occult|suicide|self.harm)\b', re.IGNORECASE)
     if m := BLOCKED.search(script):
         return False, f"blocked content: {m.group()}"
-
     clean, banned = check_banned(script)
     if not clean:
         return False, f"banned phrase: '{banned}'"
-
     if "follow for one business fact every day" not in script.lower():
         return False, "CTA missing"
-
     return True, ""
-
 
 def trim_to_limit(script: str, max_words: int = 68) -> str:
     words = script.split()
@@ -430,14 +375,10 @@ def trim_to_limit(script: str, max_words: int = 68) -> str:
     return m.group(1).strip() if m else truncated
 
 # ================================================================
-# Agent 2 — Groq fact verifier (gate 6)
+# Agent 2 — Groq fact verifier
 # ================================================================
 
 def verify_accuracy(fact: str, script: str) -> Tuple[bool, str]:
-    """
-    Check numbers/names/years in script match the original fact.
-    Fails open on API error — never blocks the pipeline.
-    """
     prompt = VERIFY_PROMPT.format(fact=fact, script=script)
     try:
         resp = groq_client.chat.completions.create(
@@ -448,68 +389,43 @@ def verify_accuracy(fact: str, script: str) -> Tuple[bool, str]:
         )
         raw  = (resp.choices[0].message.content or "").strip()
         data = _parse_json_safe(raw)
-
         if data is None:
             logger.warning("  [Groq verify] parse failed — accepting script")
             return True, ""
-
-        accurate = bool(data.get("accurate", True))
-        issues   = str(data.get("issues", "")).strip()
-        return accurate, issues
-
+        return bool(data.get("accurate", True)), str(data.get("issues", "")).strip()
     except Exception as e:
-        logger.warning(f"  [Groq verify] API error — accepting script: {e}")
-        return True, ""  # fail open: verifier outage should not kill pipeline
+        logger.warning(f"  [Groq verify] API error — accepting: {e}")
+        return True, ""
 
 # ================================================================
-# Agent 1 — OpenRouter script generator
+# Agent 1 — Gemini generator + Groq fallback
 # ================================================================
 
-# FROM (calls Gemini):
-def _openrouter_call(prompt: str, temperature: float) -> Optional[str]:
-    try:
-        import google.generativeai as genai
-        genai.configure(api_key=_get("GEMINI_API_KEY", "google", "gemini_api_key"))
-        model = genai.GenerativeModel(_get("GEMINI_MODEL", "google", "model") or "gemini-2.0-flash")
-        response = model.generate_content(prompt)
-        content = response.text or ""
-        if not content:
-            logger.warning("  [Gemini] empty response")
-            return None
-        return content.strip()
-    except Exception as e:
-        logger.warning(f"  [Gemini] API error: {e}")
-        return None
-
-# TO (actually uses OpenRouter):
-def _openrouter_call(prompt: str, temperature: float) -> Optional[str]:
-    if not OPENROUTER_API_KEY:
-        logger.warning("  [OpenRouter] OPENROUTER_API_KEY not set — falling back to Groq")
+def _generate_script_call(prompt: str, temperature: float) -> Optional[str]:
+    """Try Gemini first, fall back to Groq."""
+    if GEMINI_AVAILABLE:
         try:
-            resp = groq_client.chat.completions.create(
-                model=GROQ_MODEL,
-                messages=[{"role": "user", "content": prompt}],
-                max_tokens=600,
-                temperature=temperature,
-            )
-            return (resp.choices[0].message.content or "").strip() or None
+            model    = genai.GenerativeModel("gemini-2.0-flash")
+            response = model.generate_content(prompt)
+            content  = (response.text or "").strip()
+            if content:
+                logger.info("  [Gemini] script generated")
+                return content
+            logger.warning("  [Gemini] empty response")
         except Exception as e:
-            logger.warning(f"  [Groq fallback] error: {e}")
-            return None
+            logger.warning(f"  [Gemini] error: {e}")
+
+    logger.info("  [Groq] fallback...")
     try:
-        resp = openrouter_client.chat.completions.create(
-            model=OPENROUTER_MODEL,
+        resp = groq_client.chat.completions.create(
+            model=GROQ_MODEL,
             messages=[{"role": "user", "content": prompt}],
             max_tokens=600,
             temperature=temperature,
         )
-        content = (resp.choices[0].message.content or "").strip()
-        if not content:
-            logger.warning("  [OpenRouter] empty response")
-            return None
-        return content
+        return (resp.choices[0].message.content or "").strip() or None
     except Exception as e:
-        logger.warning(f"  [OpenRouter] API error: {e}")
+        logger.warning(f"  [Groq] error: {e}")
         return None
 
 def generate_and_verify(
@@ -519,17 +435,12 @@ def generate_and_verify(
     niche: str,
     max_attempts: int = 3,
 ) -> Optional[Tuple[str, str]]:
-    """
-    Full generation + verification loop for one fact.
-    Returns (script_text, hook_word) or None if all attempts fail.
-    """
     last_issues = ""
 
     for attempt in range(1, max_attempts + 1):
         temp = 0.65 if attempt == 1 else (0.78 if attempt == 2 else 0.90)
-        logger.info(f"  [OpenRouter] attempt {attempt}/{max_attempts} (temp={temp})")
+        logger.info(f"  attempt {attempt}/{max_attempts} (temp={temp})")
 
-        # DRY RUN shortcut
         if DRY_RUN:
             script = (
                 "$35 bought the most recognized logo on earth. "
@@ -543,7 +454,6 @@ def generate_and_verify(
             )
             return script, "$35"
 
-        # Build prompt — add Groq feedback on retries
         feedback_block = ""
         if attempt > 1 and last_issues:
             feedback_block = FEEDBACK_TEMPLATE.format(issues=last_issues)
@@ -554,19 +464,17 @@ def generate_and_verify(
             feedback_block=feedback_block,
         )
 
-        raw = _openrouter_call(prompt, temp)
+        raw = _generate_script_call(prompt, temp)
         if not raw:
             time.sleep(3)
             continue
 
         script, hook_word = parse_response(raw)
 
-        # Auto-trim if slightly over
         if len(script.split()) > 68:
             script = trim_to_limit(script)
             _, hook_word = parse_response(script)
 
-        # Gates 1-5
         valid, reason = validate_script(script)
         if not valid:
             logger.warning(f"  Attempt {attempt}: validation — {reason}")
@@ -574,7 +482,6 @@ def generate_and_verify(
             time.sleep(2)
             continue
 
-        # Gate 6 — Groq fact accuracy
         accurate, issues = verify_accuracy(fact, script)
         if not accurate:
             logger.warning(f"  Attempt {attempt}: Groq rejected — {issues}")
@@ -603,11 +510,10 @@ def _similar(a: str, b: str, threshold: float = 0.72) -> bool:
 
 def main():
     logger.info("=" * 60)
-    logger.info("Adora Studios — script.py (OpenRouter generator + Groq verifier)")
-    logger.info(f"  OpenRouter model : {OPENROUTER_MODEL}")
-    logger.info(f"  Groq model       : {GROQ_MODEL}")
-    logger.info(f"  Batch size       : {BATCH_SIZE}")
-    logger.info(f"  Dry run          : {DRY_RUN}")
+    logger.info("Adora Studios — script.py (Gemini + Groq verifier)")
+    logger.info(f"  Gemini   : {'ON (gemini-2.0-flash)' if GEMINI_AVAILABLE else 'OFF — Groq only'}")
+    logger.info(f"  Groq     : ON (backup + verifier) | {GROQ_MODEL}")
+    logger.info(f"  Batch    : {BATCH_SIZE} | Dry run: {DRY_RUN}")
     logger.info("=" * 60)
 
     try:
@@ -629,7 +535,6 @@ def main():
         return
 
     logger.info(f"Processing {len(topics)} facts...")
-
     processed = success = failed = corrected = 0
     seen_scripts: List[str] = []
 
@@ -652,17 +557,15 @@ def main():
         result = generate_and_verify(fact, mood, key_phrase, niche, max_attempts=3)
 
         if result is None:
-            msg = f"All 3 attempts failed: {fact[:60]}"
-            log_error_db(conn, tid, msg)
+            log_error_db(conn, tid, f"All 3 attempts failed: {fact[:60]}")
             mark_failed(conn, tid, "Script generation failed after 3 attempts")
             failed += 1
             continue
 
         script_text, hook_word = result
 
-        # Soft dedup — retry once if too similar to a previous script this batch
         if any(_similar(script_text, prev) for prev in seen_scripts):
-            logger.warning(f"  id={tid} — too similar to previous script, retrying once...")
+            logger.warning(f"  id={tid} — too similar to previous, retrying once...")
             retry = generate_and_verify(fact, mood, key_phrase, niche, max_attempts=2)
             if retry:
                 script_text, hook_word = retry
@@ -682,12 +585,8 @@ def main():
             failed += 1
 
     conn.close()
-
     logger.info("=" * 60)
-    logger.info(f"  Processed  : {processed}")
-    logger.info(f"  Scripted   : {success}")
-    logger.info(f"  Corrected  : {corrected}")
-    logger.info(f"  Failed     : {failed}")
+    logger.info(f"  Processed: {processed} | Scripted: {success} | Corrected: {corrected} | Failed: {failed}")
     logger.info("=" * 60)
 
 
