@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-videng_ch2.py — RSVP Video Engine for Adora Studios (Channel 2)
+videng.py — RSVP Video Engine for Adora Studios (Channel 2)
 ================================================================
 Version: 4.0  |  Pipeline: scraper → script → [videng] → meta → uploader
 
@@ -27,23 +27,25 @@ Version: 4.0  |  Pipeline: scraper → script → [videng] → meta → uploader
     Rewatch intent spikes when the shock word has time to land.
 
   UPGRADE 5 — NUMBER PULSE ANIMATION (novelty response)
-    Number words get 4 rendered frames at scales 100→108→115→108→100%.
+    Number words get 5 rendered frames at scales 100→108→115→108→100%.
     Scale pulse triggers the visual cortex novelty response.
     $35, 1971, 400% — credibility anchors that also *feel* important.
 
-━━━ UNCHANGED (already optimal) ━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-  Word color classes, phonk music, 42fps, 1080x1920, Pillow render,
-  AI word classification, Jamendo/Pixabay auto-download, vignette+logo.
+━━━ AI CLIENT ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  Word classification uses DeepSeek-V3 (deepseek-chat) directly.
+  GitHub Secret  : DEEPSEEK_API_KEY
+  config.ini     : [deepseek] api_key / model
+  On all retries fail: rule-based classifier runs (no API cost).
 
 ━━━ SETUP ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-  GitHub Secrets:
-    DATABASE_URL         Supabase connection string
-    OPENAI_API_KEY       Groq API key
+  GitHub Secrets (required):
+    DATABASE_URL         Supabase direct connection string
+    DEEPSEEK_API_KEY     DeepSeek API key (api.deepseek.com)
     JAMENDO_CLIENT_ID    free from devportal.jamendo.com
-    PIXABAY_API_KEY      free from pixabay.com/api/docs/ (fallback)
+    PIXABAY_API_KEY      free from pixabay.com/api/docs/
 
-  env/config.ini sections: [db] [groq] [jamendo] [pixabay] [videng]
+  env/config.ini sections: [db] [deepseek] [jamendo] [pixabay] [videng]
 
   Logo: assets/logo.png (80x80px transparent PNG)
   Font: assets/Poppins-Bold.ttf (falls back to system fonts)
@@ -51,8 +53,7 @@ Version: 4.0  |  Pipeline: scraper → script → [videng] → meta → uploader
 ━━━ TIME BUDGET (GitHub Actions free tier ~66 min/day) ━━━━━━━
 
   Per video:  AI call ~1s + frame render ~2-4min + ffmpeg ~30s
-  Shorter videos (20s cap) = fewer frames = faster render than v3.
-  3 videos/day: ~9-15 minutes total. Better margin than v3.
+  3 videos/day: ~9-15 minutes total.
 """
 
 from __future__ import annotations
@@ -130,15 +131,28 @@ def _cfg(section: str, option: str, fallback: str = "") -> str:
 def _get(env_key: str, section: str, option: str, fallback: str = "") -> str:
     return os.getenv(env_key, "").strip() or _cfg(section, option, fallback)
 
-DB_URL            = _get("DATABASE_URL",      "db",      "database_url")
-API_KEY           = _get("OPENAI_API_KEY",    "groq",    "api_key")
-BASE_URL          = _get("OPENAI_BASE_URL",   "groq",    "base_url") or "https://api.groq.com/openai/v1"
-AI_MODEL          = _get("VIDENG_MODEL",      "groq",    "videng_model") or "llama-3.1-8b-instant"
+# ── Credentials ──────────────────────────────────────────────
+DB_URL = _get("DATABASE_URL", "db", "database_url")
+
+# DeepSeek — primary AI for word classification
+DEEPSEEK_API_KEY = _get("DEEPSEEK_API_KEY", "deepseek", "api_key")
+DEEPSEEK_URL     = "https://api.deepseek.com"
+# deepseek-chat = V3, no reasoning tokens, fast and cheap for this task
+AI_MODEL         = _get("VIDENG_MODEL", "deepseek", "model") or "deepseek-chat"
+
+# Music providers
 JAMENDO_CLIENT_ID = _get("JAMENDO_CLIENT_ID", "jamendo", "client_id")
 PIXABAY_API_KEY   = _get("PIXABAY_API_KEY",   "pixabay", "api_key")
 
-if not DB_URL:  raise RuntimeError("DATABASE_URL not set")
-if not API_KEY: raise RuntimeError("OPENAI_API_KEY (Groq key) not set")
+# ── Validation ───────────────────────────────────────────────
+if not DB_URL:
+    raise RuntimeError("DATABASE_URL not set")
+if not DEEPSEEK_API_KEY:
+    raise RuntimeError(
+        "DEEPSEEK_API_KEY not set.\n"
+        "GitHub: add DEEPSEEK_API_KEY to repository secrets.\n"
+        "Local : add api_key under [deepseek] in env/config.ini"
+    )
 if not JAMENDO_CLIENT_ID:
     logger.warning("JAMENDO_CLIENT_ID not set — Jamendo auto-download disabled")
 if not PIXABAY_API_KEY:
@@ -148,9 +162,9 @@ BATCH_SIZE   = int(os.getenv("VIDEO_BATCH_SIZE", _cfg("videng", "batch_size", "3
 MUSIC_VOLUME = float(_cfg("videng", "music_volume", "0.15"))
 
 # ═══════════════════════════════════════════════════════════════
-# AI CLIENT
+# AI CLIENT  — DeepSeek direct API (OpenAI-compatible SDK)
 # ═══════════════════════════════════════════════════════════════
-ai_client = OpenAI(api_key=API_KEY, base_url=BASE_URL)
+ai_client = OpenAI(api_key=DEEPSEEK_API_KEY, base_url=DEEPSEEK_URL)
 
 # ═══════════════════════════════════════════════════════════════
 # VIDEO CONSTANTS
@@ -158,18 +172,13 @@ ai_client = OpenAI(api_key=API_KEY, base_url=BASE_URL)
 FPS          = 42
 W, H         = 1080, 1920
 BASE_FONT_SZ = 130
-
-# ── UPGRADE 1: Hard 20-second cap ───────────────────────────
-# At avg 0.45s/word (mix of classes), 45 words ≈ 20s.
-# Script is trimmed to this before frame generation.
-MAX_WORDS = 45
+MAX_WORDS    = 45   # UPGRADE 1: ~20s hard cap at avg 0.45s/word
 
 # ═══════════════════════════════════════════════════════════════
 # WORD RENDER CLASSES
 # ═══════════════════════════════════════════════════════════════
 RENDER_CLASSES = {"normal", "emphasis", "shock", "hook", "whisper", "number"}
 
-# Display duration per class (seconds at 42fps)
 CLASS_DUR: Dict[str, float] = {
     "normal":   0.50,
     "emphasis": 0.60,
@@ -179,7 +188,6 @@ CLASS_DUR: Dict[str, float] = {
     "number":   0.58,
 }
 
-# Font scale multiplier per class
 CLASS_SCALE: Dict[str, float] = {
     "normal":   1.00,
     "emphasis": 1.00,
@@ -189,19 +197,17 @@ CLASS_SCALE: Dict[str, float] = {
     "number":   1.00,
 }
 
-# Gap frames after each word per class (42fps)
-# ── UPGRADE 4: shock gap raised 7 → 10 (71ms extra silence) ──
+# UPGRADE 4: shock gap raised 7 → 10 (71ms extra silence)
 CLASS_GAP: Dict[str, int] = {
     "normal":   5,
     "emphasis": 5,
-    "shock":    10,   # was 7 — extended for emotional landing
+    "shock":    10,
     "hook":     6,
     "whisper":  3,
     "number":   6,
 }
 
-# ── UPGRADE 5: Number pulse scale keyframes (100→108→115→108→100%) ──
-# Applied as 5 rendered frames at different scales before the full-dur frames.
+# UPGRADE 5: Number pulse keyframes
 NUMBER_PULSE_SCALES = [1.00, 1.08, 1.15, 1.08, 1.00]
 
 # ═══════════════════════════════════════════════════════════════
@@ -273,7 +279,6 @@ def get_logo() -> Optional[Image.Image]:
     if LOGO_PATH.exists():
         try:
             img = Image.open(LOGO_PATH).convert("RGBA")
-            # Strip white/near-white background pixels → transparent
             data = img.getdata()
             new_data = []
             for r, g, b, a in data:
@@ -351,28 +356,21 @@ def _download_file(url: str, dest: Path, timeout: int = 90) -> bool:
         return False
 
 def _jamendo_fetch(query: str) -> Optional[Tuple[str, str, str]]:
-    """Returns (safe_name, artist, audio_url) or None."""
     if not JAMENDO_CLIENT_ID:
         return None
-
-    # Try with audiodownload_allowed first, then without (broader fallback)
     param_sets = [
-        {   # Attempt 1: strict — only tracks with direct download
+        {
             "client_id": JAMENDO_CLIENT_ID,
-            "format": "json", "limit": "10",
-            "search": query,
-            "audioformat": "mp32",
-            "audiodownload_allowed": "true",
+            "format": "json", "limit": "10", "search": query,
+            "audioformat": "mp32", "audiodownload_allowed": "true",
             "boost": "downloads_week",
         },
-        {   # Attempt 2: broad — any track, use streaming 'audio' URL
+        {
             "client_id": JAMENDO_CLIENT_ID,
-            "format": "json", "limit": "10",
-            "search": query,
+            "format": "json", "limit": "10", "search": query,
             "boost": "downloads_week",
         },
     ]
-
     for params in param_sets:
         raw = _http_get(
             f"https://api.jamendo.com/v3.0/tracks/?{urllib.parse.urlencode(params)}"
@@ -381,9 +379,7 @@ def _jamendo_fetch(query: str) -> Optional[Tuple[str, str, str]]:
             continue
         try:
             results = json.loads(raw).get("results", [])
-            logger.debug(f"  Jamendo '{query}': {len(results)} tracks")
             for t in results:
-                # Prefer direct download, fall back to streaming audio URL
                 audio = t.get("audiodownload") or t.get("audio", "")
                 if not audio:
                     continue
@@ -393,15 +389,12 @@ def _jamendo_fetch(query: str) -> Optional[Tuple[str, str, str]]:
                 return name, artist, audio
         except Exception as e:
             logger.warning(f"  Jamendo parse error: {e}")
-
     return None
+
 def _pixabay_fetch(query: str) -> Optional[Tuple[str, str]]:
-    """Returns (safe_name, audio_url) or None."""
     if not PIXABAY_API_KEY:
         return None
-    params = urllib.parse.urlencode({
-        "key": PIXABAY_API_KEY, "q": query, "per_page": "10"
-    })
+    params = urllib.parse.urlencode({"key": PIXABAY_API_KEY, "q": query, "per_page": "10"})
     raw = _http_get(f"https://pixabay.com/api/music/?{params}")
     if not raw:
         return None
@@ -421,9 +414,9 @@ def _register_in_library(mood: str, filename: str, artist: str, query: str) -> N
     lib = _load_library_raw()
     if any(t.get("filename") == filename for t in lib):
         return
-    energy = "high" if mood == "hype" else "medium"
     lib.append({
-        "filename": filename, "mood": mood, "energy": energy,
+        "filename": filename, "mood": mood,
+        "energy": "high" if mood == "hype" else "medium",
         "bpm_feel": "fast" if mood == "hype" else "medium",
         "artist": artist, "source": "auto-downloaded",
         "search_query": query, "tags": MOOD_QUERIES.get(mood, [mood]),
@@ -435,15 +428,12 @@ def _register_in_library(mood: str, filename: str, artist: str, query: str) -> N
         logger.warning(f"  Could not update music_library.json: {e}")
 
 def ensure_music_for_mood(mood: str) -> None:
-    """Auto-download one track for mood if folder is empty. Silently skips on failure."""
     mood_dir = MUSIC_DIR / mood
     existing = list(mood_dir.glob("*.mp3")) + list(mood_dir.glob("*.wav"))
     if existing:
         return
-
     logger.info(f"  No music in music/{mood}/ — attempting auto-download...")
     for query in MOOD_QUERIES.get(mood, ["instrumental"]):
-
         res = _jamendo_fetch(query)
         if res:
             name, artist, audio_url = res
@@ -453,7 +443,6 @@ def ensure_music_for_mood(mood: str) -> None:
                 _register_in_library(mood, filename, artist, query)
                 logger.info(f"  ✅ Jamendo track downloaded for mood={mood}")
                 return
-
         res2 = _pixabay_fetch(query)
         if res2:
             name2, audio_url2 = res2
@@ -463,9 +452,7 @@ def ensure_music_for_mood(mood: str) -> None:
                 _register_in_library(mood, filename2, "Pixabay", query)
                 logger.info(f"  ✅ Pixabay track downloaded for mood={mood}")
                 return
-
         time.sleep(1)
-
     logger.warning(f"  Auto-download failed for mood={mood} — will render silent")
 
 
@@ -475,14 +462,12 @@ def ensure_music_for_mood(mood: str) -> None:
 
 def resolve_music(mood: str, ai_pick: str) -> Optional[Path]:
     ensure_music_for_mood(mood)
-
     if ai_pick:
         for candidate in (MUSIC_DIR / ai_pick, MUSIC_DIR / mood / ai_pick):
             if candidate.exists():
                 logger.info(f"  Music: AI-pick → {candidate.name}")
                 return candidate
         logger.warning(f"  AI pick '{ai_pick}' not found — using fallback")
-
     tracks = (
         list((MUSIC_DIR / mood).glob("*.mp3")) +
         list((MUSIC_DIR / mood).glob("*.wav")) +
@@ -493,13 +478,12 @@ def resolve_music(mood: str, ai_pick: str) -> Optional[Path]:
         pick = random.choice(tracks)
         logger.info(f"  Music: fallback → {pick.name}")
         return pick
-
     logger.warning("  No music found — silent video")
     return None
 
 
 # ═══════════════════════════════════════════════════════════════
-# AI WORD-CLASS SYSTEM  (1 Groq call per video)
+# AI WORD-CLASS SYSTEM  (1 DeepSeek call per video)
 # ═══════════════════════════════════════════════════════════════
 
 _WORD_CLASS_PROMPT = """You are a YouTube Shorts RSVP visual designer. Words flash one at a time on screen.
@@ -541,7 +525,10 @@ def ai_classify_words(
     hook_word: str,
     music_library: List[Dict],
 ) -> Tuple[Dict[str, str], str]:
-    """Single Groq call → word_classes dict + music_file. Falls back to rule-based."""
+    """
+    Single DeepSeek call → word_classes dict + music_file.
+    Falls back to rule-based classifier if all retries fail.
+    """
     music_json = json.dumps(music_library[:8], ensure_ascii=False) if music_library else "[]"
     prompt = _WORD_CLASS_PROMPT.format(
         script     = script[:700],
@@ -559,42 +546,45 @@ def ai_classify_words(
                 temperature = 0.2,
             )
             raw = (resp.choices[0].message.content or "").strip()
+
+            # Strip markdown fences and any stray think blocks
             raw = re.sub(r"^```[a-zA-Z]*\n?", "", raw)
             raw = re.sub(r"\n?```$", "", raw).strip()
+            raw = re.sub(r"<think>[\s\S]*?</think>", "", raw).strip()
 
             match = re.search(r"\{.*\}", raw, re.DOTALL)
             if not match:
-                raise ValueError("No JSON in response")
+                raise ValueError("No JSON object in response")
 
             data         = json.loads(match.group())
             word_classes = data.get("word_classes", {})
             music_file   = str(data.get("music_file", "") or "").strip()
 
             if not isinstance(word_classes, dict):
-                raise ValueError("word_classes not a dict")
+                raise ValueError("word_classes is not a dict")
 
             clean = {w: (cls if cls in RENDER_CLASSES else "normal")
                      for w, cls in word_classes.items()}
 
-            # ── UPGRADE 3: Force first word to "hook" for open loop ──
+            # UPGRADE 3: Force first word to "hook" for open loop
             words = script.split()
             if words and words[0] in clean:
                 clean[words[0]] = "hook"
 
             counts = Counter(clean.values())
-            logger.info(f"  AI word classes: {dict(counts)} | music='{music_file}'")
+            logger.info(f"  [DeepSeek] word classes: {dict(counts)} | music='{music_file}'")
             return clean, music_file
 
         except Exception as e:
-            logger.warning(f"  AI attempt {attempt+1} failed: {e}")
-            time.sleep(2 * (attempt + 1))
+            logger.warning(f"  [DeepSeek] attempt {attempt+1} failed: {e}")
+            time.sleep(3 * (attempt + 1))
 
-    logger.warning("  AI failed all retries — using rule-based fallback")
+    logger.warning("  [DeepSeek] all retries failed — using rule-based fallback")
     return _rule_classes(script.split(), hook_word), ""
 
 
 def _rule_classes(words: List[str], hook_word: str) -> Dict[str, str]:
-    """Rule-based fallback word classifier."""
+    """Rule-based fallback word classifier — zero API cost, always runs."""
     FILLERS = {
         "a","an","the","to","in","of","and","but","that","this","was","is",
         "are","with","for","they","their","it","its","by","at","on","or",
@@ -609,9 +599,8 @@ def _rule_classes(words: List[str], hook_word: str) -> Dict[str, str]:
 
     for i, word in enumerate(words):
         norm = word.lower().strip("$.,!?%#@'\"")
-        # UPGRADE 3: first word always hook
         if i == 0:
-            result[word] = "hook"
+            result[word] = "hook"                   # UPGRADE 3: first word always hook
         elif hook_norm and hook_norm in norm:
             result[word] = "hook"
         elif NUM_RE.search(word):
@@ -633,28 +622,18 @@ def _rule_classes(words: List[str], hook_word: str) -> Dict[str, str]:
 # ═══════════════════════════════════════════════════════════════
 
 def render_word_frame(
-    word:         str,
-    render_class: str,
-    bg_color:     Tuple[int, int, int],
-    text_color:   Tuple[int, int, int],
-    accent_color: Tuple[int, int, int],
-    opacity:      int = 255,
+    word:           str,
+    render_class:   str,
+    bg_color:       Tuple[int, int, int],
+    text_color:     Tuple[int, int, int],
+    accent_color:   Tuple[int, int, int],
+    opacity:        int   = 255,
     scale_override: float = 1.0,
 ) -> Image.Image:
-    """
-    Render one RSVP word frame.
-
-      normal   → white, drop shadow
-      emphasis → accent + 3-layer glow
-      shock    → accent + 15% bigger + 4-layer deep glow
-      hook     → white + glow + accent underline bar
-      whisper  → white at 70% opacity, 85% scale
-      number   → accent + pulse animation (scale_override used for keyframes)
-    """
-    base_scale = CLASS_SCALE.get(render_class, 1.0)
+    base_scale      = CLASS_SCALE.get(render_class, 1.0)
     effective_scale = base_scale * scale_override
-    font_size = max(60, int(BASE_FONT_SZ * effective_scale))
-    font      = get_font(font_size)
+    font_size       = max(60, int(BASE_FONT_SZ * effective_scale))
+    font            = get_font(font_size)
 
     img  = Image.new("RGBA", (W, H), (*bg_color, 255))
     draw = ImageDraw.Draw(img)
@@ -667,7 +646,7 @@ def render_word_frame(
 
     eff_op = int(opacity * 0.70) if render_class == "whisper" else opacity
 
-    # ── Glow layers ──
+    # Glow layers
     if render_class in ("emphasis", "shock", "hook"):
         glow_cfg = (
             [(14, 22), (9, 45), (5, 75), (3, 105)]
@@ -687,39 +666,30 @@ def render_word_frame(
                     img = Image.alpha_composite(img, gl)
 
     draw = ImageDraw.Draw(img)
-
     shadow_d = 6 if render_class == "shock" else 4
-    draw.text((x + shadow_d, y + shadow_d), word, font=font,
-              fill=(0, 0, 0, 230))
+    draw.text((x + shadow_d, y + shadow_d), word, font=font, fill=(0, 0, 0, 230))
 
-    if render_class in ("emphasis", "shock", "number"):
-        fill = (*accent_color, eff_op)
-    else:
-        fill = (*text_color, eff_op)
-
+    fill = (*accent_color, eff_op) if render_class in ("emphasis", "shock", "number") \
+           else (*text_color, eff_op)
     draw.text((x, y), word, font=font, fill=fill)
 
-    # ── Hook underline bar ──
+    # Hook underline bar
     if render_class == "hook":
         bar_y = y + th + 14
         bar_m = max(0, (W - tw) // 2 - 20)
         draw.rectangle([bar_m, bar_y, W - bar_m, bar_y + 9],
                        fill=(*accent_color, 255))
 
-    # ── Number dot (only on full-scale frames, not pulse keyframes) ──
+    # Number dot (only on full-scale frames)
     if render_class == "number" and scale_override == 1.0:
         cx, cy, r = W // 2, y + th + 22, 6
-        draw.ellipse([cx - r, cy - r, cx + r, cy + r],
-                     fill=(*accent_color, 200))
+        draw.ellipse([cx - r, cy - r, cx + r, cy + r], fill=(*accent_color, 200))
 
-    rgb = img.convert("RGB")
-    rgb = apply_vignette_logo(rgb)
-    return rgb
+    return apply_vignette_logo(img.convert("RGB"))
 
 
 def render_blank_frame(bg_color: Tuple[int, int, int]) -> Image.Image:
-    img = Image.new("RGB", (W, H), bg_color)
-    return apply_vignette_logo(img)
+    return apply_vignette_logo(Image.new("RGB", (W, H), bg_color))
 
 
 # ═══════════════════════════════════════════════════════════════
@@ -727,26 +697,15 @@ def render_blank_frame(bg_color: Tuple[int, int, int]) -> Image.Image:
 # ═══════════════════════════════════════════════════════════════
 
 def trim_script(script: str) -> str:
-    """
-    Trim script to MAX_WORDS at the last complete sentence boundary.
-    Preserves the CTA sentence 'Follow for one business fact every day.'
-    if it falls within the word limit.
-    """
     words = script.split()
     if len(words) <= MAX_WORDS:
         return script
-
-    # Find last sentence-ending punctuation within MAX_WORDS
     trimmed = " ".join(words[:MAX_WORDS])
     match   = re.search(r'^(.*[.!?])\s', trimmed)
     result  = match.group(1).strip() if match else trimmed
-
     trimmed_count = len(result.split())
     if len(words) > trimmed_count:
-        logger.info(
-            f"  Script trimmed: {len(words)} → {trimmed_count} words "
-            f"(20s cap, removed {len(words)-trimmed_count} words)"
-        )
+        logger.info(f"  Script trimmed: {len(words)} → {trimmed_count} words (20s cap)")
     return result
 
 
@@ -760,20 +719,7 @@ def build_frame_sequence(
     word_classes: Dict[str, str],
     mood:         str,
 ) -> Tuple[List[Path], float]:
-    """
-    Generate all PNG frames for the RSVP sequence.
-
-    Frame layout per word:
-      [fade-in frames if word_idx==0]
-      + [pulse keyframes if number class]   ← UPGRADE 5
-      + [word frames × n]
-      + [gap frames × g]                    ← UPGRADE 4: shock gap = 10
-      [loop frames appended at end]         ← UPGRADE 2
-
-    Returns (frame_path_list, total_seconds).
-    """
-    # ── UPGRADE 1: Apply word cap before rendering ──
-    script = trim_script(script)
+    script = trim_script(script)   # UPGRADE 1
 
     scheme       = SCHEMES.get(mood, SCHEMES["neutral"])
     bg_color     = hex_rgb(scheme[0])
@@ -791,9 +737,7 @@ def build_frame_sequence(
     frame_paths: List[Path] = []
     frame_idx    = 0
     total_dur    = 0.0
-
-    # Cache for loop ending — store first word's rendered frame
-    first_word_frames: List[Image.Image] = []
+    first_word_frames: List[Image.Image] = []   # for UPGRADE 2 loop ending
 
     for word_idx, word in enumerate(words):
         cls      = word_classes.get(word, "normal")
@@ -802,18 +746,15 @@ def build_frame_sequence(
         gap      = CLASS_GAP.get(cls, 5)
         is_first = (word_idx == 0)
 
-        # ── Fade-in on first word ──
+        # Fade-in on first word
         if is_first:
             fade_n = min(8, n_frames)
             for fi in range(fade_n):
                 opacity = int(255 * (fi + 1) / fade_n)
-                frame   = render_word_frame(
-                    word, cls, bg_color, text_color, accent_color, opacity=opacity
-                )
+                frame   = render_word_frame(word, cls, bg_color, text_color, accent_color, opacity=opacity)
                 path = FRAMES_DIR / f"frame_{frame_idx:06d}.png"
                 frame.save(path, "PNG")
                 frame_paths.append(path)
-                # Cache for loop ending
                 if len(first_word_frames) < 3:
                     first_word_frames.append(frame)
                 frame_idx += 1
@@ -821,7 +762,7 @@ def build_frame_sequence(
         else:
             remaining = n_frames
 
-        # ── UPGRADE 5: Number pulse keyframes ──
+        # UPGRADE 5: Number pulse keyframes
         if cls == "number":
             for pulse_scale in NUMBER_PULSE_SCALES:
                 pulse_frame = render_word_frame(
@@ -832,15 +773,10 @@ def build_frame_sequence(
                 pulse_frame.save(path, "PNG")
                 frame_paths.append(path)
                 frame_idx += 1
-            # After pulse, remaining frames at full scale
-            # (pulse already counted as part of display, so reduce remaining)
             remaining = max(0, remaining - len(NUMBER_PULSE_SCALES))
 
         if remaining > 0:
-            full = render_word_frame(
-                word, cls, bg_color, text_color, accent_color, opacity=255
-            )
-            # Cache first word's full frame for loop ending
+            full = render_word_frame(word, cls, bg_color, text_color, accent_color, opacity=255)
             if is_first and len(first_word_frames) < 3:
                 first_word_frames.append(full)
             for _ in range(remaining):
@@ -849,7 +785,6 @@ def build_frame_sequence(
                 frame_paths.append(path)
                 frame_idx += 1
 
-        # Gap frames
         for _ in range(gap):
             path = FRAMES_DIR / f"frame_{frame_idx:06d}.png"
             blank.save(path, "PNG")
@@ -858,19 +793,17 @@ def build_frame_sequence(
 
         total_dur += dur + (gap / FPS)
 
-    # ── UPGRADE 2: Loop ending — append first word frames ──
-    # This causes seamless replay: last frame matches first frame visually.
-    # Algorithm counts each replay as an engaged view.
-    loop_frames_added = 0
+    # UPGRADE 2: Loop ending
+    loop_added = 0
     for lf in first_word_frames[:3]:
         path = FRAMES_DIR / f"frame_{frame_idx:06d}.png"
         lf.save(path, "PNG")
         frame_paths.append(path)
         frame_idx += 1
-        loop_frames_added += 1
-    if loop_frames_added:
-        total_dur += loop_frames_added / FPS
-        logger.info(f"  Loop ending: {loop_frames_added} frames appended")
+        loop_added += 1
+    if loop_added:
+        total_dur += loop_added / FPS
+        logger.info(f"  Loop ending: {loop_added} frames appended")
 
     logger.info(
         f"  Frames: {len(words)} words → {len(frame_paths)} frames "
@@ -884,7 +817,6 @@ def build_frame_sequence(
 # ═══════════════════════════════════════════════════════════════
 
 def assemble_video(total_dur: float, music: Optional[Path], out_path: Path) -> bool:
-    """PNG sequence → H.264 MP4. Single image2 demuxer = zero stutter."""
     pattern  = str(FRAMES_DIR / "frame_%06d.png")
     base_cmd = ["ffmpeg", "-y", "-framerate", str(FPS), "-i", pattern]
 
@@ -974,7 +906,7 @@ def fetch_scripted(conn, limit: int) -> List[Dict]:
 
 def mark_done(conn, tid: int, video_path: str, color_scheme: str,
               word_classes: Dict) -> None:
-    emphasized = [w for w, c in word_classes.items() if c in ("emphasis","shock","hook")]
+    emphasized = [w for w, c in word_classes.items() if c in ("emphasis", "shock", "hook")]
     with conn.cursor() as cur:
         cur.execute("""
             UPDATE topics
@@ -997,7 +929,7 @@ def log_error_db(conn, tid: int, msg: str) -> None:
         with conn.cursor() as cur:
             cur.execute(
                 "INSERT INTO errors (topic_id, module, message) VALUES (%s,%s,%s)",
-                (tid, "videng_ch2.py", msg[:2000])
+                (tid, "videng.py", msg[:2000])
             )
     except Exception:
         pass
@@ -1023,15 +955,15 @@ def process_topic(conn, row: Dict, music_library: List[Dict]) -> bool:
         mark_failed(conn, tid, "Empty script")
         return False
 
-    # 1. AI: classify all words + pick music
-    logger.info("  [1/4] AI word classification...")
+    # 1. AI word classification
+    logger.info("  [1/4] AI word classification (DeepSeek)...")
     word_classes, ai_music = ai_classify_words(script, mood, hook_word, music_library)
 
     # 2. Music
     logger.info("  [2/4] Music resolution...")
     music = resolve_music(mood, ai_music)
 
-    # 3. Build frames (all 5 upgrades applied inside)
+    # 3. Frame rendering (all 5 upgrades)
     logger.info("  [3/4] Rendering frames...")
     try:
         frame_paths, total_dur = build_frame_sequence(
@@ -1049,7 +981,7 @@ def process_topic(conn, row: Dict, music_library: List[Dict]) -> bool:
         cleanup_frames()
         return False
 
-    # 4. Assemble
+    # 4. ffmpeg assembly
     out_path = FINAL_DIR / f"{tid}.mp4"
     logger.info(f"  [4/4] Assembling → {out_path.name}...")
     try:
@@ -1063,7 +995,7 @@ def process_topic(conn, row: Dict, music_library: List[Dict]) -> bool:
         cleanup_frames()
 
     if not ok:
-        log_error_db(conn, tid, "ffmpeg non-zero")
+        log_error_db(conn, tid, "ffmpeg non-zero exit")
         mark_failed(conn, tid, "ffmpeg failed")
         return False
 
@@ -1082,8 +1014,8 @@ def process_topic(conn, row: Dict, music_library: List[Dict]) -> bool:
 
 def main() -> None:
     logger.info("=" * 55)
-    logger.info("Adora Studios — videng_ch2.py v4.0")
-    logger.info(f"  {W}x{H} @ {FPS}fps | AI: {AI_MODEL}")
+    logger.info("Adora Studios — videng.py v4.0")
+    logger.info(f"  {W}x{H} @ {FPS}fps | AI: DeepSeek ({AI_MODEL})")
     logger.info(f"  Word classes : {sorted(RENDER_CLASSES)}")
     logger.info(f"  Max words    : {MAX_WORDS} (~20s hard cap)  [UPGRADE 1]")
     logger.info(f"  Loop ending  : enabled                      [UPGRADE 2]")
