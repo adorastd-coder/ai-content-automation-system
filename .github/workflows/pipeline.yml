@@ -17,9 +17,13 @@ jobs:
 
       - name: Install dependencies
         run: |
-          pip install psycopg2-binary openai pillow google-api-python-client \
-                      google-auth-oauthlib google-auth-httplib2 tiktok-uploader \
-                      google-generativeai
+          pip install psycopg2-binary openai pillow \
+                      google-api-python-client \
+                      google-auth-oauthlib \
+                      google-auth-httplib2 \
+                      tiktok-uploader \
+                      google-generativeai \
+                      google-genai
 
       - name: Install ffmpeg
         run: |
@@ -31,21 +35,26 @@ jobs:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TARGET_FACTS: "50"
+          SCRAPER_BATCH: "25"
         run: python modules/module1/scraper.py
 
       - name: Run script
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          SCRIPT_BATCH_SIZE: "6"
         run: python modules/module1/script.py
 
       - name: Run videng
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
           JAMENDO_CLIENT_ID: ${{ secrets.JAMENDO_CLIENT_ID }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          VIDEO_BATCH_SIZE: "6"
         run: python modules/module3/videng.py
 
       - name: Run meta
