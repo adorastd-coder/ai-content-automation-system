@@ -24,8 +24,7 @@ jobs:
       - name: Install ffmpeg
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y ffmpeg
-          ffmpeg -version
+          sudo apt-get install -y ffmpeg fonts-dejavu-core
 
       - name: Run scraper
         env:
@@ -39,7 +38,7 @@ jobs:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: python modules/module1/script.py
+        run: python modules/module2/script.py
 
       - name: Run videng
         env:
@@ -61,6 +60,7 @@ jobs:
           YOUTUBE_CLIENT_SECRET_B64: ${{ secrets.YOUTUBE_CLIENT_SECRET_B64 }}
           YOUTUBE_TOKEN_PICKLE_B64: ${{ secrets.YOUTUBE_TOKEN_PICKLE_B64 }}
           TIKTOK_SESSION_ID: ${{ secrets.TIKTOK_SESSION_ID }}
+          TIKTOK_COOKIES_B64: ${{ secrets.TIKTOK_COOKIES_B64 }}
           UPLOAD_YOUTUBE: "1"
           UPLOAD_TIKTOK: "1"
         run: python modules/module4/uploader.py
