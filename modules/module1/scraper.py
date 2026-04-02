@@ -239,7 +239,7 @@ def generate_with_gemini(batch_size: int = 25) -> Optional[List[Dict]]:
         try:
             logger.info(f"  [Gemini] attempt {attempt+1} — searching web for viral facts...")
             response = gemini_client.models.generate_content(
-                model="gemini-2.5-flash-lite",
+                model="gemini-2.0-flash",
                 contents=prompt,
                 config=GenerateContentConfig(
                     tools=[Tool(google_search=GoogleSearch())],
