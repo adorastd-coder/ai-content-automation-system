@@ -404,13 +404,48 @@ def upload_tiktok_cookie(file_path: Path, title: str) -> str:
 # ─────────────────────────────────────────────
 # TikTok — Official Content Posting API (future)
 # ─────────────────────────────────────────────
-def upload_tiktok_api(file_path: Path, title: str) -> str:
-    """Stub — fill in once TikTok app is approved at developers.tiktok.com."""
-    access_token = os.getenv("TIKTOK_ACCESS_TOKEN", "").strip()
-    open_id      = os.getenv("TIKTOK_OPEN_ID", "").strip()
-    if not access_token or not open_id:
-        raise RuntimeError("TIKTOK_ACCESS_TOKEN or TIKTOK_OPEN_ID not set")
-    raise NotImplementedError("TikTok Content Posting API not yet implemented")
+def upload_tiktok_cookie(file_path: Path, title: str) -> str:
+    try:
+        from tiktok_uploader.upload import upload_video as tt_upload
+        from tiktok_uploader.auth import AuthBackend
+    except ImportError:
+        raise RuntimeError("tiktok-uploader not installed — add to pipeline.yml dependencies")
+
+    tt_title = re.sub(r"#\w+", "", title).strip()[:150] or "Business fact"
+
+    cookies_b64 = os.getenv("TIKTOK_COOKIES_B64", "").strip()
+    if cookies_b64:
+        logger.info("  TikTok: using full cookies file")
+        tmp = tempfile.NamedTemporaryFile(mode="wb", suffix=".txt", delete=False)
+        tmp.write(base64.b64decode(cookies_b64))
+        tmp.flush()
+        tmp.close()
+        cookies_path = tmp.name
+        try:
+            auth = AuthBackend(cookies=cookies_path)
+            results = tt_upload(str(file_path), description=tt_title, auth=auth, headless=True)
+        finally:
+            Path(cookies_path).unlink(missing_ok=True)
+    elif TIKTOK_SESSION_ID:
+        logger.info("  TikTok: using sessionid cookie (fallback)")
+        auth = AuthBackend(cookies=[{
+            "name": "sessionid", "value": TIKTOK_SESSION_ID,
+            "domain": ".tiktok.com", "path": "/",
+        }])
+        results = tt_upload(str(file_path), description=tt_title, auth=auth, headless=True)
+    else:
+        raise RuntimeError("Neither TIKTOK_COOKIES_B64 nor TIKTOK_SESSION_ID is set")
+
+    if not results:
+        raise RuntimeError("TikTok upload returned empty results — cookies may be expired")
+
+    result = results[0] if isinstance(results, list) else results
+    vid_id = result.get("id") if isinstance(result, dict) else None
+    if vid_id:
+        return f"https://www.tiktok.com/video/{vid_id}"
+
+    logger.warning("  TikTok result format unexpected: %s", str(result)[:200])
+    return "https://www.tiktok.com/@adorastudios"
 
 # ─────────────────────────────────────────────
 # TikTok dispatcher
