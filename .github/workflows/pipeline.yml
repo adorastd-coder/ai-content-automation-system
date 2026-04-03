@@ -2,7 +2,7 @@ name: Adora Studios Pipeline
 
 on:
   schedule:
-    - cron: '0 */8 * * *'   # runs 3x/day
+    - cron: '0 */8 * * *'
   workflow_dispatch:
 
 jobs:
@@ -12,14 +12,11 @@ jobs:
 
     env:
       DATABASE_URL:              ${{ secrets.DATABASE_URL }}
-      OPENAI_API_KEY:            ${{ secrets.OPENAI_API_KEY }}
-      GEMINI_API_KEY:            ${{ secrets.GEMINI_API_KEY }}
       DEEPSEEK_API_KEY:          ${{ secrets.DEEPSEEK_API_KEY }}
+      GEMINI_API_KEY:            ${{ secrets.GEMINI_API_KEY }}
       YOUTUBE_CLIENT_SECRET_B64: ${{ secrets.YOUTUBE_CLIENT_SECRET_B64 }}
       YOUTUBE_TOKEN_PICKLE_B64:  ${{ secrets.YOUTUBE_TOKEN_PICKLE_B64 }}
       TIKTOK_SESSION_ID:         ${{ secrets.TIKTOK_SESSION_ID }}
-      JAMENDO_CLIENT_ID:         ${{ secrets.JAMENDO_CLIENT_ID }}
-      PIXABAY_API_KEY:           ${{ secrets.PIXABAY_API_KEY }}
 
     steps:
       - name: Checkout
@@ -39,11 +36,10 @@ jobs:
             psycopg2-binary \
             pillow \
             openai \
-            google-generativeai \
+            google-genai \
             google-api-python-client \
             google-auth-oauthlib \
-            google-auth-httplib2 \
-            requests
+            google-auth-httplib2
 
       - name: Run scraper
         run: python modules/module1/scraper.py
@@ -58,11 +54,11 @@ jobs:
         run: |
           count=$(find modules/module3/final_videos -name "*.mp4" 2>/dev/null | wc -l)
           echo "MP4s produced: $count"
+          ls -lh modules/module3/final_videos/ 2>/dev/null || true
           if [ "$count" -eq 0 ]; then
-            echo "ERROR: videng produced no MP4 files — check videng logs above"
+            echo "ERROR: videng produced no MP4 files"
             exit 1
           fi
-          ls -lh modules/module3/final_videos/
 
       - name: Upload video artifacts
         uses: actions/upload-artifact@v4
