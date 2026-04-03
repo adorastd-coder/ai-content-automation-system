@@ -57,11 +57,30 @@ jobs:
           VIDEO_BATCH_SIZE: "6"
         run: python modules/module3/videng.py
 
+      # ── Persist videos so the uploader step can find them ──
+      - name: Save final videos to workspace
+        run: |
+          mkdir -p final_videos_workspace
+          # Copy all rendered MP4s to a known top-level path
+          find modules/module3/final_videos -name "*.mp4" -exec cp {} final_videos_workspace/ \; 2>/dev/null || true
+          echo "Videos saved:"
+          ls -lh final_videos_workspace/ || echo "(none)"
+
       - name: Run meta
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: python modules/module4/meta.py
+
+      # ── Restore videos before uploader runs ──
+      - name: Restore final videos for uploader
+        run: |
+          mkdir -p modules/module3/final_videos
+          cp final_videos_workspace/*.mp4 modules/module3/final_videos/ 2>/dev/null || true
+          mkdir -p modules/module4/final_videos
+          cp final_videos_workspace/*.mp4 modules/module4/final_videos/ 2>/dev/null || true
+          echo "Videos available for uploader:"
+          ls -lh modules/module3/final_videos/ || echo "(none)"
 
       - name: Run uploader
         env:
