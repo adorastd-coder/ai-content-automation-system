@@ -42,7 +42,8 @@ jobs:
             google-api-python-client \
             google-auth-oauthlib \
             google-auth-httplib2 \
-            tiktok-uploader
+            simple-tiktok-uploader
+          playwright install chromium --with-deps
 
       - name: Run scraper
         run: python modules/module1/scraper.py
