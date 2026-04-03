@@ -17,6 +17,9 @@ jobs:
       GEMINI_API_KEY:            ${{ secrets.GEMINI_API_KEY }}
       YOUTUBE_CLIENT_SECRET_B64: ${{ secrets.YOUTUBE_CLIENT_SECRET_B64 }}
       YOUTUBE_TOKEN_PICKLE_B64:  ${{ secrets.YOUTUBE_TOKEN_PICKLE_B64 }}
+      # TikTok uses session token (small, fits in secret)
+      TIKTOK_SESSION_TOKEN:      ${{ secrets.TIKTOK_SESSION_TOKEN }}
+      # The following are no longer needed but kept for compatibility; can be removed later
       TIKTOK_SESSION_ID:         ${{ secrets.TIKTOK_SESSION_ID }}
       TIKTOK_COOKIES_B64:        ${{ secrets.TIKTOK_COOKIES_B64 }}
 
@@ -66,6 +69,7 @@ jobs:
 
       - name: Run meta
         run: python modules/module4/meta.py
+
       - name: Run uploader
         run: python modules/module4/uploader.py
 
