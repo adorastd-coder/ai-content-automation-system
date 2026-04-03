@@ -81,9 +81,8 @@ if not LOG.handlers:
     LOG.addHandler(_fh)
 
 # ─────────────────────────────────────────────
-# AI client
+# AI client  (defined once at line 63 above)
 # ─────────────────────────────────────────────
-ai_client = OpenAI(api_key=API_KEY, base_url=BASE_URL)
 
 # ─────────────────────────────────────────────
 # AI SEO prompt
