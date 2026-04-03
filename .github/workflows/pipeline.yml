@@ -40,7 +40,8 @@ jobs:
             google-genai \
             google-api-python-client \
             google-auth-oauthlib \
-            google-auth-httplib2
+            google-auth-httplib2 \
+            tiktok-uploader
 
       - name: Run scraper
         run: python modules/module1/scraper.py
