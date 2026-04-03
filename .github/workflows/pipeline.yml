@@ -18,6 +18,7 @@ jobs:
       YOUTUBE_CLIENT_SECRET_B64: ${{ secrets.YOUTUBE_CLIENT_SECRET_B64 }}
       YOUTUBE_TOKEN_PICKLE_B64:  ${{ secrets.YOUTUBE_TOKEN_PICKLE_B64 }}
       TIKTOK_SESSION_ID:         ${{ secrets.TIKTOK_SESSION_ID }}
+      TIKTOK_COOKIES_B64:        ${{ secrets.TIKTOK_COOKIES_B64 }}
 
     steps:
       - name: Checkout
