@@ -49,7 +49,7 @@ jobs:
         run: python modules/module1/scraper.py
 
       - name: Run script
-        run: python modules/module2/script.py
+        run: python modules/module1/script.py
 
       - name: Run videng
         run: python modules/module3/videng.py
