@@ -1,94 +1,91 @@
 name: Adora Studios Pipeline
+
 on:
   schedule:
-    - cron: '0 2 * * *'
+    - cron: '0 */8 * * *'   # runs 3x/day
   workflow_dispatch:
+
 jobs:
   run-pipeline:
     runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    env:
+      DATABASE_URL:              ${{ secrets.DATABASE_URL }}
+      OPENAI_API_KEY:            ${{ secrets.OPENAI_API_KEY }}
+      GEMINI_API_KEY:            ${{ secrets.GEMINI_API_KEY }}
+      DEEPSEEK_API_KEY:          ${{ secrets.DEEPSEEK_API_KEY }}
+      YOUTUBE_CLIENT_SECRET_B64: ${{ secrets.YOUTUBE_CLIENT_SECRET_B64 }}
+      YOUTUBE_TOKEN_PICKLE_B64:  ${{ secrets.YOUTUBE_TOKEN_PICKLE_B64 }}
+      TIKTOK_SESSION_ID:         ${{ secrets.TIKTOK_SESSION_ID }}
+      JAMENDO_CLIENT_ID:         ${{ secrets.JAMENDO_CLIENT_ID }}
+      PIXABAY_API_KEY:           ${{ secrets.PIXABAY_API_KEY }}
+
     steps:
-      - name: Checkout repo
+      - name: Checkout
         uses: actions/checkout@v4
 
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+          cache: 'pip'
 
       - name: Install dependencies
         run: |
-          pip install psycopg2-binary openai pillow \
-                      google-api-python-client \
-                      google-auth-oauthlib \
-                      google-auth-httplib2 \
-                      tiktok-uploader \
-                      google-generativeai \
-                      google-genai
-
-      - name: Install ffmpeg
-        run: |
           sudo apt-get update -qq
           sudo apt-get install -y ffmpeg fonts-dejavu-core
+          pip install \
+            psycopg2-binary \
+            pillow \
+            openai \
+            google-generativeai \
+            google-api-python-client \
+            google-auth-oauthlib \
+            google-auth-httplib2 \
+            requests
 
       - name: Run scraper
-        env:
-          DATABASE_URL: ${{ secrets.DATABASE_URL }}
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          TARGET_FACTS: "50"
-          SCRAPER_BATCH: "25"
         run: python modules/module1/scraper.py
 
       - name: Run script
-        env:
-          DATABASE_URL: ${{ secrets.DATABASE_URL }}
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
-          SCRIPT_BATCH_SIZE: "6"
-        run: python modules/module1/script.py
+        run: python modules/module2/script.py
 
       - name: Run videng
-        env:
-          DATABASE_URL: ${{ secrets.DATABASE_URL }}
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
-          JAMENDO_CLIENT_ID: ${{ secrets.JAMENDO_CLIENT_ID }}
-          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
-          VIDEO_BATCH_SIZE: "6"
         run: python modules/module3/videng.py
 
-      # ── Persist videos so the uploader step can find them ──
-      - name: Save final videos to workspace
+      - name: Verify videos produced
         run: |
-          mkdir -p final_videos_workspace
-          # Copy all rendered MP4s to a known top-level path
-          find modules/module3/final_videos -name "*.mp4" -exec cp {} final_videos_workspace/ \; 2>/dev/null || true
-          echo "Videos saved:"
-          ls -lh final_videos_workspace/ || echo "(none)"
+          count=$(find modules/module3/final_videos -name "*.mp4" 2>/dev/null | wc -l)
+          echo "MP4s produced: $count"
+          if [ "$count" -eq 0 ]; then
+            echo "ERROR: videng produced no MP4 files — check videng logs above"
+            exit 1
+          fi
+          ls -lh modules/module3/final_videos/
+
+      - name: Upload video artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: final-videos
+          path: modules/module3/final_videos/
+          retention-days: 1
 
       - name: Run meta
-        env:
-          DATABASE_URL: ${{ secrets.DATABASE_URL }}
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: python modules/module4/meta.py
 
-      # ── Restore videos before uploader runs ──
-      - name: Restore final videos for uploader
-        run: |
-          mkdir -p modules/module3/final_videos
-          cp final_videos_workspace/*.mp4 modules/module3/final_videos/ 2>/dev/null || true
-          mkdir -p modules/module4/final_videos
-          cp final_videos_workspace/*.mp4 modules/module4/final_videos/ 2>/dev/null || true
-          echo "Videos available for uploader:"
-          ls -lh modules/module3/final_videos/ || echo "(none)"
+      - name: Download video artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: final-videos
+          path: modules/module3/final_videos/
 
       - name: Run uploader
-        env:
-          DATABASE_URL: ${{ secrets.DATABASE_URL }}
-          YOUTUBE_CLIENT_SECRET_B64: ${{ secrets.YOUTUBE_CLIENT_SECRET_B64 }}
-          YOUTUBE_TOKEN_PICKLE_B64: ${{ secrets.YOUTUBE_TOKEN_PICKLE_B64 }}
-          TIKTOK_SESSION_ID: ${{ secrets.TIKTOK_SESSION_ID }}
-          TIKTOK_COOKIES_B64: ${{ secrets.TIKTOK_COOKIES_B64 }}
-          UPLOAD_YOUTUBE: "1"
-          UPLOAD_TIKTOK: "1"
         run: python modules/module4/uploader.py
+
+      - name: Pipeline summary
+        if: always()
+        run: |
+          echo "=== Pipeline Complete ==="
+          echo "Videos in final_videos/:"
+          find modules/module3/final_videos -name "*.mp4" 2>/dev/null | wc -l
