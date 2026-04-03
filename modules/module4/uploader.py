@@ -278,17 +278,14 @@ def log_error_db(conn, topic_id: Optional[int], msg: str) -> None:
     except Exception:
         pass
 
-def fetch_meta_topics(conn, limit: int) -> list[dict]:
-    """Fetch topics ready to upload (status=meta, video exists)."""
+def fetch_meta_topics(conn, limit: int = 15) -> List[Dict]:
     with conn.cursor(cursor_factory=psycopg2.extras.DictCursor) as cur:
         cur.execute("""
-            SELECT t.id, t.title, t.description, t.tags, t.hashtags,
-                   t.video_path, t.mood, t.fact,t.retry_count
-              FROM topics t
-             WHERE t.status = 'meta'
-               AND t.video_path IS NOT NULL
-               AND t.title IS NOT NULL
-             ORDER BY t.created_at ASC
+            SELECT id, fact, script_text, hook_word, mood,
+                   niche, video_path, title, description, tags, hashtags
+              FROM topics
+             WHERE status = 'meta'
+             ORDER BY created_at ASC
              LIMIT %s
         """, (limit,))
         return [dict(r) for r in cur.fetchall()]
