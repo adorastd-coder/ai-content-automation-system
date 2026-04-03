@@ -57,10 +57,16 @@ def _cfg(section: str, option: str, fallback: str = "") -> str:
 def _get(env_key: str, section: str, option: str, fallback: str = "") -> str:
     return os.getenv(env_key, "").strip() or _cfg(section, option, fallback)
 
-DATABASE_URL = _get("DATABASE_URL",    "db",   "database_url")
-API_KEY  = _get("DEEPSEEK_API_KEY", "deepseek", "api_key")
-AI_MODEL = _get("META_MODEL",       "deepseek",  "meta_model") or "deepseek-chat"
+DATABASE_URL = _get("DATABASE_URL", "db", "database_url")
+DEEPSEEK_API_KEY = _get("DEEPSEEK_API_KEY", "deepseek", "api_key")
+DEEPSEEK_MODEL = _get("META_MODEL", "deepseek", "meta_model") or "deepseek-chat"
+GROQ_API_KEY = _get("OPENAI_API_KEY", "groq", "api_key")
+GROQ_MODEL = _get("GROQ_MODEL", "groq", "meta_model") or "llama-3.3-70b-versatile"
+AI_MODEL = DEEPSEEK_MODEL
 BATCH_SIZE   = int(os.getenv("META_BATCH_SIZE", _cfg("meta", "batch_size", "10")))
+
+DEEPSEEK_BASE_URL = "https://api.deepseek.com"
+GROQ_BASE_URL = "https://api.groq.com/openai/v1"
 
 if not DATABASE_URL:
     raise RuntimeError("DATABASE_URL not set")
@@ -78,6 +84,18 @@ if not LOG.handlers:
     _fh.setFormatter(_fmt)
     LOG.addHandler(_sh)
     LOG.addHandler(_fh)
+
+def _build_client(name: str, api_key: str, base_url: str) -> Optional[OpenAI]:
+    if not api_key:
+        return None
+    try:
+        return OpenAI(api_key=api_key, base_url=base_url)
+    except Exception as exc:
+        LOG.error("Failed to initialize %s client: %s", name, exc)
+        return None
+
+DEEPSEEK_CLIENT = _build_client("DeepSeek", DEEPSEEK_API_KEY, DEEPSEEK_BASE_URL)
+GROQ_CLIENT = _build_client("Groq", GROQ_API_KEY, GROQ_BASE_URL)
 
 # ─────────────────────────────────────────────
 # AI client  (defined once at line 63 above)
@@ -217,45 +235,58 @@ def ai_generate_meta(
         hook_word      = hook_word or "none",
     )
 
-    for attempt in range(3):
-        try:
-            resp = ai_client.chat.completions.create(
-                model       = AI_MODEL,
-                messages    = [{"role": "user", "content": prompt}],
-                max_tokens  = 800,
-                temperature = 0.4,
-            )
-            raw = (resp.choices[0].message.content or "").strip()
+    def _call_provider(client: OpenAI, model: str, provider: str) -> Dict:
+        resp = client.chat.completions.create(
+            model       = model,
+            messages    = [{"role": "user", "content": prompt}],
+            max_tokens  = 800,
+            temperature = 0.4,
+        )
+        raw = (resp.choices[0].message.content or "").strip()
 
-            data = _safe_parse_json(raw)
-            # Extra defensive key clean — catches any edge case from parsing path
-            data = {k.strip().strip('"').strip("'"): v for k, v in data.items()}
+        data = _safe_parse_json(raw)
+        # Extra defensive key clean - catches any edge case from parsing path
+        data = {k.strip().strip('"').strip("'"): v for k, v in data.items()}
 
-            title       = str(data.get("title",       "")).strip()[:95]
-            description = str(data.get("description", "")).strip()[:4800]
-            hashtags    = [str(h).strip().lstrip("#") for h in data.get("hashtags", [])[:30] if h]
-            tags        = [str(t).strip()[:30]        for t in data.get("tags",     [])[:15] if t]
+        title       = str(data.get("title",       "")).strip()[:95]
+        description = str(data.get("description", "")).strip()[:4800]
+        hashtags    = [str(h).strip().lstrip("#") for h in data.get("hashtags", [])[:30] if h]
+        tags        = [str(t).strip()[:30]        for t in data.get("tags",     [])[:15] if t]
 
-            if not title or not description:
-                raise ValueError("Missing title or description in AI response")
+        if not title or not description:
+            raise ValueError("Missing title or description in AI response")
 
-            if "#shorts" not in title.lower():
-                candidate = title + " #Shorts"
-                title = candidate[:95] if len(candidate) <= 95 else title
+        if "#shorts" not in title.lower():
+            candidate = title + " #Shorts"
+            title = candidate[:95] if len(candidate) <= 95 else title
 
-            LOG.info("  AI meta OK | %s", title[:70])
-            return {
-                "title":       title,
-                "description": description,
-                "hashtags":    hashtags,
-                "tags":        tags,
-            }
+        LOG.info("  %s meta OK | %s", provider, title[:70])
+        return {
+            "title":       title,
+            "description": description,
+            "hashtags":    hashtags,
+            "tags":        tags,
+        }
 
-        except Exception as e:
-            LOG.warning("  AI meta attempt %d failed: %s", attempt + 1, e)
-            time.sleep(2 * (attempt + 1))
+    providers = [
+        ("DeepSeek", DEEPSEEK_CLIENT, DEEPSEEK_MODEL, 3),
+        ("Groq", GROQ_CLIENT, GROQ_MODEL, 2),
+    ]
 
-    LOG.warning("  AI meta failed all retries — using rule-based fallback")
+    for idx, (provider, client, model, attempts) in enumerate(providers):
+        if not client:
+            continue
+        for attempt in range(attempts):
+            try:
+                return _call_provider(client, model, provider)
+            except Exception as e:
+                LOG.warning("  %s meta attempt %d failed: %s", provider, attempt + 1, e)
+                time.sleep(2 * (attempt + 1))
+        has_fallback = any(next_client for _, next_client, _, _ in providers[idx + 1:] if next_client)
+        if has_fallback:
+            LOG.warning("  %s provider exhausted, trying fallback", provider)
+
+    LOG.warning("  AI meta failed all retries - using rule-based fallback")
     return None
 
 
@@ -374,6 +405,25 @@ def log_error_db(conn, tid: Optional[int], msg: str) -> None:
     except Exception as e:
         LOG.warning("DB error log failed: %s", e)
 
+def mark_video_missing(conn,
+                       tid: int,
+                       db_path: str,
+                       expected_path: Path) -> None:
+    reason = f"video missing: expected {expected_path}"
+    if db_path:
+        reason = f"video missing: db_path={db_path}, expected={expected_path}"
+    try:
+        with conn.cursor() as cur:
+            cur.execute("""
+                UPDATE topics
+                   SET status = 'failed',
+                       fail_reason = %s,
+                       updated_at = NOW()
+                 WHERE id = %s
+            """, (reason[:500], tid))
+    except Exception as exc:
+        LOG.error("Failed to mark topic %d as missing video: %s", tid, exc)
+
 # ─────────────────────────────────────────────
 # Asset helpers
 # ─────────────────────────────────────────────
@@ -457,8 +507,10 @@ def main() -> None:
 
         video_file = resolve_video(tid, video_path_db)
         if not video_file:
-            LOG.warning("  Skip id=%d — video not found (checked: %s and %s)",
-                        tid, video_path_db, FINAL_DIR / f"{tid}.mp4")
+            expected_final = FINAL_DIR / f"{tid}.mp4"
+            LOG.warning("  Skip id=%d - video not found (checked: %s and %s)",
+                        tid, video_path_db, expected_final)
+            mark_video_missing(conn, tid, video_path_db, expected_final)
             errors += 1
             continue
 
