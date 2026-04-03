@@ -6,37 +6,34 @@ scraper.py — Multi-Agent Viral Facts Generator for Adora Studios (Channel 2)
 Pipeline: [scraper] → script → videng → meta → uploader
 
 ARCHITECTURE:
-  Agent 1 — Gemini 2.5 Flash Lite + Search Grounding
+  Agent 1 — Gemini 2.0 Flash + Search Grounding
               Searches the web for trending viral business facts
+              No hardcoded queries — Gemini decides what's trending now
               Returns facts + source URLs + viral scores
-              No hardcoded queries — Gemini decides what's trending
 
-  Agent 2 — URL Verifier (requests)
+  Agent 2 — URL Verifier (urllib, parallel)
               Fetches source URL, checks key terms exist in page
               Fast, free, no API cost
+              Facts with no URL skip this step and are kept
 
-  Agent 3 — Groq Verifier (llama-3.3-70b-versatile)
-              Only called when URL check is suspicious
-              YES/NO verdict on whether fact matches source
-
-  Fallback — Groq Generator (llama-3.3-70b-versatile)
-              If Gemini fails for any reason, generates facts from
-              training data (old behaviour, kept for reliability)
+  Agent 3 — DeepSeek Fallback Generator (deepseek-chat)
+              Only runs if Gemini fails entirely
+              Generates facts from training data
+              Same OpenAI-compatible SDK, DeepSeek's own API endpoint
 
 FILTERS (in order):
-  1. viral_score >= 8 (Gemini assigns, we enforce)
-  2. URL verification (fetch + keyword match)
-  3. Groq verification (only on suspicious facts)
-  4. Niche distribution enforcement (40/30/20/10)
-  5. Similarity dedup (SequenceMatcher >= 0.70)
-  6. DB conflict check (ON CONFLICT DO NOTHING)
+  1. viral_score >= 8  (Gemini assigns, we enforce; skipped on DeepSeek fallback)
+  2. URL verification  (fetch + keyword match; missing URL = keep)
+  3. Niche distribution enforcement (40/30/20/10)
+  4. Similarity dedup  (SequenceMatcher >= 0.70)
+  5. DB conflict check (ON CONFLICT DO NOTHING)
 
-DB COLUMNS ADDED (run db.py or migrate manually):
+DB MIGRATIONS (run once or let ensure_columns handle it):
   ALTER TABLE topics ADD COLUMN IF NOT EXISTS source_url TEXT;
   ALTER TABLE topics ADD COLUMN IF NOT EXISTS viral_score INTEGER;
 
-Config: env/config.ini → [db] [groq] [google]
-GitHub Secrets: DATABASE_URL, OPENAI_API_KEY, GEMINI_API_KEY
+Config: env/config.ini → [db] [deepseek] [google]
+GitHub Secrets: DATABASE_URL, DEEPSEEK_API_KEY, GEMINI_API_KEY
 """
 
 import os
@@ -104,16 +101,15 @@ def _cfg(section: str, option: str, fallback: str = "") -> str:
 def _get(env_key: str, section: str, option: str, fallback: str = "") -> str:
     return os.getenv(env_key, "").strip() or _cfg(section, option, fallback)
 
-DB_URL         = _get("DATABASE_URL",    "db",     "database_url")
-GROQ_KEY       = _get("OPENAI_API_KEY",  "groq",   "api_key")
-GROQ_BASE_URL  = _get("OPENAI_BASE_URL", "groq",   "base_url") or "https://api.groq.com/openai/v1"
-GROQ_MODEL     = _get("OPENAI_MODEL",    "groq",   "model")    or "llama-3.3-70b-versatile"
-GEMINI_API_KEY = _get("GEMINI_API_KEY",  "google", "gemini_api_key")
+DB_URL           = _get("DATABASE_URL",    "db",       "database_url")
+DEEPSEEK_API_KEY = _get("DEEPSEEK_API_KEY","deepseek", "api_key")
+DEEPSEEK_MODEL   = _get("VIDENG_MODEL",    "deepseek", "model") or "deepseek-chat"
+GEMINI_API_KEY   = _get("GEMINI_API_KEY",  "google",   "gemini_api_key")
 
 if not DB_URL:
     raise RuntimeError("DATABASE_URL not set.")
-if not GROQ_KEY:
-    raise RuntimeError("OPENAI_API_KEY (Groq) not set.")
+if not DEEPSEEK_API_KEY:
+    raise RuntimeError("DEEPSEEK_API_KEY not set.")
 
 try:
     TARGET_FACTS = int(os.getenv("TARGET_FACTS", _cfg("scraper", "target_facts", "15")))
@@ -121,16 +117,16 @@ except Exception:
     TARGET_FACTS = 15
 
 BATCH_SIZE      = int(os.getenv("SCRAPER_BATCH", _cfg("scraper", "batch_size", "15")))
-VIRAL_THRESHOLD = 8   # minimum viral_score to pass filter
-VERIFY_WORKERS  = 5   # concurrent URL verification threads
+VIRAL_THRESHOLD = 8
+VERIFY_WORKERS  = 5
 
 # ─────────────────────────────────────────────
-# Groq client (fallback + verifier)
+# DeepSeek client (fallback generator)
 # ─────────────────────────────────────────────
-groq_client = OpenAI(api_key=GROQ_KEY, base_url=GROQ_BASE_URL)
+deepseek_client = OpenAI(api_key=DEEPSEEK_API_KEY, base_url="https://api.deepseek.com")
 
 # ─────────────────────────────────────────────
-# Gemini client setup
+# Gemini client
 # ─────────────────────────────────────────────
 GEMINI_AVAILABLE = False
 gemini_client    = None
@@ -147,7 +143,8 @@ if GEMINI_API_KEY:
     except Exception as e:
         logger.warning(f"Gemini init failed: {e}")
 else:
-    logger.warning("GEMINI_API_KEY not set — will use Groq fallback only")
+    logger.warning("GEMINI_API_KEY not set — DeepSeek fallback only")
+
 
 # ═══════════════════════════════════════════════════════════
 # AGENT 1 — GEMINI SEARCH GROUNDING
@@ -180,16 +177,16 @@ BAD FACTS (never return these):
   - No brand name, no number, no year
 
 MIX for {batch_size} facts:
-  - 12 facts: shocking brand secrets / company decisions nobody talks about
-  - 6 facts:  founder origin stories (how famous companies really started)
-  - 4 facts:  counterintuitive marketing facts (specific, not generic)
-  - 3 facts:  money/consumer behavior (must have real brand + number)
+  - 40%%: shocking brand secrets / company decisions nobody talks about  → niche: business
+  - 30%%: counterintuitive marketing facts (specific brand + number)     → niche: marketing
+  - 20%%: founder origin stories (how famous companies really started)   → niche: founder
+  - 10%%: money/consumer behavior (must have real brand + number)        → niche: consumer
 
 For each fact assign:
   - mood: hype / dark / neutral / uplifting
   - niche: business / marketing / founder / consumer
   - viral_score: 1-10 (only return 8 or above)
-  - source_url: real URL where this fact is verified
+  - source_url: real URL where this fact is verified (empty string if unsure)
 
 Return ONLY valid JSON, no markdown, no explanation:
 {{
@@ -206,7 +203,7 @@ Return ONLY valid JSON, no markdown, no explanation:
 }}"""
 
 
-def _extract_sources_from_grounding(response) -> List[str]:
+def _extract_grounding_urls(response) -> List[str]:
     """Pull source URLs from Gemini grounding metadata."""
     urls = []
     try:
@@ -223,11 +220,8 @@ def _extract_sources_from_grounding(response) -> List[str]:
     return urls
 
 
-def generate_with_gemini(batch_size: int = 25) -> Optional[List[Dict]]:
-    """
-    Agent 1: Gemini 2.5 Flash Lite + Search Grounding.
-    Returns list of fact dicts with source_url and viral_score.
-    """
+def generate_with_gemini(batch_size: int) -> Optional[List[Dict]]:
+    """Agent 1: Gemini 2.0 Flash + Search Grounding."""
     if not GEMINI_AVAILABLE or not gemini_client:
         return None
 
@@ -237,7 +231,7 @@ def generate_with_gemini(batch_size: int = 25) -> Optional[List[Dict]]:
 
     for attempt in range(3):
         try:
-            logger.info(f"  [Gemini] attempt {attempt+1} — searching web for viral facts...")
+            logger.info(f"  [Gemini] attempt {attempt+1} — searching web...")
             response = gemini_client.models.generate_content(
                 model="gemini-2.0-flash",
                 contents=prompt,
@@ -247,23 +241,20 @@ def generate_with_gemini(batch_size: int = 25) -> Optional[List[Dict]]:
                 ),
             )
 
-            raw = response.text or ""
-            logger.debug(f"  [Gemini] raw (first 500): {raw[:500]}")
-
+            raw   = response.text or ""
             facts = _parse_facts(raw)
             if not facts:
-                logger.warning(f"  [Gemini] attempt {attempt+1}: could not parse facts")
+                logger.warning(f"  [Gemini] attempt {attempt+1}: parse failed")
                 time.sleep(3)
                 continue
 
-            # Attach any grounding URLs to facts missing source_url
-            grounding_urls = _extract_sources_from_grounding(response)
+            # Fill missing source_url from grounding metadata
+            grounding_urls = _extract_grounding_urls(response)
             for i, f in enumerate(facts):
                 if not f.get("source_url") and i < len(grounding_urls):
                     f["source_url"] = grounding_urls[i]
 
-            logger.info(f"  [Gemini] got {len(facts)} facts, "
-                        f"{len(grounding_urls)} grounding URLs")
+            logger.info(f"  [Gemini] {len(facts)} facts, {len(grounding_urls)} grounding URLs")
             return facts
 
         except Exception as e:
@@ -274,11 +265,10 @@ def generate_with_gemini(batch_size: int = 25) -> Optional[List[Dict]]:
 
 
 # ═══════════════════════════════════════════════════════════
-# AGENT 2 — URL VERIFICATION
+# AGENT 2 — URL VERIFICATION (parallel)
 # ═══════════════════════════════════════════════════════════
 
 def _valid_url(url: str) -> bool:
-    """Check URL is well-formed."""
     try:
         r = urllib.parse.urlparse(url)
         return all([r.scheme in ("http", "https"), r.netloc])
@@ -288,8 +278,8 @@ def _valid_url(url: str) -> bool:
 
 def verify_url(fact: str, source_url: str) -> bool:
     """
-    Fetch source URL and check if key terms from fact appear in page.
-    Returns True if at least 2 of the first 5 fact words appear in the page.
+    Fetch source URL and check if key terms from the fact appear in the page.
+    Returns True if at least 2 keywords match.
     """
     if not source_url or not _valid_url(source_url):
         return False
@@ -304,7 +294,6 @@ def verify_url(fact: str, source_url: str) -> bool:
                 return False
             page = r.read(50_000).decode("utf-8", errors="ignore").lower()
 
-        # Extract meaningful keywords (skip stopwords)
         STOPWORDS = {"a","an","the","in","on","at","of","for","to","and","or",
                      "is","was","it","its","by","with","that","this","has","had"}
         keywords = [
@@ -318,9 +307,7 @@ def verify_url(fact: str, source_url: str) -> bool:
             return False
 
         matches = sum(1 for k in keywords if k in page)
-        result  = matches >= 2
-        logger.debug(f"  URL verify: {matches}/{len(keywords)} keywords matched → {result}")
-        return result
+        return matches >= 2
 
     except Exception as e:
         logger.debug(f"  URL verify failed ({source_url[:60]}): {e}")
@@ -328,15 +315,14 @@ def verify_url(fact: str, source_url: str) -> bool:
 
 
 def verify_urls_parallel(facts: List[Dict]) -> List[Dict]:
-    """Verify all facts concurrently. Adds verified=True/False to each."""
+    """Run URL verification concurrently. Adds _url_verified to each fact."""
     def _check(f: Dict) -> Dict:
-        url = f.get("source_url", "")
-        f["_url_verified"] = verify_url(f.get("fact", ""), url)
+        f["_url_verified"] = verify_url(f.get("fact", ""), f.get("source_url", ""))
         return f
 
     with ThreadPoolExecutor(max_workers=VERIFY_WORKERS) as ex:
-        futures = {ex.submit(_check, f): f for f in facts}
-        results = []
+        futures  = {ex.submit(_check, f): f for f in facts}
+        results  = []
         for fut in as_completed(futures):
             try:
                 results.append(fut.result())
@@ -347,60 +333,30 @@ def verify_urls_parallel(facts: List[Dict]) -> List[Dict]:
 
 
 # ═══════════════════════════════════════════════════════════
-# AGENT 3 — GROQ VERIFIER (only on suspicious facts)
+# AGENT 3 — DEEPSEEK FALLBACK GENERATOR
 # ═══════════════════════════════════════════════════════════
 
-_VERIFY_PROMPT = """You are a fact-checker. Answer YES or NO only.
-
-FACT: {fact}
-SOURCE URL: {url}
-
-Does this fact appear to be credible and supported by real sources?
-Answer only YES or NO."""
-
-
-def groq_verify(fact: str, source_url: str) -> bool:
-    """Ask Groq to verify a fact. Returns True if YES."""
-    try:
-        resp = groq_client.chat.completions.create(
-            model=GROQ_MODEL,
-            messages=[{"role": "user", "content": _VERIFY_PROMPT.format(
-                fact=fact[:200], url=source_url[:200]
-            )}],
-            max_tokens=10,
-            temperature=0.0,
-        )
-        answer = (resp.choices[0].message.content or "").strip().upper()
-        return answer.startswith("YES")
-    except Exception as e:
-        logger.warning(f"  Groq verify failed: {e}")
-        return True  # Default to accepting on API error
-
-
-# ═══════════════════════════════════════════════════════════
-# FALLBACK — GROQ GENERATOR
-# ═══════════════════════════════════════════════════════════
-
-GROQ_PROMPT = """/no_think
-
-Generate {batch_size} business facts for a YouTube Shorts channel called "Adora Studios" (Business & Money Facts).
+DEEPSEEK_PROMPT = """Generate {batch_size} business facts for a YouTube Shorts channel called "Adora Studios" (Business & Money Facts).
 
 Mix:
-- 12 facts: shocking brand secrets / company decisions nobody talks about
-- 6 facts:  founder origin stories (how famous companies really started)
-- 4 facts:  counterintuitive marketing facts (specific brand + number only)
-- 3 facts:  money/consumer behavior (must have real brand + number)
+- 40%%: shocking brand secrets / company decisions nobody talks about  (niche: business)
+- 30%%: counterintuitive marketing facts — specific brand + number     (niche: marketing)
+- 20%%: founder origin stories — how famous companies really started   (niche: founder)
+- 10%%: money/consumer behavior — must have real brand + number        (niche: consumer)
 
-PERFECT examples (study these — specific brand + shocking number + twist):
+PERFECT examples (specific brand + shocking number + twist):
 - "Nike paid a student $35 for the swoosh logo in 1971. She got no royalties for 10 years."
 - "Red Bull sells 12 billion cans a year but owns zero factories."
 - "McDonald's makes more money from real estate than from selling burgers."
-- "IKEA's founder was on a US sanctions list and banned from entering America for 20 years."
+- "IKEA's founder was on a US sanctions list and banned from America for 20 years."
 - "Rolls-Royce makes more revenue from airplane engines than luxury cars."
 - "Duolingo made their owl mascot intentionally annoying — downloads rose 40%%."
 - "Apple's first logo had Isaac Newton under a tree — Jobs scrapped it in 1977."
+- "Coca-Cola's secret formula has been locked in a vault since 1919."
+- "Amazon was almost called Cadabra until a lawyer misheard it as Cadaver."
+- "The word free increases click-through rates by 25%%."
 
-BAD facts (never generate):
+BAD facts — never generate:
 - Vague psychology: "people buy more when they hear music"
 - No brand name: "companies spend a lot on branding"
 - Generic: "customer experience is important for retention"
@@ -408,9 +364,7 @@ BAD facts (never generate):
 mood values: hype, dark, neutral, uplifting
 niche values: business, marketing, founder, consumer
 
-OUTPUT: Return ONLY a JSON object. No explanation. No markdown.
-Start with {{ and end with }}
-
+Return ONLY valid JSON. Start with {{ end with }}:
 {{
   "facts": [
     {{
@@ -425,65 +379,57 @@ Start with {{ and end with }}
 }}"""
 
 
-def generate_with_groq(batch_size: int = 25) -> Optional[List[Dict]]:
-    """Fallback: Groq generates facts from training data."""
+def generate_with_deepseek(batch_size: int) -> Optional[List[Dict]]:
+    """Agent 3 fallback: DeepSeek generates facts from training data."""
     backoff = 2
     for attempt in range(1, 5):
-        logger.info(f"  [Groq fallback] attempt {attempt}")
+        logger.info(f"  [DeepSeek fallback] attempt {attempt}")
         try:
-            resp = groq_client.chat.completions.create(
-                model=GROQ_MODEL,
-                messages=[{"role": "user", "content": GROQ_PROMPT.format(
+            resp = deepseek_client.chat.completions.create(
+                model=DEEPSEEK_MODEL,
+                messages=[{"role": "user", "content": DEEPSEEK_PROMPT.format(
                     batch_size=batch_size
                 )}],
-                max_tokens=2000,
+                max_tokens=2500,
                 temperature=0.85,
             )
             raw   = (resp.choices[0].message.content or "").strip()
             facts = _parse_facts(raw)
             if facts:
-                logger.info(f"  [Groq fallback] got {len(facts)} facts")
+                logger.info(f"  [DeepSeek fallback] got {len(facts)} facts")
                 return facts
-            logger.warning(f"  [Groq fallback] attempt {attempt}: parse failed")
+            logger.warning(f"  [DeepSeek fallback] attempt {attempt}: parse failed")
         except Exception as e:
-            logger.warning(f"  [Groq fallback] attempt {attempt} error: {e}")
+            logger.warning(f"  [DeepSeek fallback] attempt {attempt} error: {e}")
         time.sleep(backoff)
         backoff = min(backoff * 2, 60)
     return None
 
 
 # ═══════════════════════════════════════════════════════════
-# MAIN GENERATION ORCHESTRATOR
+# ORCHESTRATOR
 # ═══════════════════════════════════════════════════════════
 
-def generate_facts(batch_size: int = 25) -> Optional[List[Dict]]:
-    """
-    Try Gemini first, fall back to Groq.
-    Returns raw fact list before filtering.
-    """
-    facts = None
-
+def generate_facts(batch_size: int) -> Optional[List[Dict]]:
+    """Try Gemini first, fall back to DeepSeek."""
     if GEMINI_AVAILABLE:
         facts = generate_with_gemini(batch_size)
         if facts:
-            logger.info(f"  ✅ Gemini generated {len(facts)} facts")
-        else:
-            logger.warning("  Gemini returned nothing — using Groq fallback")
+            logger.info(f"✅ Gemini produced {len(facts)} facts")
+            return facts
+        logger.warning("Gemini failed — falling back to DeepSeek")
 
-    if not facts:
-        facts = generate_with_groq(batch_size)
-        if facts:
-            logger.info(f"  ✅ Groq fallback generated {len(facts)} facts")
-
+    facts = generate_with_deepseek(batch_size)
+    if facts:
+        logger.info(f"✅ DeepSeek fallback produced {len(facts)} facts")
     return facts
 
 
 # ═══════════════════════════════════════════════════════════
-# FILTERING PIPELINE
+# FILTERING
 # ═══════════════════════════════════════════════════════════
 
-def filter_viral_score(facts: List[Dict], threshold: int = VIRAL_THRESHOLD) -> List[Dict]:
-    """Keep only facts with viral_score >= threshold."""
+def filter_viral_score(facts: List[Dict], threshold: int) -> List[Dict]:
     before = len(facts)
     result = [f for f in facts if int(f.get("viral_score") or 0) >= threshold]
     logger.info(f"  Viral filter: {before} → {len(result)} (score >= {threshold})")
@@ -492,75 +438,60 @@ def filter_viral_score(facts: List[Dict], threshold: int = VIRAL_THRESHOLD) -> L
 
 def filter_verified(facts: List[Dict]) -> List[Dict]:
     """
-    Run URL verification in parallel.
-    If URL check fails, run Groq verification.
-    Keep fact if either passes.
+    URL verification (parallel).
+    - Has URL + passes check → keep
+    - Has URL + fails check  → reject
+    - No URL at all          → keep (DeepSeek fallback facts have no URL)
     """
-    if not facts:
-        return facts
+    with_url    = [f for f in facts if f.get("source_url")]
+    without_url = [f for f in facts if not f.get("source_url")]
 
-    logger.info(f"  Verifying {len(facts)} facts...")
-    facts = verify_urls_parallel(facts)
+    if with_url:
+        with_url = verify_urls_parallel(with_url)
+        verified = []
+        for f in with_url:
+            ok = f.pop("_url_verified", False)
+            if ok:
+                verified.append(f)
+            else:
+                logger.info(f"  URL rejected: {f.get('fact','')[:65]}")
+    else:
+        verified = []
 
-    verified = []
-    for f in facts:
-        url_ok = f.pop("_url_verified", False)
-
-        if url_ok:
-            verified.append(f)
-            continue
-
-        # URL check failed — try Groq verifier as second opinion
-        url = f.get("source_url", "")
-        if url and groq_verify(f.get("fact", ""), url):
-            logger.debug(f"  Groq verified: {f['fact'][:60]}")
-            verified.append(f)
-        else:
-            logger.info(f"  Rejected: {f.get('fact','')[:60]}")
-
-    logger.info(f"  Verification: {len(facts)} → {len(verified)} passed")
-    return verified
+    result = verified + without_url
+    logger.info(f"  Verification: {len(facts)} → {len(result)} kept "
+                f"({len(verified)} url-ok, {len(without_url)} no-url)")
+    return result
 
 
-def enforce_distribution(facts: List[Dict]) -> List[Dict]:
-    """
-    Enforce niche distribution: 40% business, 30% marketing, 20% founder, 10% consumer.
-    For batch of 25: business=10, marketing=8, founder=5, consumer=2.
-    """
+def enforce_distribution(facts: List[Dict], batch_size: int) -> List[Dict]:
+    """Enforce 40/30/20/10 niche distribution."""
     buckets: Dict[str, List] = defaultdict(list)
     for f in facts:
         buckets[f.get("niche", "business")].append(f)
 
-    result = []
-    result += buckets["business"][:10]
-    result += buckets["marketing"][:8]
-    result += buckets["founder"][:5]
-    result += buckets["consumer"][:2]
+    cap = {
+        "business":  max(1, int(batch_size * 0.40)),
+        "marketing": max(1, int(batch_size * 0.30)),
+        "founder":   max(1, int(batch_size * 0.20)),
+        "consumer":  max(1, int(batch_size * 0.10)),
+    }
 
-    # Fill remaining slots with whatever's left
-    used = set(id(f) for f in result)
+    result = []
+    used   = set()
+    for niche, limit in cap.items():
+        for f in buckets[niche][:limit]:
+            result.append(f)
+            used.add(id(f))
+
+    # Fill remaining slots with leftovers
     for f in facts:
-        if id(f) not in used and len(result) < BATCH_SIZE:
+        if id(f) not in used and len(result) < batch_size:
             result.append(f)
             used.add(id(f))
 
     counts = Counter(f.get("niche", "business") for f in result)
     logger.info(f"  Distribution: {dict(counts)}")
-    return result
-
-
-def filter_fresh(facts: List[Dict]) -> List[Dict]:
-    """Keep facts referencing year >= 2010 or no year (timeless facts still valid)."""
-    result = []
-    for f in facts:
-        years = re.findall(r'\b(19[0-9]{2}|20[0-2][0-9])\b', f.get("fact", ""))
-        if not years:
-            result.append(f)  # no year = timeless fact, keep it
-        elif max(int(y) for y in years) >= 2010:
-            result.append(f)
-        else:
-            logger.debug(f"  Stale year filtered: {f['fact'][:60]}")
-    logger.info(f"  Freshness filter: {len(facts)} → {len(result)}")
     return result
 
 
@@ -572,10 +503,7 @@ def _parse_safe(text: str) -> Optional[Any]:
     if not text:
         return None
 
-    # Strip think blocks
     text = re.sub(r'<think>[\s\S]*?</think>', '', text).strip()
-
-    # Strip markdown fences
     text = re.sub(r'^```[a-zA-Z]*\s*', '', text, flags=re.MULTILINE)
     text = re.sub(r'```\s*$', '', text, flags=re.MULTILINE).strip()
 
@@ -626,7 +554,7 @@ def _parse_facts(raw: str) -> Optional[List[Dict]]:
         if not fact or len(fact) < 20:
             continue
 
-        mood  = (item.get("mood") or "neutral").strip().lower()
+        mood  = (item.get("mood")  or "neutral").strip().lower()
         niche = (item.get("niche") or "business").strip().lower()
         if mood  not in ("hype", "dark", "neutral", "uplifting"): mood  = "neutral"
         if niche not in ("business", "marketing", "founder", "consumer"): niche = "business"
@@ -638,7 +566,7 @@ def _parse_facts(raw: str) -> Optional[List[Dict]]:
 
         clean.append({
             "fact":        fact,
-            "key_phrase":  (item.get("key_phrase") or "").strip(),
+            "key_phrase":  (item.get("key_phrase")  or "").strip(),
             "mood":        mood,
             "niche":       niche,
             "viral_score": score,
@@ -685,16 +613,13 @@ def connect_db():
 
 
 def ensure_columns(conn) -> None:
-    """Add source_url and viral_score columns if they don't exist."""
-    migrations = [
+    for sql in [
         "ALTER TABLE topics ADD COLUMN IF NOT EXISTS source_url TEXT",
         "ALTER TABLE topics ADD COLUMN IF NOT EXISTS viral_score INTEGER",
-    ]
-    for sql in migrations:
+    ]:
         try:
             with conn.cursor() as cur:
                 cur.execute(sql)
-            logger.info(f"  Migration: {sql[:60]}")
         except Exception as e:
             logger.debug(f"  Migration skip: {e}")
 
@@ -712,10 +637,10 @@ def insert_facts_batch(conn, facts: List[Dict]) -> int:
     inserted = 0
     with conn.cursor() as cur:
         for f in facts:
-            fact       = (f.get("fact") or "").strip()
-            key_phrase = (f.get("key_phrase") or "").strip()
-            mood       = (f.get("mood") or "neutral").strip().lower()
-            niche      = (f.get("niche") or "business").strip().lower()
+            fact        = (f.get("fact")       or "").strip()
+            key_phrase  = (f.get("key_phrase") or "").strip()
+            mood        = (f.get("mood")       or "neutral").strip().lower()
+            niche       = (f.get("niche")      or "business").strip().lower()
             viral_score = int(f.get("viral_score") or 0)
             source_url  = (f.get("source_url") or "").strip() or None
 
@@ -776,12 +701,11 @@ def save_cache(facts: List[Dict]) -> None:
 def main():
     logger.info("=" * 60)
     logger.info("Adora Studios — scraper.py (multi-agent)")
-    logger.info(f"  Gemini   : {'ON (search grounding)' if GEMINI_AVAILABLE else 'OFF (no key)'}")
-    logger.info(f"  Groq     : ON (fallback + verifier)")
-    logger.info(f"  Model    : {GROQ_MODEL}")
+    logger.info(f"  Gemini   : {'ON (search grounding)' if GEMINI_AVAILABLE else 'OFF'}")
+    logger.info(f"  Fallback : DeepSeek ({DEEPSEEK_MODEL})")
     logger.info(f"  Target   : {TARGET_FACTS} facts in queue")
     logger.info(f"  Batch    : {BATCH_SIZE} per run")
-    logger.info(f"  Viral ≥  : {VIRAL_THRESHOLD}")
+    logger.info(f"  Viral >= : {VIRAL_THRESHOLD}")
     logger.info("=" * 60)
 
     try:
@@ -807,38 +731,32 @@ def main():
 
         logger.info(f"Raw facts: {len(raw_facts)}")
 
-        # ── Step 2: Viral score filter ──
-        facts = filter_viral_score(raw_facts, VIRAL_THRESHOLD)
-
-        # If Groq fallback was used, scores are 0 — skip viral filter
-        if not facts:
-            logger.info("  No facts passed viral filter — using all raw facts")
-            facts = raw_facts
-
-        # ── Step 3: Freshness filter ──
-        facts = filter_fresh(facts)
-
-        # ── Step 4: URL + Groq verification ──
-        # Only verify facts that have a source URL
-        with_url    = [f for f in facts if f.get("source_url")]
-        without_url = [f for f in facts if not f.get("source_url")]
-
-        if with_url:
-            verified = filter_verified(with_url)
+        # ── Step 2: Viral score filter (only when Gemini ran — DeepSeek scores are 0) ──
+        has_scores = any(int(f.get("viral_score") or 0) > 0 for f in raw_facts)
+        if has_scores:
+            facts = filter_viral_score(raw_facts, VIRAL_THRESHOLD)
+            if not facts:
+                logger.info("  No facts passed viral filter — using all raw")
+                facts = raw_facts
         else:
-            verified = []
+            facts = raw_facts
+            logger.info("  Viral filter skipped (DeepSeek fallback, no scores)")
 
-        # Facts without URL skip verification but get kept
-        facts = verified + without_url
-        logger.info(f"  After verification: {len(facts)} facts")
+        # ── Step 3: URL verification ──
+        facts = filter_verified(facts)
 
-        # ── Step 5: Niche distribution ──
-        facts = enforce_distribution(facts)
+        # ── Step 4: Niche distribution ──
+        facts = enforce_distribution(facts, BATCH_SIZE)
 
-        # ── Step 6: Dedup ──
+        # ── Step 5: Dedup ──
         facts = dedupe(facts, BATCH_SIZE)
 
-        # ── Step 7: Cache + Insert ──
+        if not facts:
+            log_error_db(conn, None, "Zero facts remaining after all filters")
+            logger.error("Zero facts after filters.")
+            return
+
+        # ── Step 6: Cache + Insert ──
         save_cache(facts)
         inserted = insert_facts_batch(conn, facts)
 
@@ -846,16 +764,15 @@ def main():
         moods  = Counter(f.get("mood",  "neutral") for f in facts)
         niches = Counter(f.get("niche", "business") for f in facts)
         scores = [f.get("viral_score") or 0 for f in facts]
-        avg_score = sum(scores) / len(scores) if scores else 0
+        avg    = sum(scores) / len(scores) if scores else 0
 
         logger.info("=" * 60)
-        logger.info(f"  Generated : {len(raw_facts)}")
+        logger.info(f"  Raw        : {len(raw_facts)}")
         logger.info(f"  After filters: {len(facts)}")
-        logger.info(f"  Inserted  : {inserted}")
-        logger.info(f"  Avg viral score: {avg_score:.1f}")
-        logger.info(f"  Moods  : {dict(moods)}")
-        logger.info(f"  Niches : {dict(niches)}")
-        logger.info(f"  Gemini : {'used' if GEMINI_AVAILABLE else 'fallback used'}")
+        logger.info(f"  Inserted   : {inserted}")
+        logger.info(f"  Avg viral  : {avg:.1f}")
+        logger.info(f"  Moods      : {dict(moods)}")
+        logger.info(f"  Niches     : {dict(niches)}")
         logger.info("=" * 60)
 
     finally:
@@ -866,5 +783,4 @@ def main():
 
 
 if __name__ == "__main__":
-    
     main()
