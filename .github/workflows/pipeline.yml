@@ -61,22 +61,8 @@ jobs:
             exit 1
           fi
 
-      - name: Upload video artifacts
-        uses: actions/upload-artifact@v4
-        with:
-          name: final-videos
-          path: modules/module3/final_videos/
-          retention-days: 1
-
       - name: Run meta
         run: python modules/module4/meta.py
-
-      - name: Download video artifacts
-        uses: actions/download-artifact@v4
-        with:
-          name: final-videos
-          path: modules/module3/final_videos/
-
       - name: Run uploader
         run: python modules/module4/uploader.py
 
