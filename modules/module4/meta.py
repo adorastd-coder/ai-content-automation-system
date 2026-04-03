@@ -58,9 +58,9 @@ def _get(env_key: str, section: str, option: str, fallback: str = "") -> str:
     return os.getenv(env_key, "").strip() or _cfg(section, option, fallback)
 
 DATABASE_URL = _get("DATABASE_URL",    "db",   "database_url")
-API_KEY      = _get("OPENAI_API_KEY",  "groq", "api_key")
-BASE_URL     = _get("OPENAI_BASE_URL", "groq", "base_url") or "https://api.groq.com/openai/v1"
-AI_MODEL     = _get("META_MODEL",      "groq", "meta_model") or "llama-3.3-70b-versatile"
+API_KEY  = _get("DEEPSEEK_API_KEY", "deepseek", "api_key")
+AI_MODEL = _get("META_MODEL",       "deepseek",  "meta_model") or "deepseek-chat"
+ai_client = OpenAI(api_key=API_KEY, base_url="https://api.deepseek.com")
 BATCH_SIZE   = int(os.getenv("META_BATCH_SIZE", _cfg("meta", "batch_size", "10")))
 
 if not DATABASE_URL:
