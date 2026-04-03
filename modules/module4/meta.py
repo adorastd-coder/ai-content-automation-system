@@ -65,8 +65,6 @@ BATCH_SIZE   = int(os.getenv("META_BATCH_SIZE", _cfg("meta", "batch_size", "10")
 
 if not DATABASE_URL:
     raise RuntimeError("DATABASE_URL not set")
-if not API_KEY:
-    raise RuntimeError("OPENAI_API_KEY (Groq key) not set")
 
 # ─────────────────────────────────────────────
 # Logging
