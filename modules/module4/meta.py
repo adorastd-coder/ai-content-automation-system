@@ -60,7 +60,6 @@ def _get(env_key: str, section: str, option: str, fallback: str = "") -> str:
 DATABASE_URL = _get("DATABASE_URL",    "db",   "database_url")
 API_KEY  = _get("DEEPSEEK_API_KEY", "deepseek", "api_key")
 AI_MODEL = _get("META_MODEL",       "deepseek",  "meta_model") or "deepseek-chat"
-ai_client = OpenAI(api_key=API_KEY, base_url="https://api.deepseek.com")
 BATCH_SIZE   = int(os.getenv("META_BATCH_SIZE", _cfg("meta", "batch_size", "10")))
 
 if not DATABASE_URL:
