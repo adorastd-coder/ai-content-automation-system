@@ -842,10 +842,10 @@ def assemble_video(total_dur: float, music: Optional[Path], out_path: Path) -> b
             str(out_path),
         ]
 
-    result = subprocess.run(cmd, stdout=subprocess.DEVNULL,
-                            stderr=subprocess.PIPE, timeout=300)
+    result = subprocess.run(cmd, capture_output=True, timeout=300)
     if result.returncode != 0:
-        logger.error(f"  ffmpeg: {result.stderr.decode(errors='replace')[-400:]}")
+        stderr = result.stderr.decode(errors='replace')
+        logger.error(f"  ffmpeg FAILED (rc={result.returncode}):\n{stderr}")
         return False
 
     mb = out_path.stat().st_size / (1024 * 1024)
