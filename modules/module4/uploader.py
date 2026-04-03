@@ -583,7 +583,7 @@ def main() -> None:
         logger.error("DB connection failed: %s", e)
         return
 
-    rows = fetch_meta_topics(conn, DAILY_LIMIT)
+    rows = fetch_meta_topics(conn, 15)
     if not rows:
         logger.info("No meta-ready topics. Run meta.py first.")
         conn.close()
