@@ -591,7 +591,7 @@ def main() -> None:
 
     logger.info("Found %d topics to upload", len(rows))
 
-    # Init YouTube once — all uploads happen in this single run
+   # Init YouTube once — all uploads happen in this single run
     youtube = None
     if UPLOAD_YOUTUBE and not DRY_RUN:
         try:
@@ -604,14 +604,19 @@ def main() -> None:
                 return
 
     uploaded = 0
+    MAX_UPLOADS = DAILY_LIMIT
 
-    # Pre-compute schedule times so we can log the full plan upfront
-    schedule_times = [pick_schedule_time(i) for i in range(len(rows))]
+    # Pre-compute schedule times for REAL topics only (skip ghosts in advance isn't possible,
+    # so we generate enough slots and index into them only when a real upload happens)
+    schedule_times = [pick_schedule_time(i) for i in range(MAX_UPLOADS)]
     logger.info("Scheduled publish times (PKT):")
     for i, t in enumerate(schedule_times):
         logger.info("  Video %d → %s", i + 1, t.astimezone(PKT).strftime("%Y-%m-%d %H:%M"))
 
     for i, row in enumerate(rows):
+        if uploaded >= MAX_UPLOADS:          # ← FIX 1: stop after 3 real uploads
+            break
+
         tid           = int(row["id"])
         title_raw     = (row.get("title")       or "").strip()
         description   = sanitize_description(row.get("description") or "")
@@ -628,17 +633,17 @@ def main() -> None:
 
         tags         = sanitize_tags(tags_raw)
         title        = sanitize_title(title_raw, f"Business Fact #{tid}")
-        scheduled_at = schedule_times[i]
+        scheduled_at = schedule_times[uploaded]  # ← use uploaded count, not i (ghosts don't get a slot)
 
         video_path = resolve_video(tid, video_path_db)
         if not video_path:
-            logger.warning("  id=%d — video file missing (db=%r), marking failed", tid, video_path_db)
+            logger.warning("  id=%d — ghost topic, video missing, marking failed", tid)
             with conn.cursor() as cur:
                 cur.execute(
                     "UPDATE topics SET status='failed', fail_reason=%s, updated_at=NOW() WHERE id=%s",
-                    ("video file missing", tid)
+                    ("video file missing — artifact expired", tid)
                 )
-            continue
+            continue                          # ← ghost: don't increment uploaded, keep going
 
         # ── Retry cap ──
         if int(row.get("retry_count") or 0) >= 3:
