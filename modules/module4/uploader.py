@@ -387,45 +387,24 @@ def upload_youtube(youtube, file_path: Path, title: str, description: str,
 # ─────────────────────────────────────────────
 def upload_tiktok_cookie(file_path: Path, title: str) -> str:
     """
-    Upload via tiktok-uploader using full cookies.txt (base64-encoded).
-    Expects GitHub secret TIKTOK_COOKIES_B64.
+    Upload via simple-tiktok-uploader using a session token.
     """
-    import tempfile
-
-    cookies_b64 = os.getenv("TIKTOK_COOKIES_B64", "").strip()
-    if not cookies_b64:
-        raise RuntimeError("TIKTOK_COOKIES_B64 not set – add GitHub secret")
-
-    # Decode and write to a temporary file
-    cookies_data = base64.b64decode(cookies_b64).decode('utf-8')
-    with tempfile.NamedTemporaryFile(mode='w', suffix='.txt', delete=False) as tmp:
-        tmp.write(cookies_data)
-        cookies_path = tmp.name
-
     try:
-        from tiktok_uploader.upload import upload_video as tt_upload
+        from tiktok_uploader import upload
     except ImportError:
-        raise RuntimeError("tiktok-uploader not installed. Run: pip install tiktok-uploader")
+        raise RuntimeError("simple-tiktok-uploader not installed. Run: pip install simple-tiktok-uploader")
+
+    session_token = os.getenv("TIKTOK_SESSION_TOKEN", "").strip()
+    if not session_token:
+        raise RuntimeError("TIKTOK_SESSION_TOKEN not set – add GitHub secret")
 
     tt_title = re.sub(r"#\w+", "", title).strip()[:150]
 
-    results = tt_upload(
-        str(file_path),
-        description=tt_title,
-        cookies=cookies_path,
-        headless=True,
-    )
+    result = upload(str(file_path), tt_title, session=session_token, headless=True)
+    if result.success:
+        return result.video_url
 
-    # Clean up temp file
-    try:
-        os.unlink(cookies_path)
-    except:
-        pass
-
-    if results and results[0].get("id"):
-        return f"https://www.tiktok.com/video/{results[0]['id']}"
-
-    raise RuntimeError(f"TikTok upload failed: {results}")
+    raise RuntimeError(f"TikTok upload failed: {result.error}")
 
 
 # ─────────────────────────────────────────────
