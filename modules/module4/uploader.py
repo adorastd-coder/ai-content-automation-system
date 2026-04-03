@@ -387,50 +387,45 @@ def upload_youtube(youtube, file_path: Path, title: str, description: str,
 # ─────────────────────────────────────────────
 def upload_tiktok_cookie(file_path: Path, title: str) -> str:
     """
-    Upload via tiktok-uploader (pip install tiktok-uploader).
-    Uses TIKTOK_SESSION_ID cookie — refresh monthly from browser.
-
-    Returns video URL string on success, raises on failure.
-
-    Setup:
-      pip install tiktok-uploader
-      Get sessionid: tiktok.com → DevTools → Application → Cookies → sessionid
-      Set as TIKTOK_SESSION_ID env var / GitHub secret.
+    Upload via tiktok-uploader using full cookies.txt (base64-encoded).
+    Expects GitHub secret TIKTOK_COOKIES_B64.
     """
-    if not TIKTOK_SESSION_ID:
-        raise RuntimeError("TIKTOK_SESSION_ID not set — skipping TikTok upload")
+    import tempfile
+
+    cookies_b64 = os.getenv("TIKTOK_COOKIES_B64", "").strip()
+    if not cookies_b64:
+        raise RuntimeError("TIKTOK_COOKIES_B64 not set – add GitHub secret")
+
+    # Decode and write to a temporary file
+    cookies_data = base64.b64decode(cookies_b64).decode('utf-8')
+    with tempfile.NamedTemporaryFile(mode='w', suffix='.txt', delete=False) as tmp:
+        tmp.write(cookies_data)
+        cookies_path = tmp.name
 
     try:
         from tiktok_uploader.upload import upload_video as tt_upload
-        from tiktok_uploader.auth import AuthBackend
     except ImportError:
-        raise RuntimeError(
-            "tiktok-uploader not installed.\n"
-            "Run: pip install tiktok-uploader"
-        )
+        raise RuntimeError("tiktok-uploader not installed. Run: pip install tiktok-uploader")
 
-    # Title max 150 chars, no hashtags in title field for TikTok
     tt_title = re.sub(r"#\w+", "", title).strip()[:150]
 
-    auth = AuthBackend(cookies=[{
-        "name":   "sessionid",
-        "value":  TIKTOK_SESSION_ID,
-        "domain": ".tiktok.com",
-        "path":   "/",
-    }])
-
-    # tiktok-uploader returns list of results
     results = tt_upload(
         str(file_path),
         description=tt_title,
-        auth=auth,
-        headless=True,   # required for GitHub Actions
+        cookies=cookies_path,
+        headless=True,
     )
+
+    # Clean up temp file
+    try:
+        os.unlink(cookies_path)
+    except:
+        pass
 
     if results and results[0].get("id"):
         return f"https://www.tiktok.com/video/{results[0]['id']}"
 
-    raise RuntimeError(f"TikTok upload returned unexpected result: {results}")
+    raise RuntimeError(f"TikTok upload failed: {results}")
 
 
 # ─────────────────────────────────────────────
