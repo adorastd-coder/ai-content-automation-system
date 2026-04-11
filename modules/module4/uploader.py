@@ -278,14 +278,17 @@ def log_error_db(conn, topic_id: Optional[int], msg: str) -> None:
     except Exception:
         pass
 
-def fetch_meta_topics(conn, limit: int = 15) -> List[Dict]:
+def fetch_meta_topics(conn, limit: int) -> list[dict]:
+    """Fetch topics ready to upload (status=meta, video exists)."""
     with conn.cursor(cursor_factory=psycopg2.extras.DictCursor) as cur:
         cur.execute("""
-            SELECT id, fact, script_text, hook_word, mood,
-                   niche, video_path, title, description, tags, hashtags
-              FROM topics
-             WHERE status = 'meta'
-             ORDER BY created_at ASC
+            SELECT t.id, t.title, t.description, t.tags, t.hashtags,
+                   t.video_path, t.mood, t.fact,t.retry_count
+              FROM topics t
+             WHERE t.status = 'meta'
+               AND t.video_path IS NOT NULL
+               AND t.title IS NOT NULL
+             ORDER BY t.created_at ASC
              LIMIT %s
         """, (limit,))
         return [dict(r) for r in cur.fetchall()]
@@ -387,24 +390,50 @@ def upload_youtube(youtube, file_path: Path, title: str, description: str,
 # ─────────────────────────────────────────────
 def upload_tiktok_cookie(file_path: Path, title: str) -> str:
     """
-    Upload via simple-tiktok-uploader using a session token.
+    Upload via tiktok-uploader (pip install tiktok-uploader).
+    Uses TIKTOK_SESSION_ID cookie — refresh monthly from browser.
+
+    Returns video URL string on success, raises on failure.
+
+    Setup:
+      pip install tiktok-uploader
+      Get sessionid: tiktok.com → DevTools → Application → Cookies → sessionid
+      Set as TIKTOK_SESSION_ID env var / GitHub secret.
     """
+    if not TIKTOK_SESSION_ID:
+        raise RuntimeError("TIKTOK_SESSION_ID not set — skipping TikTok upload")
+
     try:
-        from tiktok_uploader import upload
+        from tiktok_uploader.upload import upload_video as tt_upload
+        from tiktok_uploader.auth import AuthBackend
     except ImportError:
-        raise RuntimeError("simple-tiktok-uploader not installed. Run: pip install simple-tiktok-uploader")
+        raise RuntimeError(
+            "tiktok-uploader not installed.\n"
+            "Run: pip install tiktok-uploader"
+        )
 
-    session_token = os.getenv("TIKTOK_SESSION_TOKEN", "").strip()
-    if not session_token:
-        raise RuntimeError("TIKTOK_SESSION_TOKEN not set – add GitHub secret")
-
+    # Title max 150 chars, no hashtags in title field for TikTok
     tt_title = re.sub(r"#\w+", "", title).strip()[:150]
 
-    result = upload(str(file_path), tt_title, session=session_token, headless=True)
-    if result.success:
-        return result.video_url
+    auth = AuthBackend(cookies=[{
+        "name":   "sessionid",
+        "value":  TIKTOK_SESSION_ID,
+        "domain": ".tiktok.com",
+        "path":   "/",
+    }])
 
-    raise RuntimeError(f"TikTok upload failed: {result.error}")
+    # tiktok-uploader returns list of results
+    results = tt_upload(
+        str(file_path),
+        description=tt_title,
+        auth=auth,
+        headless=True,   # required for GitHub Actions
+    )
+
+    if results and results[0].get("id"):
+        return f"https://www.tiktok.com/video/{results[0]['id']}"
+
+    raise RuntimeError(f"TikTok upload returned unexpected result: {results}")
 
 
 # ─────────────────────────────────────────────
@@ -557,7 +586,7 @@ def main() -> None:
         logger.error("DB connection failed: %s", e)
         return
 
-    rows = fetch_meta_topics(conn, 15)
+    rows = fetch_meta_topics(conn, DAILY_LIMIT)
     if not rows:
         logger.info("No meta-ready topics. Run meta.py first.")
         conn.close()
@@ -565,7 +594,7 @@ def main() -> None:
 
     logger.info("Found %d topics to upload", len(rows))
 
-   # Init YouTube once — all uploads happen in this single run
+    # Init YouTube once — all uploads happen in this single run
     youtube = None
     if UPLOAD_YOUTUBE and not DRY_RUN:
         try:
@@ -578,19 +607,14 @@ def main() -> None:
                 return
 
     uploaded = 0
-    MAX_UPLOADS = DAILY_LIMIT
 
-    # Pre-compute schedule times for REAL topics only (skip ghosts in advance isn't possible,
-    # so we generate enough slots and index into them only when a real upload happens)
-    schedule_times = [pick_schedule_time(i) for i in range(MAX_UPLOADS)]
+    # Pre-compute schedule times so we can log the full plan upfront
+    schedule_times = [pick_schedule_time(i) for i in range(len(rows))]
     logger.info("Scheduled publish times (PKT):")
     for i, t in enumerate(schedule_times):
         logger.info("  Video %d → %s", i + 1, t.astimezone(PKT).strftime("%Y-%m-%d %H:%M"))
 
     for i, row in enumerate(rows):
-        if uploaded >= MAX_UPLOADS:          # ← FIX 1: stop after 3 real uploads
-            break
-
         tid           = int(row["id"])
         title_raw     = (row.get("title")       or "").strip()
         description   = sanitize_description(row.get("description") or "")
@@ -607,17 +631,17 @@ def main() -> None:
 
         tags         = sanitize_tags(tags_raw)
         title        = sanitize_title(title_raw, f"Business Fact #{tid}")
-        scheduled_at = schedule_times[uploaded]  # ← use uploaded count, not i (ghosts don't get a slot)
+        scheduled_at = schedule_times[i]
 
         video_path = resolve_video(tid, video_path_db)
         if not video_path:
-            logger.warning("  id=%d — ghost topic, video missing, marking failed", tid)
+            logger.warning("  id=%d — video file missing (db=%r), marking failed", tid, video_path_db)
             with conn.cursor() as cur:
                 cur.execute(
                     "UPDATE topics SET status='failed', fail_reason=%s, updated_at=NOW() WHERE id=%s",
-                    ("video file missing — artifact expired", tid)
+                    ("video file missing", tid)
                 )
-            continue                          # ← ghost: don't increment uploaded, keep going
+            continue
 
         # ── Retry cap ──
         if int(row.get("retry_count") or 0) >= 3:
@@ -682,27 +706,32 @@ def main() -> None:
                 logger.error("  ❌ YouTube error: %s", e)
                 log_error_db(conn, tid, f"YouTube error: {e}")
 
-        # ── TikTok ──
+        # ── TikTok ── (non-blocking: failure does NOT block YouTube or topic completion)
+        tt_ok_this_run = False
         if UPLOAD_TIKTOK and not tt_done:
             try:
                 tt_url = upload_tiktok(video_path, title)
                 record_upload(conn, tid, str(video_path), tt_url, "tt", scheduled_at, file_hash=file_hash)
                 logger.info("  ✅ TikTok → %s", tt_url)
-                if not (UPLOAD_YOUTUBE and not yt_done):
-                    uploaded += 1
+                tt_ok_this_run = True
             except Exception as e:
-                logger.error("  ❌ TikTok error: %s", e)
-                log_error_db(conn, tid, f"TikTok error: {e}")
+                logger.error("  ❌ TikTok error (non-fatal): %s", e)
+                if "Session invalid" in str(e) or "sessionid" in str(e).lower() or "login" in str(e).lower():
+                    logger.error("  ⚠️  TikTok session cookie expired — update TIKTOK_SESSION_ID secret!")
+                log_error_db(conn, tid, f"TikTok error (non-fatal): {e}")
 
-        # Mark topic uploaded only if both requested platforms succeeded
+        # ── Determine completion ──
+        # YouTube success alone is sufficient to mark a topic uploaded.
+        # TikTok is best-effort; a stale session should never block the pipeline.
         yt_ok = (not UPLOAD_YOUTUBE) or already_uploaded_platform(conn, tid, "yt")
-        tt_ok = (not UPLOAD_TIKTOK)  or already_uploaded_platform(conn, tid, "tt")
 
-        if yt_ok and tt_ok:
+        if yt_ok:
             mark_topic_uploaded(conn, tid)
-            logger.info("  Topic %d → status=uploaded", tid)
+            uploaded += 1
+            tt_status = "✅" if (tt_ok_this_run or already_uploaded_platform(conn, tid, "tt")) else "⚠️ skipped"
+            logger.info("  Topic %d → status=uploaded | YT=✅ | TT=%s", tid, tt_status)
         else:
-            logger.warning("  Topic %d — partial upload (will retry next run)", tid)
+            logger.warning("  Topic %d — YouTube upload failed, will retry next run", tid)
 
         # Small delay between uploads — avoids rate limits
         if i < len(rows) - 1:
