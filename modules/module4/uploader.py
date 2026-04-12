@@ -389,38 +389,31 @@ def upload_youtube(youtube, file_path: Path, title: str, description: str,
 # TikTok — Session Cookie Method
 # ─────────────────────────────────────────────
 def upload_tiktok_cookie(file_path: Path, title: str) -> str:
-    """
-    Upload via tiktok-uploader (pip install tiktok-uploader).
-    Uses TIKTOK_SESSION_ID cookie — refresh monthly from browser.
-
-    Returns video URL string on success, raises on failure.
-
-    Setup:
-      pip install tiktok-uploader
-      Get sessionid: tiktok.com → DevTools → Application → Cookies → sessionid
-      Set as TIKTOK_SESSION_ID env var / GitHub secret.
-    """
     if not TIKTOK_SESSION_ID:
         raise RuntimeError("TIKTOK_SESSION_ID not set — skipping TikTok upload")
-
     try:
         from tiktok_uploader.upload import upload_video as tt_upload
-        from tiktok_uploader.auth import AuthBackend
     except ImportError:
-        raise RuntimeError(
-            "tiktok-uploader not installed.\n"
-            "Run: pip install tiktok-uploader"
-        )
+        raise RuntimeError("tiktok-uploader not installed.\nRun: pip install tiktok-uploader")
 
-    # Title max 150 chars, no hashtags in title field for TikTok
     tt_title = re.sub(r"#\w+", "", title).strip()[:150]
 
-    auth = AuthBackend(cookies=[{
-        "name":   "sessionid",
-        "value":  TIKTOK_SESSION_ID,
-        "domain": ".tiktok.com",
-        "path":   "/",
-    }])
+    results = tt_upload(
+        str(file_path),
+        description=tt_title,
+        cookies_list=[{
+            "name":   "sessionid",
+            "value":  TIKTOK_SESSION_ID,
+            "domain": ".tiktok.com",
+            "path":   "/",
+        }],
+        headless=True,
+    )
+
+    if results and isinstance(results, list):
+        return f"https://www.tiktok.com/@adorastudios/video/uploaded"
+
+    raise RuntimeError(f"TikTok upload returned unexpected result: {results}")
 
     # tiktok-uploader returns list of results
     results = tt_upload(
