@@ -1,8 +1,1 @@
-- name: Run meta
-      env:
-        DATABASE_URL: ${{ secrets.DATABASE_URL }}
-        OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-      run: |
-        echo "=== FINAL_VIDEOS ===" && ls -la modules/module3/final_videos/ || echo "NOT FOUND"
-        grep -n "FINAL_DIR\|_clean_keys" modules/module4/meta.py
-        python modules/module4/meta.py
+
