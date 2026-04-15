@@ -17,11 +17,7 @@ jobs:
       GEMINI_API_KEY:            ${{ secrets.GEMINI_API_KEY }}
       YOUTUBE_CLIENT_SECRET_B64: ${{ secrets.YOUTUBE_CLIENT_SECRET_B64 }}
       YOUTUBE_TOKEN_PICKLE_B64:  ${{ secrets.YOUTUBE_TOKEN_PICKLE_B64 }}
-      # TikTok uses session token (small, fits in secret)
-      TIKTOK_SESSION_TOKEN:      ${{ secrets.TIKTOK_SESSION_TOKEN }}
-      # The following are no longer needed but kept for compatibility; can be removed later
       TIKTOK_SESSION_ID:         ${{ secrets.TIKTOK_SESSION_ID }}
-      TIKTOK_COOKIES_B64:        ${{ secrets.TIKTOK_COOKIES_B64 }}
 
     steps:
       - name: Checkout
@@ -33,7 +29,7 @@ jobs:
           python-version: '3.11'
           cache: 'pip'
 
-      - name: Install dependencies
+            - name: Install dependencies
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y ffmpeg fonts-dejavu-core
@@ -47,6 +43,32 @@ jobs:
             google-auth-httplib2 \
             tiktok-uploader
           playwright install chromium --with-deps
+      - name: Reset stale topics
+        # Topics stuck at 'meta' or 'video' from previous failed runs have no video
+        # files on this fresh workspace. Reset them to 'scripted' so videng
+        # regenerates their videos in this run. Script text is preserved in DB.
+        run: |
+          python - <<'PYEOF'
+          import os, psycopg2
+          conn = psycopg2.connect(os.environ["DATABASE_URL"])
+          conn.autocommit = True
+          with conn.cursor() as cur:
+              cur.execute("""
+                  UPDATE topics
+                     SET status      = 'scripted',
+                         fail_reason = NULL,
+                         updated_at  = NOW()
+                   WHERE status IN ('meta', 'video')
+                     AND script_text IS NOT NULL
+                  RETURNING id;
+              """)
+              ids = [r[0] for r in cur.fetchall()]
+              if ids:
+                  print(f"Reset {len(ids)} stale topic(s) to 'scripted': {ids}")
+              else:
+                  print("No stale topics found.")
+          conn.close()
+          PYEOF
 
       - name: Run scraper
         run: python modules/module1/scraper.py
@@ -67,8 +89,21 @@ jobs:
             exit 1
           fi
 
+      - name: Upload video artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: final-videos
+          path: modules/module3/final_videos/
+          retention-days: 1
+
       - name: Run meta
         run: python modules/module4/meta.py
+
+      - name: Download video artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: final-videos
+          path: modules/module3/final_videos/
 
       - name: Run uploader
         run: python modules/module4/uploader.py
