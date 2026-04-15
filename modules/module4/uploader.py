@@ -389,31 +389,38 @@ def upload_youtube(youtube, file_path: Path, title: str, description: str,
 # TikTok — Session Cookie Method
 # ─────────────────────────────────────────────
 def upload_tiktok_cookie(file_path: Path, title: str) -> str:
+    """
+    Upload via tiktok-uploader (pip install tiktok-uploader).
+    Uses TIKTOK_SESSION_ID cookie — refresh monthly from browser.
+
+    Returns video URL string on success, raises on failure.
+
+    Setup:
+      pip install tiktok-uploader
+      Get sessionid: tiktok.com → DevTools → Application → Cookies → sessionid
+      Set as TIKTOK_SESSION_ID env var / GitHub secret.
+    """
     if not TIKTOK_SESSION_ID:
         raise RuntimeError("TIKTOK_SESSION_ID not set — skipping TikTok upload")
+
     try:
         from tiktok_uploader.upload import upload_video as tt_upload
+        from tiktok_uploader.auth import AuthBackend
     except ImportError:
-        raise RuntimeError("tiktok-uploader not installed.\nRun: pip install tiktok-uploader")
+        raise RuntimeError(
+            "tiktok-uploader not installed.\n"
+            "Run: pip install tiktok-uploader"
+        )
 
+    # Title max 150 chars, no hashtags in title field for TikTok
     tt_title = re.sub(r"#\w+", "", title).strip()[:150]
 
-    results = tt_upload(
-        str(file_path),
-        description=tt_title,
-        cookies_list=[{
-            "name":   "sessionid",
-            "value":  TIKTOK_SESSION_ID,
-            "domain": ".tiktok.com",
-            "path":   "/",
-        }],
-        headless=True,
-    )
-
-    if results and isinstance(results, list):
-        return f"https://www.tiktok.com/@adorastudios/video/uploaded"
-
-    raise RuntimeError(f"TikTok upload returned unexpected result: {results}")
+    auth = AuthBackend(cookies=[{
+        "name":   "sessionid",
+        "value":  TIKTOK_SESSION_ID,
+        "domain": ".tiktok.com",
+        "path":   "/",
+    }])
 
     # tiktok-uploader returns list of results
     results = tt_upload(
@@ -628,12 +635,23 @@ def main() -> None:
 
         video_path = resolve_video(tid, video_path_db)
         if not video_path:
-            logger.warning("  id=%d — video file missing (db=%r), marking failed", tid, video_path_db)
+            # Video file is missing — this happens when a topic was stuck at 'meta'
+            # from a previous pipeline run (ephemeral GitHub Actions workspace).
+            # Reset to 'scripted' so videng regenerates the video next run.
+            # Never mark 'failed' for a missing file — that's recoverable.
+            logger.warning(
+                "  id=%d — video file missing (was likely generated in a previous run). "
+                "Resetting to 'scripted' for regeneration next run.", tid
+            )
             with conn.cursor() as cur:
-                cur.execute(
-                    "UPDATE topics SET status='failed', fail_reason=%s, updated_at=NOW() WHERE id=%s",
-                    ("video file missing", tid)
-                )
+                cur.execute("""
+                    UPDATE topics
+                       SET status      = 'scripted',
+                           fail_reason = 'video file missing — will regenerate',
+                           retry_count = 0,
+                           updated_at  = NOW()
+                     WHERE id = %s
+                """, (tid,))
             continue
 
         # ── Retry cap ──
@@ -699,32 +717,27 @@ def main() -> None:
                 logger.error("  ❌ YouTube error: %s", e)
                 log_error_db(conn, tid, f"YouTube error: {e}")
 
-        # ── TikTok ── (non-blocking: failure does NOT block YouTube or topic completion)
-        tt_ok_this_run = False
+        # ── TikTok ──
         if UPLOAD_TIKTOK and not tt_done:
             try:
                 tt_url = upload_tiktok(video_path, title)
                 record_upload(conn, tid, str(video_path), tt_url, "tt", scheduled_at, file_hash=file_hash)
                 logger.info("  ✅ TikTok → %s", tt_url)
-                tt_ok_this_run = True
+                if not (UPLOAD_YOUTUBE and not yt_done):
+                    uploaded += 1
             except Exception as e:
-                logger.error("  ❌ TikTok error (non-fatal): %s", e)
-                if "Session invalid" in str(e) or "sessionid" in str(e).lower() or "login" in str(e).lower():
-                    logger.error("  ⚠️  TikTok session cookie expired — update TIKTOK_SESSION_ID secret!")
-                log_error_db(conn, tid, f"TikTok error (non-fatal): {e}")
+                logger.error("  ❌ TikTok error: %s", e)
+                log_error_db(conn, tid, f"TikTok error: {e}")
 
-        # ── Determine completion ──
-        # YouTube success alone is sufficient to mark a topic uploaded.
-        # TikTok is best-effort; a stale session should never block the pipeline.
+        # Mark topic uploaded only if both requested platforms succeeded
         yt_ok = (not UPLOAD_YOUTUBE) or already_uploaded_platform(conn, tid, "yt")
+        tt_ok = (not UPLOAD_TIKTOK)  or already_uploaded_platform(conn, tid, "tt")
 
-        if yt_ok:
+        if yt_ok and tt_ok:
             mark_topic_uploaded(conn, tid)
-            uploaded += 1
-            tt_status = "✅" if (tt_ok_this_run or already_uploaded_platform(conn, tid, "tt")) else "⚠️ skipped"
-            logger.info("  Topic %d → status=uploaded | YT=✅ | TT=%s", tid, tt_status)
+            logger.info("  Topic %d → status=uploaded", tid)
         else:
-            logger.warning("  Topic %d — YouTube upload failed, will retry next run", tid)
+            logger.warning("  Topic %d — partial upload (will retry next run)", tid)
 
         # Small delay between uploads — avoids rate limits
         if i < len(rows) - 1:
