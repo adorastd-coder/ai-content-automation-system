@@ -29,10 +29,11 @@ jobs:
           python-version: '3.11'
           cache: 'pip'
 
-            - name: Install dependencies
+      - name: Install dependencies
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y ffmpeg fonts-dejavu-core
+
           pip install \
             psycopg2-binary \
             pillow \
@@ -41,12 +42,12 @@ jobs:
             google-api-python-client \
             google-auth-oauthlib \
             google-auth-httplib2 \
-            tiktok-uploader
+            tiktok-uploader \
+            playwright
+
           playwright install chromium --with-deps
+
       - name: Reset stale topics
-        # Topics stuck at 'meta' or 'video' from previous failed runs have no video
-        # files on this fresh workspace. Reset them to 'scripted' so videng
-        # regenerates their videos in this run. Script text is preserved in DB.
         run: |
           python - <<'PYEOF'
           import os, psycopg2
