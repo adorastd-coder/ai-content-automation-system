@@ -729,16 +729,23 @@ def main() -> None:
                 logger.error("  ❌ TikTok error: %s", e)
                 log_error_db(conn, tid, f"TikTok error: {e}")
 
-        # Mark topic uploaded only if both requested platforms succeeded
+        # ── Mark topic uploaded based on enabled platforms only ──
+        # Each platform is independent. A disabled platform is always "ok".
         yt_ok = (not UPLOAD_YOUTUBE) or already_uploaded_platform(conn, tid, "yt")
         tt_ok = (not UPLOAD_TIKTOK)  or already_uploaded_platform(conn, tid, "tt")
 
         if yt_ok and tt_ok:
             mark_topic_uploaded(conn, tid)
-            logger.info("  Topic %d → status=uploaded", tid)
+            logger.info("  Topic %d → status=uploaded ✅", tid)
+        elif yt_ok and not tt_ok:
+            # YouTube done but TikTok failed — still mark uploaded so
+            # YouTube videos go public on schedule. TikTok can be retried
+            # manually later. Never block YouTube because of TikTok.
+            mark_topic_uploaded(conn, tid)
+            logger.warning("  Topic %d → marked uploaded (YouTube ok, TikTok skipped)", tid)
         else:
-            logger.warning("  Topic %d — partial upload (will retry next run)", tid)
-
+            logger.warning("  Topic %d — YouTube failed, will retry next run", tid)
+          
         # Small delay between uploads — avoids rate limits
         if i < len(rows) - 1:
             time.sleep(random.uniform(3, 7))
