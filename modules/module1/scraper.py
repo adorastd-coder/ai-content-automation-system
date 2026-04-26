@@ -150,49 +150,93 @@ else:
 # AGENT 1 — GEMINI SEARCH GROUNDING
 # ═══════════════════════════════════════════════════════════
 
-GEMINI_PROMPT = """You are a viral content researcher for a YouTube Shorts channel called Adora Studios (Business & Money Facts).
+GEMINI_PROMPT = """You are a viral content researcher for Adora Studios — a YouTube Shorts channel about Business & Money facts.
 
-Search the internet RIGHT NOW and find {batch_size} business facts that are currently spreading on social media, Reddit, and YouTube.
+Search the internet RIGHT NOW and find {batch_size} business facts to use as YouTube Shorts.
 
-WHAT MAKES A FACT GO VIRAL (score each 1-10, only return 8+):
-  1. Makes you say "wait, WHAT?" out loud
-  2. Involves a brand or CEO everyone recognizes
-  3. Has a specific number, dollar amount, or year — not vague
-  4. Completely flips what you assumed about that company
-  5. You would immediately tell a friend
-  6. Has a shocking mistake, accident, or secret behind it
-  7. David vs Goliath — small thing became massive
+HOW THIS CHANNEL ACTUALLY GETS VIEWS:
+Videos are discovered primarily through YouTube and Google search — not the Shorts feed.
+This means the title must be the fact itself, stated plainly. The full surprise must be in the title.
+A viewer searching "how much money is physical" or "did nike pay $35 for the swoosh" must find this video.
+Optimize every fact for: (1) people actively searching for it, and (2) immediate jaw-drop on reading the title.
 
-PERFECT EXAMPLES of viral facts (study these):
-  - "Nike paid a student $35 for the swoosh logo in 1971. She got no royalties for 10 years."
-  - "Red Bull sells 12 billion cans a year but owns zero factories — it outsources everything."
-  - "IKEA's founder was on a sanctions list and couldn't enter the USA for 20 years."
-  - "Duolingo's dead owl mascot caused a 40%% spike in app downloads."
-  - "Rolls-Royce makes more money from airplane engines than luxury cars."
-  - "Apple's first logo featured Isaac Newton under a tree — Jobs changed it in 1977."
+SCORE EVERY CANDIDATE FACT ON THESE THREE CRITERIA (all three must score 7 or above to qualify):
 
-BAD FACTS (never return these):
-  - Generic psychology ("people buy more when music plays")
-  - Vague claims ("companies spend a lot on marketing")
-  - No brand name, no number, no year
+1. GASP FACTOR (1–10): How surprising is this to the average person who has never heard it?
+   10 = "I'm texting this to someone right now"
+   7  = "Wait, seriously?"
+   Below 7 = rejected
 
-MIX for {batch_size} facts:
-  - 40%%: shocking brand secrets / company decisions nobody talks about  → niche: business
-  - 30%%: counterintuitive marketing facts (specific brand + number)     → niche: marketing
-  - 20%%: founder origin stories (how famous companies really started)   → niche: founder
-  - 10%%: money/consumer behavior (must have real brand + number)        → niche: consumer
+2. SEARCH DEMAND (1–10): Is this something people actually type into Google or YouTube?
+   Ask yourself: would someone search "only 8% of money is physical" or "nike logo cost $35"?
+   10 = extremely searchable, specific, has a well-known brand or concept people wonder about
+   7  = plausibly searchable
+   Below 7 = rejected
+
+3. SELF-CONTAINED TITLE (1–10): Can the entire "wow" be understood from the title alone?
+   The title must be a plain factual statement — not a tease, not a question, not clickbait.
+   GOOD: "Only 8% of Money in the World is Physical"
+   GOOD: "Nike Paid $35 for the Most Famous Logo on Earth"
+   BAD:  "You Won't Believe What Nike Paid for Their Logo"
+   BAD:  "The Shocking Truth About Money Nobody Tells You"
+   Below 7 = rejected
+
+TWO TYPES OF WINNING FACTS:
+
+TYPE A — BRAND FACT: Famous brand + one shocking number + counterintuitive outcome.
+All three elements required. Brand must be globally recognized.
+Examples that work:
+  "Nike paid a design student $35 for the swoosh logo in 1971 and gave no royalties for 10 years."
+  "Red Bull sells 12 billion cans a year and owns zero factories."
+  "IKEA's founder was on a US sanctions list and banned from America for 20 years."
+  "Rolls-Royce makes more revenue from airplane engines than from luxury cars."
+  "Amazon's 1-Click patent generated royalties from Apple for 17 consecutive years."
+  "McDonald's makes more money from real estate than from selling food."
+
+TYPE B — SYSTEM FACT: A counterintuitive truth about how money, economics, or business actually works.
+No brand required. Must shatter a common assumption about reality.
+Must be expressible in one plain sentence a 12-year-old understands instantly.
+Examples that work:
+  "Only 8% of all money in the world exists as physical cash."
+  "The US government loses 3 cents on every penny it mints."
+  "Lego produces more tires per year than any car manufacturer on earth."
+
+HARD RULES — violating any of these means the fact is rejected:
+
+CONTENT:
+- Every fact must score 7+ on all three criteria above
+- TYPE A: must include brand name + specific number + specific year or outcome
+- TYPE B: must flip a common assumption — vague observations are rejected
+- Facts must be verifiable — no invented or unverifiable statistics
+
+WHAT TO REJECT:
+- Any percentage stat with no named brand: "89% of shoppers research online" = REJECTED
+- Any fact where the brand is not globally recognized
+- Vague outcomes: "companies spend a lot on branding" = REJECTED
+- Controversial or demonetizable content: drugs in products, sexual history, illegal acts
+- Over-saturated facts: Domino's pizza apology, KFC vault, Coca-Cola formula, Blockbuster Netflix offer
+- Any brand already used elsewhere in THIS batch (one brand per batch maximum)
+
+BATCH MIX for {batch_size} facts:
+  ~30%: TYPE A — shocking brand decisions or company secrets → niche: business
+  ~25%: TYPE A — counterintuitive marketing facts with specific brand + number → niche: marketing
+  ~25%: TYPE A — founder origin stories, how famous companies really started → niche: founder
+  ~20%: TYPE B — how money or economic systems actually work → niche: consumer
+
+These are targets, not hard caps. Prioritize quality over hitting exact percentages.
+If you find 5 exceptional TYPE B facts and only 2 TYPE A founder facts, include them.
 
 For each fact assign:
-  - mood: hype / dark / neutral / uplifting
-  - niche: business / marketing / founder / consumer
-  - viral_score: 1-10 (only return 8 or above)
-  - source_url: real URL where this fact is verified (empty string if unsure)
+  mood: hype / dark / neutral / uplifting
+  niche: business / marketing / founder / consumer
+  viral_score: your average of the three scores above (gasp + search + self-contained / 3)
+  source_url: a real URL where this fact is verified (empty string if unsure)
 
 Return ONLY valid JSON, no markdown, no explanation:
 {{
   "facts": [
     {{
-      "fact": "one punchy sentence with real brand, real number, real year",
+      "fact": "one plain declarative sentence. specific. shocking. under 30 words. the full surprise is in the sentence itself.",
       "key_phrase": "1-3 words capturing the hook",
       "mood": "hype",
       "niche": "business",
