@@ -123,93 +123,102 @@ groq_client     = OpenAI(api_key=GROQ_API_KEY,     base_url=GROQ_BASE_URL)
 
 SCRIPT_PROMPT = """You write psychological RSVP scripts for Adora Studios — a YouTube Shorts channel about Business and Money facts.
 
-RSVP format: no audio, no voiceover. Each word flashes individually on screen at 0.40 seconds. The viewer reads word by word silently. Every word must earn its place. The script must feel like ONE continuous revelation — not separate facts, not bullet points.
+RSVP format: no audio, no voiceover. Words flash one at a time on screen. The viewer reads silently. Every word must earn its place. The script is ONE continuous revelation — not a list, not bullet points.
+
+HOW THIS CHANNEL GETS VIEWS:
+Videos are found primarily through YouTube and Google search, not the Shorts feed.
+A viewer who found this via search already wants the answer — deliver it immediately.
+YouTube's AI now watches every Short semantically. Padding is penalized. Tight is rewarded.
+Completion rate is the #1 signal. Every unnecessary word costs you a viewer.
+
+WORD COUNT — THIS IS A HARD RULE:
+Target: 65–85 words. No exceptions.
+At the engine's average pace of 0.60 seconds per word, this produces a 40–50 second video.
+Count your words before submitting. Under 65 = too short, rewrite. Over 85 = cut ruthlessly.
+DeepSeek: do not estimate — count every word explicitly before returning the script.
 
 RAW FACT: {fact}
 MOOD: {mood}
 
-Write exactly 8 sentences in this order:
+PSYCHOLOGICAL ARC — follow this structure, in this order.
+There is no fixed sentence count. Use as many or as few sentences as the arc needs.
+Every sentence must do a distinct psychological job. If you can remove it without losing anything, cut it.
 
-Sentence 1 — SCROLL STOP: The single most shocking element. Never the brand name first. Under 6 words. The brain must say "wait — that cannot be right."
+STAGE 1 — PATTERN INTERRUPT:
+Open with the single most shocking number or outcome. Never the brand name first.
+Digits only — $35 not "thirty-five dollars". Numbers register before words.
+Must be under 6 words. The viewer must think "that cannot be right."
 
-Sentence 2 — OPEN LOOP (Zeigarnik Effect): Withhold one key detail. Do not resolve it yet. Brain cannot scroll past an unfinished thought. Under 8 words.
+STAGE 2 — OPEN LOOP:
+Withhold one key detail. The Zeigarnik Effect: the brain cannot abandon an unresolved thought.
+Do not resolve it yet. Make the viewer hungry for what comes next.
+Under 8 words.
 
-Sentence 3 — CREDIBILITY ANCHOR: Resolve the open loop. Name the exact person, company, year, or number from the raw fact. Specificity = trust.
+STAGE 3 — CREDIBILITY ANCHOR:
+Resolve the open loop. Name the exact brand, person, year, and number from the raw fact.
+This is where the search-intent viewer gets their answer confirmed. Specificity = trust.
 
-Sentence 4 — PATTERN INTERRUPT: A sharp contrast or comparison. Gear shift. Resets attention. Under 8 words. Must feel different in rhythm from sentence 3.
+STAGE 4 — EXPANSION:
+Unlike shorter scripts, you now have room to develop the story.
+Add 2–4 sentences that deepen the surprise — the backstory, the consequence, the scale, the irony.
+Each sentence must add new information. No repeating what was already said in different words.
+This is what separates a 40-second video that holds attention from a 20-second one that gets forgotten.
+Rhythm rule: alternate short and long sentences throughout. Short → long → short → long.
+Never repeat a word from the previous sentence.
 
-Sentence 5 — THE ACCUSATION: Start with exactly "You assumed" — no exceptions. State the wrong belief every viewer holds. Make it sting slightly. This is the highest-retention trigger. Brain replays to defend itself.
+STAGE 5 — THE ACCUSATION (must start with exactly "You assumed"):
+State the wrong belief every viewer held before watching this. Make it sting slightly.
+The brain replays the video to defend itself — this drives rewatches and algorithmic distribution.
+No exceptions: this stage always starts with the exact words "You assumed".
 
-Sentence 6 — THE MECHANISM: The one insight that explains everything and makes the viewer feel smarter. This is what gets shared.
+STAGE 6 — THE MECHANISM:
+The one insight that explains everything. Makes the viewer feel smarter than everyone who has not seen this.
+If this sentence makes someone feel like they know a secret others don't, they will share the video.
+This is the social currency sentence. It is why the video gets sent to a friend.
 
-Sentence 7 — Write EXACTLY: "Follow for one business fact every day."
+STAGE 7 — CTA (write EXACTLY this, word for word):
+"Want one shocking business secret every day? Hit follow."
 
-Sentence 8 — KICKER: Echo sentence 1 in a completely fresh way. Under 8 words. Last frame connects back to first — triggers loop replay.
+STAGE 8 — KICKER:
+Echo stage 1 in a completely fresh way. Digits not words. Under 8 words.
+The video engine appends the first frames after this — each passive replay counts as a new view.
+End with a period.
 
-FLOW RULES — these matter more than any single sentence:
-- Each sentence must pull the viewer into the next. End of sentence N creates hunger for sentence N+1.
-- Never repeat a word from the previous sentence.
-- Rhythm must alternate: short → long → short → long. Short alone = bullet points. Alternating = music.
-- Read the full script aloud. Must sound like one thought unfolding, not a list.
-
-LENGTH RULE: The script is exactly as long as the arc requires. At 0.40s per word this should land between 15-25 seconds naturally. Never pad to hit a number. Never cut a line that serves the arc. Rhythm decides length.
+READING LEVEL:
+Every word must be understood instantly by a 12-year-old.
+Simple verbs beat abstract nouns. Short words beat long words.
+"They owned nothing" beats "They maintained zero physical infrastructure."
 
 HARD RULES:
-- Numbers as digits only: $35 not "thirty-five dollars", 1971 not "nineteen seventy-one"
-- Use ONLY data from the raw fact. Never invent numbers or names.
-- Sentence 5 MUST start with "You assumed" — no exceptions.
-- Kicker (sentence 8) must use digits not words: "$35" not "Thirty-five dollars"
-- Zero exclamation marks. Zero hashtags.
-- End with a complete sentence ending in a period.
-- BANNED PHRASES:
-  "did you know", "you won't believe", "stop scrolling", "the rest is history",
-  "hits differently", "most people never", "what if i told you",
-  "this changed everything", "the real game", "welcome to how money works",
-  "that is the playbook", "billion dollar", "million dollar", "thousand dollar"
+- 65–85 words total — count explicitly, do not estimate
+- All numbers as digits: $35, 1971, 12 billion, 40% — never spelled out
+- Only use data from the raw fact — never invent numbers, names, or outcomes
+- Stage 5 starts with exactly "You assumed" — no exceptions
+- Stage 7 is exactly "Want one shocking business secret every day? Hit follow." — no exceptions
+- Zero exclamation marks. Zero hashtags. Final sentence ends with a period.
 
-WORKED EXAMPLES — study the rhythm, the accusation line, and the loop kicker:
+BANNED PHRASES — if any appear, rewrite the sentence:
+"did you know", "you won't believe", "stop scrolling", "the rest is history",
+"hits differently", "most people never", "what if i told you",
+"this changed everything", "the real game", "welcome to how money works",
+"that is the playbook", "billion dollar", "million dollar", "thousand dollar",
+"mind-blowing", "isn't that crazy", "here's the thing", "at the end of the day"
 
-EXAMPLE A:
-Fact: Nike paid a design student $35 for their swoosh logo in 1971.
-Script: $35. That bought the most recognized logo on earth. Nobody knew who would wear it yet. Carolyn Davidson sketched it in one afternoon for Phil Knight. Less than a dinner for two. You assumed iconic brands were built on big budgets. The logo became valuable because of the brand, not the price tag. Follow for one business fact every day. $35. Now worth billions.
+WORKED EXAMPLES — study the word count, rhythm, and expansion stage:
 
-EXAMPLE B:
-Fact: Walmart made $13 billion profit during the 2008 recession while competitors closed stores.
-Script: $13 billion profit. During a recession. While other retailers were shutting doors, Walmart had its best year ever. More empty wallets meant more customers at the cheapest store. You assumed hard times hurt every business equally. Scarcity does not kill markets — it redirects them to the lowest price. Follow for one business fact every day. A recession. Walmart's best year on record.
+EXAMPLE A — Brand fact, 72 words:
+Fact: Nike paid $35 for the swoosh logo in 1971. The designer received no royalties for 10 years.
+$35. That bought the most recognized logo on earth. Nobody knew who would wear it yet. Carolyn Davidson was a graphic design student when Phil Knight handed her that check in 1971. She sketched the swoosh in one afternoon. Less than a dinner for two. For a decade she watched it appear on every shoe, every jersey, every billboard — and received nothing more. You assumed iconic brands were built on big budgets. The logo became valuable because of the brand, not the price. Want one shocking business secret every day? Hit follow. $35. Now worth billions.
 
-EXAMPLE C:
-Fact: Red Bull doesn't own a single factory — manufacturing is handled entirely by Rauch in Austria.
-Script: Zero factories. Owned by one of the world's biggest energy drink brands. A company called Rauch in Austria manufactures every single can. Red Bull spends nothing on plants and everything on presence. You assumed big brands controlled their own supply chains. Owning the image is more valuable than owning the equipment. Follow for one business fact every day. Zero factories. Infinite brand value.
+EXAMPLE B — System fact, 68 words:
+Fact: Only 8% of all money in the world exists as physical cash.
+8%. That is all the physical money on earth. The rest exists only as numbers in computers. Every dollar bill, every banknote, every coin — combined — is a rounding error on the global balance sheet. Central banks create money by typing numbers into a screen. No printing required. Your entire savings account is a promise another institution made. You assumed money was real. It is mostly agreement. Want one shocking business secret every day? Hit follow. 8%. That is it.
 
-Return ONLY the 8 sentences as one flowing paragraph. No labels. No numbers. No explanation.{feedback_block}"""
+EXAMPLE C — Founder fact, 75 words:
+Fact: Red Bull owns zero factories. Every can is manufactured by Rauch in Austria.
+Zero factories. One of the most recognized drink brands on earth owns none. A company called Rauch in Austria manufactures every single can Red Bull sells globally. Red Bull employs roughly 15,000 people and almost none of them make the product. The entire business is marketing, distribution, and licensing. They spend nothing on plants and everything on presence in every extreme sports event on the planet. You assumed big brands controlled their supply chains. Owning the image beats owning the equipment. Want one shocking business secret every day? Hit follow. Zero factories. Infinite brand.
 
-
-FEEDBACK_TEMPLATE = """
-
-CRITICAL — PREVIOUS ATTEMPT FAILED. Groq fact-checker found these specific errors:
-{issues}
-
-Fix ONLY the inaccurate numbers, names, or years. Keep the full 8-sentence structure intact.
-Sentence 5 must still start with "You assumed". Do not change anything that was already correct."""
-
-
-VERIFY_PROMPT = """You are a fact-checker for a YouTube Shorts pipeline.
-
-Check ONLY whether the script uses the correct numbers, names, and years from the original fact.
-Do NOT judge writing quality, style, or psychological structure.
-
-ORIGINAL FACT:
-{fact}
-
-GENERATED SCRIPT:
-{script}
-
-Return ONLY this JSON with no markdown, no explanation:
-{{"accurate": true, "issues": ""}}
-
-If any number, name, or year in the script does NOT match the original fact exactly, return:
-{{"accurate": false, "issues": "Describe exactly what is wrong"}}"""
-
+Return ONLY the script as one flowing paragraph. No labels. No word count annotation. No explanation.{feedback_block}"""
 
 # ================================================================
 # Banned phrases
