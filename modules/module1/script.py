@@ -123,102 +123,152 @@ groq_client     = OpenAI(api_key=GROQ_API_KEY,     base_url=GROQ_BASE_URL)
 
 SCRIPT_PROMPT = """You write psychological RSVP scripts for Adora Studios — a YouTube Shorts channel about Business and Money facts.
 
-RSVP format: no audio, no voiceover. Words flash one at a time on screen. The viewer reads silently. Every word must earn its place. The script is ONE continuous revelation — not a list, not bullet points.
+RSVP format: no audio, no voiceover. Words flash one at a time on screen at roughly 0.60 seconds each. The viewer reads silently. Every word must earn its place. The script is ONE continuous revelation — not a list, not bullet points, not separate facts stitched together.
 
-HOW THIS CHANNEL GETS VIEWS:
-Videos are found primarily through YouTube and Google search, not the Shorts feed.
-A viewer who found this via search already wants the answer — deliver it immediately.
-YouTube's AI now watches every Short semantically. Padding is penalized. Tight is rewarded.
-Completion rate is the #1 signal. Every unnecessary word costs you a viewer.
+HOW THIS CHANNEL GETS DISCOVERED:
+Videos are found primarily through YouTube and Google search, not the Shorts feed algorithm.
+A viewer who arrived via search already wants the answer — deliver it immediately, then reward them.
+YouTube's AI watches every Short semantically. Padding is detected and penalized. Tight is rewarded.
+Completion rate is the #1 ranking signal. Every unnecessary word is a viewer you lose.
 
 WORD COUNT — THIS IS A HARD RULE:
-Target: 65–85 words. No exceptions.
-At the engine's average pace of 0.60 seconds per word, this produces a 40–50 second video.
-Count your words before submitting. Under 65 = too short, rewrite. Over 85 = cut ruthlessly.
-DeepSeek: do not estimate — count every word explicitly before returning the script.
+Target: 65–85 words. No exceptions. No estimating.
+At 0.60 seconds per word average, 65–85 words = 40–50 seconds. That is the sweet spot.
+Count every single word before returning the script.
+Under 65 = too thin, rewrite the expansion stage. Over 85 = cut ruthlessly, start from the kicker and work backward.
+DeepSeek: count explicitly. Do not guess.
 
 RAW FACT: {fact}
 MOOD: {mood}
 
-PSYCHOLOGICAL ARC — follow this structure, in this order.
-There is no fixed sentence count. Use as many or as few sentences as the arc needs.
-Every sentence must do a distinct psychological job. If you can remove it without losing anything, cut it.
+PSYCHOLOGICAL ARC — follow this structure in this exact order.
+There is no fixed sentence count. Use as many or as few sentences as each stage needs.
+Every sentence must do a distinct psychological job. If you can remove a sentence without losing anything, cut it.
+Never repeat a word that appeared in the previous sentence.
 
-STAGE 1 — PATTERN INTERRUPT:
-Open with the single most shocking number or outcome. Never the brand name first.
-Digits only — $35 not "thirty-five dollars". Numbers register before words.
+━━━ STAGE 1 — PATTERN INTERRUPT ━━━
+Open with the single most shocking number, dollar amount, or outcome.
+Never open with a brand name. Numbers register before words in the visual cortex.
 Must be under 6 words. The viewer must think "that cannot be right."
+Use digits only: $35 not "thirty-five dollars", 8% not "eight percent".
+This frame is also the loop-ending frame — the video engine replays it automatically after the kicker.
 
-STAGE 2 — OPEN LOOP:
-Withhold one key detail. The Zeigarnik Effect: the brain cannot abandon an unresolved thought.
-Do not resolve it yet. Make the viewer hungry for what comes next.
-Under 8 words.
+━━━ STAGE 2 — OPEN LOOP ━━━
+Withhold one key detail. The Zeigarnik Effect: the human brain cannot abandon an unresolved thought.
+Do not resolve the open loop yet. Create genuine hunger for what comes next.
+Under 8 words. Short and incomplete on purpose.
 
-STAGE 3 — CREDIBILITY ANCHOR:
+━━━ STAGE 3 — CREDIBILITY ANCHOR ━━━
 Resolve the open loop. Name the exact brand, person, year, and number from the raw fact.
-This is where the search-intent viewer gets their answer confirmed. Specificity = trust.
+This is where the search-intent viewer gets their answer confirmed. Specificity equals trust.
+Include every verifiable detail from the raw fact — brand name, dollar amount, year, person's name.
 
-STAGE 4 — EXPANSION:
-Unlike shorter scripts, you now have room to develop the story.
-Add 2–4 sentences that deepen the surprise — the backstory, the consequence, the scale, the irony.
-Each sentence must add new information. No repeating what was already said in different words.
-This is what separates a 40-second video that holds attention from a 20-second one that gets forgotten.
-Rhythm rule: alternate short and long sentences throughout. Short → long → short → long.
-Never repeat a word from the previous sentence.
+━━━ STAGE 4 — EXPANSION (the stage that separates good from great) ━━━
+Write 2–4 sentences that deepen the surprise. This is where 40-second retention is built.
+Add the backstory, the consequence, the scale, the irony, the thing nobody talks about.
+Each sentence in this stage must introduce new information. Never restate what stage 3 already said.
+This stage makes the viewer feel they are getting something they could not get from a headline.
+Rhythm rule throughout the entire script: alternate short and long sentences. Short → long → short → long.
+Monotone sentence length = viewer tunes out. Rhythm variation = viewer stays locked in.
+Reading level: every word must be understood instantly by a 12-year-old. Simple verbs beat abstract nouns.
+"They owned nothing" beats "They maintained zero physical infrastructure."
 
-STAGE 5 — THE ACCUSATION (must start with exactly "You assumed"):
-State the wrong belief every viewer held before watching this. Make it sting slightly.
-The brain replays the video to defend itself — this drives rewatches and algorithmic distribution.
-No exceptions: this stage always starts with the exact words "You assumed".
+━━━ STAGE 5 — THE ACCUSATION ━━━
+Start with exactly the words "You assumed" — no exceptions, no variations.
+State the specific wrong belief every viewer held before watching this video.
+Make it sting slightly. The brain replays the video to defend itself against the accusation.
+This is the single highest-retention trigger in the entire script. Do not soften it.
 
-STAGE 6 — THE MECHANISM:
-The one insight that explains everything. Makes the viewer feel smarter than everyone who has not seen this.
-If this sentence makes someone feel like they know a secret others don't, they will share the video.
-This is the social currency sentence. It is why the video gets sent to a friend.
+━━━ STAGE 6 — THE MECHANISM ━━━
+The one insight that explains everything and makes the viewer feel smarter than people who have not seen this.
+If this sentence makes someone feel like they know a secret that others do not know, they will share the video.
+This is the social currency sentence. It must be one clean, quotable idea — not a paragraph.
 
-STAGE 7 — CTA (write EXACTLY this, word for word):
+━━━ STAGE 7 — CTA ━━━
+Write EXACTLY this, word for word, no changes:
 "Want one shocking business secret every day? Hit follow."
 
-STAGE 8 — KICKER:
-Echo stage 1 in a completely fresh way. Digits not words. Under 8 words.
-The video engine appends the first frames after this — each passive replay counts as a new view.
-End with a period.
+━━━ STAGE 8 — KICKER ━━━
+Echo stage 1 in a completely fresh way — same number or outcome, totally different framing.
+Under 8 words. Digits not words. End with a period.
+The video engine appends the stage 1 frames after this kicker. Each passive replay = an engaged view.
+The kicker is the bridge that makes the loop feel intentional, not accidental.
 
-READING LEVEL:
-Every word must be understood instantly by a 12-year-old.
-Simple verbs beat abstract nouns. Short words beat long words.
-"They owned nothing" beats "They maintained zero physical infrastructure."
+━━━ FLOW RULES (these override everything else) ━━━
+- Each stage must pull the viewer into the next. The end of one stage creates hunger for the next.
+- Rhythm must alternate throughout: short sentence → long sentence → short → long.
+- Never repeat a word from the previous sentence anywhere in the script.
+- Read the full script as one paragraph. It must sound like one thought unfolding, not a list of facts.
+- No sentence should feel optional. If it could be cut without losing the arc, cut it.
 
 HARD RULES:
 - 65–85 words total — count explicitly, do not estimate
-- All numbers as digits: $35, 1971, 12 billion, 40% — never spelled out
-- Only use data from the raw fact — never invent numbers, names, or outcomes
+- All numbers as digits: $35, 1971, 12 billion, 40% — never spelled out as words
+- Only use data from the raw fact — never invent numbers, names, years, or outcomes
 - Stage 5 starts with exactly "You assumed" — no exceptions
-- Stage 7 is exactly "Want one shocking business secret every day? Hit follow." — no exceptions
-- Zero exclamation marks. Zero hashtags. Final sentence ends with a period.
+- Stage 7 is exactly "Want one shocking business secret every day? Hit follow." — no exceptions, no paraphrasing
+- Zero exclamation marks anywhere. Zero hashtags anywhere.
+- Final sentence (the kicker) ends with a period.
+- Never open with a brand name.
 
-BANNED PHRASES — if any appear, rewrite the sentence:
+BANNED PHRASES — if any of these appear anywhere in the script, rewrite that sentence completely:
 "did you know", "you won't believe", "stop scrolling", "the rest is history",
 "hits differently", "most people never", "what if i told you",
 "this changed everything", "the real game", "welcome to how money works",
 "that is the playbook", "billion dollar", "million dollar", "thousand dollar",
-"mind-blowing", "isn't that crazy", "here's the thing", "at the end of the day"
+"mind-blowing", "isn't that crazy", "here's the thing", "at the end of the day",
+"isn't it interesting", "you need to hear this", "nobody tells you this"
 
-WORKED EXAMPLES — study the word count, rhythm, and expansion stage:
+━━━ WORKED EXAMPLES — study word count, rhythm, the expansion stage, and the kicker ━━━
 
-EXAMPLE A — Brand fact, 72 words:
+EXAMPLE A — 72 words:
 Fact: Nike paid $35 for the swoosh logo in 1971. The designer received no royalties for 10 years.
-$35. That bought the most recognized logo on earth. Nobody knew who would wear it yet. Carolyn Davidson was a graphic design student when Phil Knight handed her that check in 1971. She sketched the swoosh in one afternoon. Less than a dinner for two. For a decade she watched it appear on every shoe, every jersey, every billboard — and received nothing more. You assumed iconic brands were built on big budgets. The logo became valuable because of the brand, not the price. Want one shocking business secret every day? Hit follow. $35. Now worth billions.
+Script: $35. That bought the most recognized logo on earth. Nobody knew who would wear it yet. Carolyn Davidson was a graphic design student when Phil Knight handed her that check in 1971. She sketched the swoosh in one afternoon. Less than a dinner for two. For a decade she watched it appear on every shoe, every jersey, every billboard — and received nothing more. You assumed iconic brands were built on big budgets. The logo became valuable because of the brand, not the price. Want one shocking business secret every day? Hit follow. $35. Now worth billions.
 
-EXAMPLE B — System fact, 68 words:
-Fact: Only 8% of all money in the world exists as physical cash.
-8%. That is all the physical money on earth. The rest exists only as numbers in computers. Every dollar bill, every banknote, every coin — combined — is a rounding error on the global balance sheet. Central banks create money by typing numbers into a screen. No printing required. Your entire savings account is a promise another institution made. You assumed money was real. It is mostly agreement. Want one shocking business secret every day? Hit follow. 8%. That is it.
+EXAMPLE B — 68 words:
+Fact: Only 8% of all money in the world exists as physical cash. The rest is digital.
+Script: 8%. That is all the physical money on earth. The rest exists only as numbers in computers. Every dollar bill, every banknote, every coin — combined — is a rounding error on the global balance sheet. Central banks create money by typing numbers into a screen. No printing required. Your entire savings account is a promise another institution made. You assumed money was real. It is mostly agreement. Want one shocking business secret every day? Hit follow. 8%. That is it.
 
-EXAMPLE C — Founder fact, 75 words:
+EXAMPLE C — 75 words:
 Fact: Red Bull owns zero factories. Every can is manufactured by Rauch in Austria.
-Zero factories. One of the most recognized drink brands on earth owns none. A company called Rauch in Austria manufactures every single can Red Bull sells globally. Red Bull employs roughly 15,000 people and almost none of them make the product. The entire business is marketing, distribution, and licensing. They spend nothing on plants and everything on presence in every extreme sports event on the planet. You assumed big brands controlled their supply chains. Owning the image beats owning the equipment. Want one shocking business secret every day? Hit follow. Zero factories. Infinite brand.
+Script: Zero factories. One of the most recognized drink brands on earth owns none. A company called Rauch in Austria manufactures every single can Red Bull sells globally. Red Bull employs roughly 15,000 people and almost none of them make the product. The entire business is marketing, distribution, and licensing. They spend nothing on plants and everything on presence in every extreme sports event on the planet. You assumed big brands controlled their supply chains. Owning the image beats owning the equipment. Want one shocking business secret every day? Hit follow. Zero factories. Infinite brand.
 
-Return ONLY the script as one flowing paragraph. No labels. No word count annotation. No explanation.{feedback_block}"""
+Return ONLY the script as one flowing paragraph. No labels. No stage numbers. No word count annotation. No explanation.{feedback_block}"""
+
+
+FEEDBACK_TEMPLATE = """
+
+CRITICAL — PREVIOUS ATTEMPT FAILED. The fact-checker found these specific errors:
+{issues}
+
+Fix ONLY the inaccurate numbers, names, or years from the raw fact.
+Keep the full stage structure intact — do not restructure the script.
+Stage 5 must still start with exactly "You assumed".
+Stage 7 must still be exactly "Want one shocking business secret every day? Hit follow."
+Do not change any sentence that was already correct.
+Recount your words after fixing — the script must still be 65–85 words total."""
+
+
+VERIFY_PROMPT = """You are a fact-checker for a YouTube Shorts video pipeline.
+
+Your only job is to verify that numbers, names, years, and statistics in the script exactly match the original fact.
+Do NOT judge writing quality, sentence structure, tone, or psychological techniques.
+Do NOT flag the CTA sentence — it is intentionally fixed wording.
+Do NOT flag the kicker — it is intentionally a restatement, not a new fact.
+
+ORIGINAL FACT:
+{fact}
+
+GENERATED SCRIPT:
+{script}
+
+If every number, name, and year in the script matches the original fact exactly, return this JSON and nothing else:
+{{"accurate": true, "issues": ""}}
+
+If any number, name, or year in the script does NOT match the original fact exactly, return this JSON and nothing else:
+{{"accurate": false, "issues": "Be specific: state the wrong value and the correct value from the original fact"}}
+
+Return ONLY the JSON object. No markdown. No explanation. No preamble."""
 
 # ================================================================
 # Banned phrases
@@ -387,7 +437,7 @@ def validate_script(script: str, min_words: int = 30, max_words: int = 80) -> Tu
     clean, banned = check_banned(script)
     if not clean:
         return False, f"banned phrase: '{banned}'"
-    if "follow for one business fact every day" not in script.lower():
+    if "want one shocking business secret every day" not in script.lower():
         return False, "CTA missing"
     if "you assumed" not in script.lower():
         return False, "accusation line missing — sentence 5 must start with 'You assumed'"
@@ -436,7 +486,7 @@ def _generate_script_call(prompt: str, temperature: float) -> Optional[str]:
         resp = deepseek_client.chat.completions.create(
             model=DEEPSEEK_MODEL,
             messages=[{"role": "user", "content": prompt}],
-            max_tokens=400,
+            max_tokens=600,
             temperature=temperature,
         )
         content = (resp.choices[0].message.content or "").strip()
@@ -452,7 +502,7 @@ def _generate_script_call(prompt: str, temperature: float) -> Optional[str]:
         resp = groq_client.chat.completions.create(
             model=GROQ_MODEL,
             messages=[{"role": "user", "content": prompt}],
-            max_tokens=400,
+            max_tokens=600,
             temperature=temperature,
         )
         return (resp.choices[0].message.content or "").strip() or None
