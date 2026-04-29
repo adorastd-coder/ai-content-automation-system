@@ -1,14 +1,12 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-uploader.py — YouTube + TikTok uploader for Adora Studios (Channel 2)
+uploader.py — YouTube uploader for Adora Studios (Channel 2)
 ======================================================================
 Pipeline: scraper → script → videng → meta → [uploader]
 
 Uploads each topic's video to:
   - YouTube  : via OAuth (google-api-python-client)
-  - TikTok   : via session cookie (tiktok-uploader) — ships now
-               via Content Posting API              — when approved
 
 1 video per topic. No "parts" / "stories" — Channel 2 is single shorts.
 
@@ -16,9 +14,8 @@ GitHub Secrets needed:
   DATABASE_URL
   YOUTUBE_CLIENT_SECRET      (base64-encoded client_secret.json)
   YOUTUBE_TOKEN_PICKLE       (base64-encoded token.pickle, pre-generated locally)
-  TIKTOK_SESSION_ID          (cookie value from tiktok.com, refresh monthly)
 
-Config: env/config.ini → [db] [youtube] [tiktok] [uploader]
+Config: env/config.ini → [db] [youtube] [uploader]
 """
 
 from __future__ import annotations
@@ -92,12 +89,10 @@ def _get(env_key: str, section: str, option: str, fallback: str = "") -> str:
     return os.getenv(env_key, "").strip() or _cfg(section, option, fallback)
 
 DATABASE_URL      = _get("DATABASE_URL",           "db",       "database_url")
-TIKTOK_SESSION_ID = _get("TIKTOK_SESSION_ID",      "tiktok",   "session_id")
 CATEGORY_ID       = _get("YOUTUBE_CATEGORY_ID",    "youtube",  "category_id") or "22"
 DAILY_LIMIT       = int(_get("DAILY_UPLOAD_LIMIT", "uploader", "daily_upload_limit", "3"))
 DRY_RUN           = bool(int(os.getenv("DRY_RUN", "0")))
 UPLOAD_YOUTUBE    = bool(int(_get("UPLOAD_YOUTUBE", "uploader", "upload_youtube", "1")))
-UPLOAD_TIKTOK     = bool(int(_get("UPLOAD_TIKTOK",  "uploader", "upload_tiktok",  "1")))
 FFPROBE_BIN       = _get("FFPROBE_BIN", "ffmpeg", "ffprobe_bin") or "ffprobe"
 
 # YouTube credentials — support both file path and base64 env var (GitHub Actions)
@@ -250,7 +245,7 @@ def already_uploaded_by_hash(conn, file_hash: str) -> bool:
 def record_upload(conn, topic_id: int, file_path: str, video_id: str,
                   platform: str, scheduled_at: Optional[dt.datetime],
                   file_hash: Optional[str] = None) -> None:
-    """Record upload. Uses platform column to store platform (yt/tt)."""
+    """Record upload. Uses platform column to store platform (yt)."""
     try:
         with conn.cursor() as cur:
             cur.execute("""
@@ -283,7 +278,7 @@ def fetch_meta_topics(conn, limit: int) -> list[dict]:
     with conn.cursor(cursor_factory=psycopg2.extras.DictCursor) as cur:
         cur.execute("""
             SELECT t.id, t.title, t.description, t.tags, t.hashtags,
-                   t.video_path, t.mood, t.fact,t.retry_count
+                   t.video_path, t.mood, t.fact, t.retry_count
               FROM topics t
              WHERE t.status = 'meta'
                AND t.video_path IS NOT NULL
@@ -386,141 +381,6 @@ def upload_youtube(youtube, file_path: Path, title: str, description: str,
 
 
 # ─────────────────────────────────────────────
-# TikTok — Session Cookie Method
-# ─────────────────────────────────────────────
-def upload_tiktok_cookie(file_path: Path, title: str) -> str:
-    """
-    Upload via tiktok-uploader (pip install tiktok-uploader).
-    Uses TIKTOK_SESSION_ID cookie — refresh monthly from browser.
-
-    Returns video URL string on success, raises on failure.
-
-    Setup:
-      pip install tiktok-uploader
-      Get sessionid: tiktok.com → DevTools → Application → Cookies → sessionid
-      Set as TIKTOK_SESSION_ID env var / GitHub secret.
-    """
-    if not TIKTOK_SESSION_ID:
-        raise RuntimeError("TIKTOK_SESSION_ID not set — skipping TikTok upload")
-
-    try:
-        from tiktok_uploader.upload import upload_video as tt_upload
-        from tiktok_uploader.auth import AuthBackend
-    except ImportError:
-        raise RuntimeError(
-            "tiktok-uploader not installed.\n"
-            "Run: pip install tiktok-uploader"
-        )
-
-    # Title max 150 chars, no hashtags in title field for TikTok
-    tt_title = re.sub(r"#\w+", "", title).strip()[:150]
-
-    auth = AuthBackend(cookies=[{
-        "name":   "sessionid",
-        "value":  TIKTOK_SESSION_ID,
-        "domain": ".tiktok.com",
-        "path":   "/",
-    }])
-
-    # tiktok-uploader returns list of results
-    results = tt_upload(
-        str(file_path),
-        description=tt_title,
-        auth=auth,
-        headless=True,   # required for GitHub Actions
-    )
-
-    if results and results[0].get("id"):
-        return f"https://www.tiktok.com/video/{results[0]['id']}"
-
-    raise RuntimeError(f"TikTok upload returned unexpected result: {results}")
-
-
-# ─────────────────────────────────────────────
-# TikTok — Official Content Posting API (stub)
-# ─────────────────────────────────────────────
-def upload_tiktok_api(file_path: Path, title: str) -> str:
-    """
-    Stub for TikTok Content Posting API.
-    Fill in once your app is approved at developers.tiktok.com.
-
-    Required env vars when approved:
-      TIKTOK_ACCESS_TOKEN   — OAuth2 access token
-      TIKTOK_OPEN_ID        — creator's open_id
-
-    Docs: https://developers.tiktok.com/doc/content-posting-api-get-started
-    """
-    access_token = os.getenv("TIKTOK_ACCESS_TOKEN", "").strip()
-    open_id      = os.getenv("TIKTOK_OPEN_ID", "").strip()
-
-    if not access_token or not open_id:
-        raise RuntimeError("TIKTOK_ACCESS_TOKEN or TIKTOK_OPEN_ID not set")
-
-    import urllib.request
-    import urllib.parse
-
-    # Step 1: Init upload
-    init_url  = "https://open.tiktokapis.com/v2/post/publish/inbox/video/init/"
-    init_body = json.dumps({
-        "post_info": {
-            "title":           title[:150],
-            "privacy_level":   "PUBLIC_TO_EVERYONE",
-            "disable_comment": False,
-        },
-        "source_info": {
-            "source":     "FILE_UPLOAD",
-            "video_size": file_path.stat().st_size,
-        }
-    }).encode()
-
-    req  = urllib.request.Request(init_url, data=init_body, method="POST")
-    req.add_header("Authorization", f"Bearer {access_token}")
-    req.add_header("Content-Type",  "application/json; charset=utf-8")
-
-    with urllib.request.urlopen(req, timeout=30) as r:
-        init_resp = json.loads(r.read())
-
-    upload_url = init_resp["data"]["upload_url"]
-    video_id   = init_resp["data"]["publish_id"]
-
-    # Step 2: Upload file chunks
-    chunk_size = 10 * 1024 * 1024  # 10MB
-    file_size  = file_path.stat().st_size
-    offset     = 0
-
-    with open(file_path, "rb") as f:
-        while offset < file_size:
-            chunk = f.read(chunk_size)
-            end   = offset + len(chunk) - 1
-            req2  = urllib.request.Request(upload_url, data=chunk, method="PUT")
-            req2.add_header("Content-Range",  f"bytes {offset}-{end}/{file_size}")
-            req2.add_header("Content-Length", str(len(chunk)))
-            req2.add_header("Content-Type",   "video/mp4")
-            with urllib.request.urlopen(req2, timeout=120):
-                pass
-            offset += len(chunk)
-
-    logger.info("  TikTok API upload complete — publish_id=%s", video_id)
-    return f"https://www.tiktok.com/video/{video_id}"
-
-
-# ─────────────────────────────────────────────
-# TikTok dispatcher
-# ─────────────────────────────────────────────
-def upload_tiktok(file_path: Path, title: str) -> str:
-    """
-    Try official API first (if token set), fall back to cookie method.
-    This makes the transition seamless once API is approved.
-    """
-    if os.getenv("TIKTOK_ACCESS_TOKEN", "").strip():
-        logger.info("  TikTok: using Content Posting API")
-        return upload_tiktok_api(file_path, title)
-
-    logger.info("  TikTok: using session cookie method")
-    return upload_tiktok_cookie(file_path, title)
-
-
-# ─────────────────────────────────────────────
 # Video resolution
 # ─────────────────────────────────────────────
 # Module3 path: videng lives in modules/module3/ and writes there.
@@ -573,7 +433,6 @@ def main() -> None:
     logger.info("=" * 60)
     logger.info("Adora Studios — uploader.py")
     logger.info("  YouTube : %s", "ON" if UPLOAD_YOUTUBE else "OFF")
-    logger.info("  TikTok  : %s", "ON" if UPLOAD_TIKTOK  else "OFF")
     logger.info("  Limit   : %d/day", DAILY_LIMIT)
     logger.info("  Dry run : %s", DRY_RUN)
     logger.info("  Windows : morning %02d-%02dh | noon %02d-%02dh | night %02d-%02dh (PKT)",
@@ -602,9 +461,8 @@ def main() -> None:
             logger.info("YouTube OAuth OK")
         except Exception as e:
             logger.error("YouTube auth failed: %s", e)
-            if not UPLOAD_TIKTOK:
-                conn.close()
-                return
+            conn.close()
+            return
 
     uploaded = 0
 
@@ -654,6 +512,12 @@ def main() -> None:
                 """, (tid,))
             continue
 
+        # ── Reset retry_count now that video exists ──
+        with conn.cursor() as cur:
+            cur.execute(
+                "UPDATE topics SET retry_count=0 WHERE id=%s AND retry_count > 0", (tid,)
+            )
+
         # ── Retry cap ──
         if int(row.get("retry_count") or 0) >= 3:
             logger.warning("  id=%d — max retries (3) reached, marking as failed", tid)
@@ -678,10 +542,9 @@ def main() -> None:
                     title[:65])
 
         yt_done = already_uploaded_platform(conn, tid, "yt")
-        tt_done = already_uploaded_platform(conn, tid, "tt")
 
-        if yt_done and tt_done:
-            logger.info("  Already uploaded to both platforms — marking uploaded")
+        if yt_done:
+            logger.info("  Already uploaded to YouTube — marking uploaded")
             mark_topic_uploaded(conn, tid)
             continue
 
@@ -689,9 +552,7 @@ def main() -> None:
             logger.info("  [DRY RUN] Would upload: %s", video_path.name)
             logger.info("  [DRY RUN] Scheduled: %s PKT",
                         scheduled_at.astimezone(PKT).strftime("%Y-%m-%d %H:%M"))
-            logger.info("  [DRY RUN] YouTube: %s | TikTok: %s",
-                        "skip" if yt_done else "upload",
-                        "skip" if tt_done else "upload")
+            logger.info("  [DRY RUN] YouTube: %s", "skip" if yt_done else "upload")
             mark_topic_uploaded(conn, tid)
             uploaded += 1
             continue
@@ -717,35 +578,15 @@ def main() -> None:
                 logger.error("  ❌ YouTube error: %s", e)
                 log_error_db(conn, tid, f"YouTube error: {e}")
 
-        # ── TikTok ──
-        if UPLOAD_TIKTOK and not tt_done:
-            try:
-                tt_url = upload_tiktok(video_path, title)
-                record_upload(conn, tid, str(video_path), tt_url, "tt", scheduled_at, file_hash=file_hash)
-                logger.info("  ✅ TikTok → %s", tt_url)
-                if not (UPLOAD_YOUTUBE and not yt_done):
-                    uploaded += 1
-            except Exception as e:
-                logger.error("  ❌ TikTok error: %s", e)
-                log_error_db(conn, tid, f"TikTok error: {e}")
-
-        # ── Mark topic uploaded based on enabled platforms only ──
-        # Each platform is independent. A disabled platform is always "ok".
+        # ── Mark topic uploaded ──
         yt_ok = (not UPLOAD_YOUTUBE) or already_uploaded_platform(conn, tid, "yt")
-        tt_ok = (not UPLOAD_TIKTOK)  or already_uploaded_platform(conn, tid, "tt")
 
-        if yt_ok and tt_ok:
+        if yt_ok:
             mark_topic_uploaded(conn, tid)
             logger.info("  Topic %d → status=uploaded ✅", tid)
-        elif yt_ok and not tt_ok:
-            # YouTube done but TikTok failed — still mark uploaded so
-            # YouTube videos go public on schedule. TikTok can be retried
-            # manually later. Never block YouTube because of TikTok.
-            mark_topic_uploaded(conn, tid)
-            logger.warning("  Topic %d → marked uploaded (YouTube ok, TikTok skipped)", tid)
         else:
             logger.warning("  Topic %d — YouTube failed, will retry next run", tid)
-          
+
         # Small delay between uploads — avoids rate limits
         if i < len(rows) - 1:
             time.sleep(random.uniform(3, 7))
