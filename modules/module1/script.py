@@ -384,15 +384,18 @@ def parse_response(raw: str) -> Tuple[str, str]:
         script = script[1:-1].strip()
 
     # ----------------------------------------------------------
+        # ----------------------------------------------------------
+        # ----------------------------------------------------------
     # Auto-inject the mandatory CTA if DeepSeek dropped it
-    cta_line = "Follow for one business fact every day."
-    #if "follow for one business fact every day" not in script.lower():
+    cta_line = "Want one shocking business secret every day? Hit follow."
+    if "want one shocking business secret every day" not in script.lower():
         sentences = re.split(r'(?<=[.!?])\s+', script)
         if len(sentences) >= 8:
             script = " ".join(sentences[:7] + [cta_line] + sentences[7:])
         else:
             script = script.rstrip('.') + ". " + cta_line
         logger.info("  parse_response: auto‑injected CTA")
+    # ----------------------------------------------------------
     # ----------------------------------------------------------
 
     match = re.search(
@@ -429,7 +432,7 @@ def _parse_json_safe(text: str) -> Optional[dict]:
 # Validation
 # ================================================================
 
-def validate_script(script: str, min_words: int = 30, max_words: int = 80) -> Tuple[bool, str]:
+def validate_script(script: str, min_words: int = 30, max_words: int = 85) -> Tuple[bool, str]:
     if not script:
         return False, "empty script"
     words = script.split()
@@ -449,13 +452,13 @@ def validate_script(script: str, min_words: int = 30, max_words: int = 80) -> Tu
     clean, banned = check_banned(script)
     if not clean:
         return False, f"banned phrase: '{banned}'"
-    if "want one shocking business secret every day" not in script.lower():
+    # if "want one shocking business secret every day" not in script.lower():
        # return False, "CTA missing"
     if "you assumed" not in script.lower():
         return False, "accusation line missing — sentence 5 must start with 'You assumed'"
     return True, ""
 
-def trim_to_limit(script: str, max_words: int = 80) -> str:
+def trim_to_limit(script: str, max_words: int = 85) -> str:
     words = script.split()
     if len(words) <= max_words:
         return script
