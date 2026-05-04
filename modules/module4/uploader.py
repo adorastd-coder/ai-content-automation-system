@@ -1,19 +1,18 @@
-#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
 uploader.py — YouTube uploader for Adora Studios (Channel 2)
 ======================================================================
 Pipeline: scraper → script → videng → meta → [uploader]
 
-Uploads each topic's video to:
-  - YouTube  : via OAuth (google-api-python-client)
+Uploads each topic's video to YouTube only (no TikTok).
 
-1 video per topic. No "parts" / "stories" — Channel 2 is single shorts.
+Retry policy: NONE. If upload fails → status='failed'. Done.
+New facts are cheap to make. Broken uploads are not retried.
 
 GitHub Secrets needed:
   DATABASE_URL
-  YOUTUBE_CLIENT_SECRET      (base64-encoded client_secret.json)
-  YOUTUBE_TOKEN_PICKLE       (base64-encoded token.pickle, pre-generated locally)
+  YOUTUBE_CLIENT_SECRET_B64  (base64-encoded client_secret.json)
+  YOUTUBE_TOKEN_PICKLE_B64   (base64-encoded token.pickle, pre-generated locally)
 
 Config: env/config.ini → [db] [youtube] [uploader]
 """
@@ -21,7 +20,6 @@ Config: env/config.ini → [db] [youtube] [uploader]
 from __future__ import annotations
 
 import os
-import sys
 import json
 import base64
 import logging
@@ -30,7 +28,6 @@ import time
 import re
 import pickle
 import random
-import tempfile
 import configparser
 import subprocess
 from pathlib import Path
@@ -48,10 +45,10 @@ from google.auth.transport.requests import Request
 # ─────────────────────────────────────────────
 # Paths
 # ─────────────────────────────────────────────
-BASE_DIR  = Path(__file__).resolve().parent
-META_DIR  = BASE_DIR / "meta"
-FINAL_DIR = BASE_DIR / "final_videos"
-LOG_DIR   = BASE_DIR / "logs"
+BASE_DIR    = Path(__file__).resolve().parent
+META_DIR    = BASE_DIR / "meta"
+FINAL_DIR   = BASE_DIR / "final_videos"
+LOG_DIR     = BASE_DIR / "logs"
 CONFIG_PATH = BASE_DIR.parent.parent / "env" / "config.ini"
 LOG_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -88,16 +85,14 @@ def _cfg(section: str, option: str, fallback: str = "") -> str:
 def _get(env_key: str, section: str, option: str, fallback: str = "") -> str:
     return os.getenv(env_key, "").strip() or _cfg(section, option, fallback)
 
-DATABASE_URL      = _get("DATABASE_URL",           "db",       "database_url")
-CATEGORY_ID       = _get("YOUTUBE_CATEGORY_ID",    "youtube",  "category_id") or "22"
-DAILY_LIMIT       = int(_get("DAILY_UPLOAD_LIMIT", "uploader", "daily_upload_limit", "3"))
-DRY_RUN           = bool(int(os.getenv("DRY_RUN", "0")))
-UPLOAD_YOUTUBE    = bool(int(_get("UPLOAD_YOUTUBE", "uploader", "upload_youtube", "1")))
-FFPROBE_BIN       = _get("FFPROBE_BIN", "ffmpeg", "ffprobe_bin") or "ffprobe"
+DATABASE_URL   = _get("DATABASE_URL",           "db",       "database_url")
+CATEGORY_ID    = _get("YOUTUBE_CATEGORY_ID",    "youtube",  "category_id") or "22"
+DAILY_LIMIT    = int(_get("DAILY_UPLOAD_LIMIT", "uploader", "daily_upload_limit", "3"))
+DRY_RUN        = bool(int(os.getenv("DRY_RUN", "0")))
+UPLOAD_YOUTUBE = bool(int(_get("UPLOAD_YOUTUBE", "uploader", "upload_youtube", "1")))
 
-# YouTube credentials — support both file path and base64 env var (GitHub Actions)
-_YT_SECRET_B64  = os.getenv("YOUTUBE_CLIENT_SECRET_B64", "").strip()
-_YT_TOKEN_B64   = os.getenv("YOUTUBE_TOKEN_PICKLE_B64",  "").strip()
+_YT_SECRET_B64     = os.getenv("YOUTUBE_CLIENT_SECRET_B64", "").strip()
+_YT_TOKEN_B64      = os.getenv("YOUTUBE_TOKEN_PICKLE_B64",  "").strip()
 CLIENT_SECRET_FILE = Path(_get("YOUTUBE_CLIENT_SECRET", "youtube", "client_secret_file",
                                str(BASE_DIR / "config" / "client_secret.json")))
 TOKEN_PICKLE       = Path(_get("YOUTUBE_TOKEN_PICKLE",   "youtube", "token_pickle",
@@ -109,10 +104,9 @@ if not DATABASE_URL:
     raise RuntimeError("DATABASE_URL not set")
 
 # ─────────────────────────────────────────────
-# Decode base64 credentials if running on GitHub Actions
+# Decode base64 credentials (GitHub Actions)
 # ─────────────────────────────────────────────
 def _decode_b64_to_file(b64_str: str, dest: Path) -> None:
-    """Decode a base64 env var to a temp file. Used for GitHub Actions secrets."""
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_bytes(base64.b64decode(b64_str))
 
@@ -125,9 +119,7 @@ if _YT_TOKEN_B64 and not TOKEN_PICKLE.exists():
     logger.info("Decoded YOUTUBE_TOKEN_PICKLE_B64 → %s", TOKEN_PICKLE)
 
 # ─────────────────────────────────────────────
-# Scheduling — 3 fixed daily windows (PKT = UTC+5)
-# Videos are uploaded immediately but scheduled to publish
-# at different times: morning / noon / night
+# Scheduling — 3 daily windows (PKT = UTC+5)
 # ─────────────────────────────────────────────
 DAILY_WINDOWS = [
     (6,  9),   # morning  06:00–08:59 PKT
@@ -136,55 +128,29 @@ DAILY_WINDOWS = [
 ]
 
 def pick_schedule_time(slot_index: int) -> dt.datetime:
-    """
-    Assign video to a specific daily window by slot index.
-    slot_index 0 = morning, 1 = noon, 2 = night.
-    If that window has already passed today, schedules for tomorrow.
-    Returns UTC datetime.
-    """
     PKT     = dt.timezone(dt.timedelta(hours=5))
     now_pkt = dt.datetime.now(PKT)
 
     start_h, end_h = DAILY_WINDOWS[slot_index % len(DAILY_WINDOWS)]
-    rand_h   = random.randint(start_h, end_h - 1)
-    rand_m   = random.randint(0, 59)
+    rand_h  = random.randint(start_h, end_h - 1)
+    rand_m  = random.randint(0, 59)
 
-    slot_pkt = now_pkt.replace(
-        hour=rand_h, minute=rand_m, second=0, microsecond=0
-    )
+    slot_pkt = now_pkt.replace(hour=rand_h, minute=rand_m, second=0, microsecond=0)
 
-    # If window already passed (or less than 15 min away), push to tomorrow
     if slot_pkt <= now_pkt + dt.timedelta(minutes=15):
         slot_pkt += dt.timedelta(days=1)
 
     return slot_pkt.astimezone(dt.timezone.utc)
 
-
 # ─────────────────────────────────────────────
 # Helpers
 # ─────────────────────────────────────────────
-
 def compute_file_hash(path: Path) -> str:
     sha256 = hashlib.sha256()
     with open(path, "rb") as f:
         for chunk in iter(lambda: f.read(65536), b""):
             sha256.update(chunk)
     return sha256.hexdigest()
-
-
-def now_utc() -> dt.datetime:
-    return dt.datetime.now(dt.timezone.utc)
-
-def ffprobe_duration(path: Path) -> float:
-    try:
-        out = subprocess.check_output(
-            [FFPROBE_BIN, "-v", "error", "-show_entries", "format=duration",
-             "-of", "default=noprint_wrappers=1:nokey=1", str(path)],
-            stderr=subprocess.STDOUT, timeout=30
-        ).decode().strip()
-        return float(out or 0.0)
-    except Exception:
-        return 0.0
 
 def ensure_shorts_tag(title: str) -> str:
     if "#shorts" not in title.lower():
@@ -222,7 +188,6 @@ def classify_http_error(err: HttpError) -> str:
     except Exception:
         return "unknown"
 
-
 # ─────────────────────────────────────────────
 # DB
 # ─────────────────────────────────────────────
@@ -231,26 +196,31 @@ def connect_db() -> psycopg2.extensions.connection:
     conn.autocommit = True
     return conn
 
-def already_uploaded(conn, file_path: str) -> bool:
-    with conn.cursor() as cur:
-        cur.execute("SELECT 1 FROM uploads WHERE file_path = %s AND upload_ok = TRUE", (file_path,))
-        return cur.fetchone() is not None
-
 def already_uploaded_by_hash(conn, file_hash: str) -> bool:
     with conn.cursor() as cur:
-        cur.execute("SELECT 1 FROM uploads WHERE file_hash = %s AND upload_ok = TRUE LIMIT 1", (file_hash,))
+        cur.execute(
+            "SELECT 1 FROM uploads WHERE file_hash=%s AND upload_ok=TRUE LIMIT 1",
+            (file_hash,)
+        )
         return cur.fetchone() is not None
 
+def already_uploaded_platform(conn, topic_id: int, platform: str) -> bool:
+    with conn.cursor() as cur:
+        cur.execute(
+            "SELECT 1 FROM uploads WHERE topic_id=%s AND platform=%s AND upload_ok=TRUE",
+            (topic_id, platform)
+        )
+        return cur.fetchone() is not None
 
 def record_upload(conn, topic_id: int, file_path: str, video_id: str,
                   platform: str, scheduled_at: Optional[dt.datetime],
                   file_hash: Optional[str] = None) -> None:
-    """Record upload. Uses platform column to store platform (yt)."""
     try:
         with conn.cursor() as cur:
             cur.execute("""
-                INSERT INTO uploads (topic_id, file_path, video_id, platform,
-                                     scheduled_at, is_short, upload_ok, file_hash)
+                INSERT INTO uploads
+                    (topic_id, file_path, video_id, platform,
+                     scheduled_at, is_short, upload_ok, file_hash)
                 VALUES (%s, %s, %s, %s, %s, TRUE, TRUE, %s)
             """, (topic_id, file_path, video_id, platform, scheduled_at, file_hash))
     except Exception as e:
@@ -263,22 +233,28 @@ def mark_topic_uploaded(conn, topic_id: int) -> None:
             (topic_id,)
         )
 
+def mark_topic_failed(conn, topic_id: int, reason: str) -> None:
+    with conn.cursor() as cur:
+        cur.execute(
+            "UPDATE topics SET status='failed', fail_reason=%s, updated_at=NOW() WHERE id=%s",
+            (reason[:500], topic_id)
+        )
+
 def log_error_db(conn, topic_id: Optional[int], msg: str) -> None:
     try:
         with conn.cursor() as cur:
             cur.execute(
-                "INSERT INTO errors (topic_id, module, message) VALUES (%s, %s, %s)",
+                "INSERT INTO errors (topic_id, module, message) VALUES (%s,%s,%s)",
                 (topic_id, "uploader.py", msg[:2000])
             )
     except Exception:
         pass
 
 def fetch_meta_topics(conn, limit: int) -> list[dict]:
-    """Fetch topics ready to upload (status=meta, video exists)."""
     with conn.cursor(cursor_factory=psycopg2.extras.DictCursor) as cur:
         cur.execute("""
             SELECT t.id, t.title, t.description, t.tags, t.hashtags,
-                   t.video_path, t.mood, t.fact, t.retry_count
+                   t.video_path, t.mood, t.fact
               FROM topics t
              WHERE t.status = 'meta'
                AND t.video_path IS NOT NULL
@@ -288,15 +264,34 @@ def fetch_meta_topics(conn, limit: int) -> list[dict]:
         """, (limit,))
         return [dict(r) for r in cur.fetchall()]
 
-def already_uploaded_platform(conn, topic_id: int, platform: str) -> bool:
-    """Check if this topic was already uploaded to this specific platform."""
-    with conn.cursor() as cur:
-        cur.execute(
-            "SELECT 1 FROM uploads WHERE topic_id=%s AND platform=%s AND upload_ok=TRUE",
-            (topic_id, platform)
-        )
-        return cur.fetchone() is not None
+# ─────────────────────────────────────────────
+# Video resolution
+# ─────────────────────────────────────────────
+VIDENG_FINAL_DIR = BASE_DIR.parent / "module3" / "final_videos"
 
+def resolve_video(topic_id: int, video_path_db: str) -> Optional[Path]:
+    filename = f"{topic_id}.mp4"
+
+    if video_path_db:
+        p = Path(video_path_db)
+        if p.exists():
+            return p
+
+    p2 = FINAL_DIR / filename
+    if p2.exists():
+        return p2
+
+    p3 = VIDENG_FINAL_DIR / filename
+    if p3.exists():
+        return p3
+
+    repo_root = BASE_DIR.parent.parent
+    for candidate in repo_root.rglob(f"final_videos/{filename}"):
+        if candidate.exists():
+            logger.info("  resolve_video: found via rglob at %s", candidate)
+            return candidate
+
+    return None
 
 # ─────────────────────────────────────────────
 # YouTube
@@ -332,10 +327,6 @@ def youtube_service():
 
 def upload_youtube(youtube, file_path: Path, title: str, description: str,
                    tags: list[str], scheduled_at: dt.datetime) -> str:
-    """
-    Upload video immediately but schedule it to go public at scheduled_at.
-    YouTube requires privacyStatus='private' + publishAt for scheduled publishing.
-    """
     body = {
         "snippet": {
             "title":       title,
@@ -350,79 +341,17 @@ def upload_youtube(youtube, file_path: Path, title: str, description: str,
         },
     }
 
-    media    = MediaFileUpload(str(file_path), mimetype="video/mp4",
-                               chunksize=4 * 1024 * 1024, resumable=True)
-    last_err = None
+    media = MediaFileUpload(str(file_path), mimetype="video/mp4",
+                            chunksize=4 * 1024 * 1024, resumable=True)
 
-    for attempt in range(1, 4):
-        try:
-            resp = youtube.videos().insert(
-                part="snippet,status", body=body, media_body=media
-            ).execute()
-            vid = resp.get("id", "")
-            if not vid:
-                raise RuntimeError(f"Empty video ID returned: {resp}")
-            return vid
-        except HttpError as he:
-            reason = classify_http_error(he)
-            logger.warning("  YT API error attempt %d: %s", attempt, reason)
-            if any(r in reason for r in (
-                "uploadLimitExceeded", "dailyLimitExceeded", "forbidden",
-                "invalidTitle", "invalidDescription"
-            )):
-                raise
-            last_err = he
-            time.sleep(10 * attempt)
-        except Exception as e:
-            last_err = e
-            time.sleep(10 * attempt)
+    resp = youtube.videos().insert(
+        part="snippet,status", body=body, media_body=media
+    ).execute()
 
-    raise RuntimeError(f"YouTube upload failed after 3 attempts: {last_err}")
-
-
-# ─────────────────────────────────────────────
-# Video resolution
-# ─────────────────────────────────────────────
-# Module3 path: videng lives in modules/module3/ and writes there.
-# Uploader lives in modules/module4/ so FINAL_DIR points there.
-# We check both, plus the exact DB path.
-VIDENG_FINAL_DIR = BASE_DIR.parent / "module3" / "final_videos"
-
-def resolve_video(topic_id: int, video_path_db: str) -> Optional[Path]:
-    filename = f"{topic_id}.mp4"
-
-    # 1. Exact path stored in DB (works when paths haven't drifted)
-    if video_path_db:
-        p = Path(video_path_db)
-        if p.exists():
-            logger.debug("  resolve_video: found via DB path %s", p)
-            return p
-
-    # 2. Uploader's own final_videos/ (modules/module4/final_videos/)
-    p2 = FINAL_DIR / filename
-    if p2.exists():
-        logger.debug("  resolve_video: found via FINAL_DIR %s", p2)
-        return p2
-
-    # 3. Videng's output dir (modules/module3/final_videos/) — most common case
-    p3 = VIDENG_FINAL_DIR / filename
-    if p3.exists():
-        logger.debug("  resolve_video: found via VIDENG_FINAL_DIR %s", p3)
-        return p3
-
-    # 4. Walk up to repo root and scan all final_videos/ folders as last resort
-    repo_root = BASE_DIR.parent.parent
-    for candidate in repo_root.rglob(f"final_videos/{filename}"):
-        if candidate.exists():
-            logger.info("  resolve_video: found via rglob at %s", candidate)
-            return candidate
-
-    logger.warning(
-        "  resolve_video: NOT FOUND for id=%d — checked DB path=%r, %s, %s",
-        topic_id, video_path_db, p2, p3
-    )
-    return None
-
+    vid = resp.get("id", "")
+    if not vid:
+        raise RuntimeError(f"Empty video ID returned: {resp}")
+    return vid
 
 # ─────────────────────────────────────────────
 # Main
@@ -431,7 +360,7 @@ def main() -> None:
     PKT = dt.timezone(dt.timedelta(hours=5))
 
     logger.info("=" * 60)
-    logger.info("Adora Studios — uploader.py")
+    logger.info("Adora Studios — uploader.py (YouTube only, no retries)")
     logger.info("  YouTube : %s", "ON" if UPLOAD_YOUTUBE else "OFF")
     logger.info("  Limit   : %d/day", DAILY_LIMIT)
     logger.info("  Dry run : %s", DRY_RUN)
@@ -453,7 +382,6 @@ def main() -> None:
 
     logger.info("Found %d topics to upload", len(rows))
 
-    # Init YouTube once — all uploads happen in this single run
     youtube = None
     if UPLOAD_YOUTUBE and not DRY_RUN:
         try:
@@ -465,8 +393,6 @@ def main() -> None:
             return
 
     uploaded = 0
-
-    # Pre-compute schedule times so we can log the full plan upfront
     schedule_times = [pick_schedule_time(i) for i in range(len(rows))]
     logger.info("Scheduled publish times (PKT):")
     for i, t in enumerate(schedule_times):
@@ -477,29 +403,24 @@ def main() -> None:
         title_raw     = (row.get("title")       or "").strip()
         description   = sanitize_description(row.get("description") or "")
         tags_raw      = row.get("tags")    or []
-        hashtags_raw  = row.get("hashtags") or []
         video_path_db = (row.get("video_path") or "").strip()
 
         if isinstance(tags_raw, str):
             try:    tags_raw = json.loads(tags_raw)
             except: tags_raw = []
-        if isinstance(hashtags_raw, str):
-            try:    hashtags_raw = json.loads(hashtags_raw)
-            except: hashtags_raw = []
 
         tags         = sanitize_tags(tags_raw)
         title        = sanitize_title(title_raw, f"Business Fact #{tid}")
         scheduled_at = schedule_times[i]
 
+        logger.info("─" * 50)
+        logger.info("  id=%d | %s", tid, title[:70])
+
+        # ── Resolve video file ──
         video_path = resolve_video(tid, video_path_db)
         if not video_path:
-            # Video file is missing — this happens when a topic was stuck at 'meta'
-            # from a previous pipeline run (ephemeral GitHub Actions workspace).
-            # Reset to 'scripted' so videng regenerates the video next run.
-            # Never mark 'failed' for a missing file — that's recoverable.
             logger.warning(
-                "  id=%d — video file missing (was likely generated in a previous run). "
-                "Resetting to 'scripted' for regeneration next run.", tid
+                "  id=%d — video file missing. Resetting to 'scripted' for regeneration.", tid
             )
             with conn.cursor() as cur:
                 cur.execute("""
@@ -512,82 +433,59 @@ def main() -> None:
                 """, (tid,))
             continue
 
-        # ── Reset retry_count now that video exists ──
-        with conn.cursor() as cur:
-            cur.execute(
-                "UPDATE topics SET retry_count=0 WHERE id=%s AND retry_count > 0", (tid,)
-            )
-
-        # ── Retry cap ──
-        if int(row.get("retry_count") or 0) >= 3:
-            logger.warning("  id=%d — max retries (3) reached, marking as failed", tid)
-            with conn.cursor() as cur:
-                cur.execute(
-                    "UPDATE topics SET status='failed', fail_reason=%s WHERE id=%s",
-                    ("max retries exceeded", tid)
-                )
-            continue
-
-        # ── Hash‑based dedup (catches path‑change re‑uploads) ──
+        # ── Hash dedup — already uploaded? ──
         file_hash = compute_file_hash(video_path)
         if already_uploaded_by_hash(conn, file_hash):
             logger.info("  id=%d — hash match, already uploaded. Marking done.", tid)
             mark_topic_uploaded(conn, tid)
             continue
 
-        logger.info("─" * 50)
-        logger.info("  id=%d | slot=%s | %s",
-                    tid,
-                    scheduled_at.astimezone(PKT).strftime("%H:%M PKT"),
-                    title[:65])
-
-        yt_done = already_uploaded_platform(conn, tid, "yt")
-
-        if yt_done:
-            logger.info("  Already uploaded to YouTube — marking uploaded")
+        if already_uploaded_platform(conn, tid, "yt"):
+            logger.info("  id=%d — already on YouTube. Marking done.", tid)
             mark_topic_uploaded(conn, tid)
             continue
 
+        # ── DRY RUN ──
         if DRY_RUN:
-            logger.info("  [DRY RUN] Would upload: %s", video_path.name)
-            logger.info("  [DRY RUN] Scheduled: %s PKT",
+            logger.info("  [DRY RUN] Would upload: %s → %s PKT",
+                        video_path.name,
                         scheduled_at.astimezone(PKT).strftime("%Y-%m-%d %H:%M"))
-            logger.info("  [DRY RUN] YouTube: %s", "skip" if yt_done else "upload")
             mark_topic_uploaded(conn, tid)
             uploaded += 1
             continue
 
-        # ── YouTube — upload now, publish at scheduled_at ──
-        if UPLOAD_YOUTUBE and not yt_done and youtube:
+        # ── Upload ──
+        if UPLOAD_YOUTUBE and youtube:
             try:
                 yt_id = upload_youtube(
                     youtube, video_path, title, description, tags, scheduled_at
                 )
-                record_upload(conn, tid, str(video_path), yt_id, "yt", scheduled_at, file_hash=file_hash)
-                logger.info("  ✅ YouTube uploaded → will publish %s PKT | id=%s",
-                            scheduled_at.astimezone(PKT).strftime("%Y-%m-%d %H:%M"), yt_id)
+                record_upload(
+                    conn, tid, str(video_path), yt_id, "yt",
+                    scheduled_at, file_hash=file_hash
+                )
+                mark_topic_uploaded(conn, tid)
+                logger.info(
+                    "  ✅ Uploaded → publish %s PKT | yt_id=%s",
+                    scheduled_at.astimezone(PKT).strftime("%Y-%m-%d %H:%M"), yt_id
+                )
                 uploaded += 1
+
             except HttpError as he:
                 reason = classify_http_error(he)
                 logger.error("  ❌ YouTube HttpError: %s", reason)
                 log_error_db(conn, tid, f"YouTube upload failed: {reason}")
+                mark_topic_failed(conn, tid, f"YouTube HttpError: {reason}")
+
                 if "dailyLimitExceeded" in reason or "uploadLimitExceeded" in reason:
-                    logger.error("YouTube quota hit — stopping.")
+                    logger.error("YouTube quota hit — stopping run.")
                     break
+
             except Exception as e:
                 logger.error("  ❌ YouTube error: %s", e)
                 log_error_db(conn, tid, f"YouTube error: {e}")
+                mark_topic_failed(conn, tid, f"YouTube error: {e}")
 
-        # ── Mark topic uploaded ──
-        yt_ok = (not UPLOAD_YOUTUBE) or already_uploaded_platform(conn, tid, "yt")
-
-        if yt_ok:
-            mark_topic_uploaded(conn, tid)
-            logger.info("  Topic %d → status=uploaded ✅", tid)
-        else:
-            logger.warning("  Topic %d — YouTube failed, will retry next run", tid)
-
-        # Small delay between uploads — avoids rate limits
         if i < len(rows) - 1:
             time.sleep(random.uniform(3, 7))
 
@@ -603,4 +501,4 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    main()  
