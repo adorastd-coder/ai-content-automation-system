@@ -1,0 +1,450 @@
+# AI-Powered Automated Content Generation System
+
+A modular, Python-based content automation system designed to streamline short-form video production through AI-powered research, script generation, automated video rendering, metadata generation, and publishing workflows.
+
+**Developed by Adora Studio**, a software house focused on software development, automation, and technology solutions.
+
+---
+
+## Overview
+
+This project explores the automation of short-form informational video production through independent software modules, AI services, external APIs, and automated workflows.
+
+The system is designed to take content from initial research through to video production and publishing. Each stage is handled by a separate module, with a shared database coordinating information and processing states.
+
+The project was initially developed during my first semester after completing CS50x. It was later revisited, redesigned, and significantly expanded toward the end of my second semester.
+
+The main objectives were to:
+
+- Automate research and information gathering.
+- Generate and verify short-form video scripts.
+- Convert scripts into rendered videos.
+- Generate video metadata.
+- Manage content production through a centralized database.
+- Automate scheduled workflows and publishing.
+
+The project also explores different approaches to presenting information and maintaining viewer engagement through sequential text presentation and category-based audio selection.
+
+## Architecture
+
+The application follows a modular pipeline architecture. Each module handles a specific stage of production, while the database maintains the state of the overall workflow.
+
+```text
+                  CONTENT PIPELINE
+                         |
+                         v
+              MODULE 1: RESEARCH
+                         |
+                Fact Generation
+                Source Checking
+                Filtering
+                Deduplication
+                         |
+                         v
+               SCRIPT GENERATION
+                         |
+                AI Script Generation
+                Fact Verification
+                Validation
+                         |
+                         v
+               MODULE 3: VIDEO
+                         |
+                Word Classification
+                RSVP Presentation
+                Music Selection
+                Frame Rendering
+                Video Assembly
+                         |
+                         v
+              MODULE 4: METADATA
+                         |
+                Title Generation
+                Descriptions
+                Tags and Hashtags
+                Metadata Validation
+                         |
+                         v
+                VIDEO PUBLISHING
+                         |
+                YouTube API
+                Upload Handling
+                Scheduling
+                Duplicate Detection
+
+              SHARED DATABASE
+               PostgreSQL / Supabase
+
+               MODULE 5
+               COMMAND CENTER
+               Dashboard
+               Topic Management
+               Pipeline Control
+               Logs and Statistics
+
+               AUTOMATION
+               GitHub Actions
+```
+
+## Modules
+
+### 1. Research and Script Generation
+
+**Location:** `modules/module1/`
+
+This module handles information gathering, fact generation, and the conversion of researched information into short-form video scripts.
+
+**Research and fact generation:**
+
+- Gemini API integration with search grounding.
+- DeepSeek fallback generation.
+- Source URL verification.
+- Fact filtering and validation.
+- Niche distribution management.
+- Similarity-based duplicate detection.
+- Database conflict handling.
+
+**Script generation:**
+
+- DeepSeek-based script generation.
+- Groq fallback and verification.
+- Structured script generation.
+- Fact accuracy verification.
+- Script validation and length control.
+- Duplicate similarity checks.
+
+### 2. Video Generation Engine
+
+**Location:** `modules/module3/`
+
+The video generation engine converts generated scripts into rendered short-form videos.
+
+Implemented functionality includes:
+
+- AI-assisted word classification.
+- Rule-based classification fallback.
+- Dynamic text rendering using Pillow.
+- Individual frame generation.
+- Visual emphasis and animation effects.
+- Category-based background music selection.
+- FFmpeg-based video assembly.
+- Video output management.
+
+#### RSVP-Based Text Presentation
+
+The system incorporates an RSVP-inspired approach: **Rapid Serial Visual Presentation**.
+
+Instead of displaying information as conventional paragraphs or continuous lines, words are presented sequentially on screen.
+
+The approach is intended to:
+
+- Create a focused reading experience.
+- Reduce the need for horizontal and vertical eye movement.
+- Present information in a controlled sequence.
+- Maintain a consistent visual rhythm.
+- Make short-form informational content easier to follow.
+
+#### Category-Based Music Selection
+
+The video engine uses category-based background music selection rather than relying on a single audio track for every video.
+
+Music is selected according to the content category and its intended emotional atmosphere.
+
+The design aims to:
+
+- Match audio mood with the subject matter.
+- Create an appropriate emotional atmosphere.
+- Maintain viewer interest and curiosity.
+- Support the pacing and presentation of information.
+- Avoid unnecessary distraction from the displayed content.
+
+Music categories include:
+
+- Uplifting
+- Neutral
+- Hype
+- Dark
+
+Together, sequential text presentation and contextual audio selection form part of the system's approach to short-form information delivery.
+
+### 3. Metadata Generation and Publishing
+
+**Location:** `modules/module4/`
+
+This module handles video metadata preparation and publishing.
+
+**Metadata generation:**
+
+- AI-assisted title generation.
+- Video descriptions.
+- Tags and hashtags.
+- Fallback metadata generation.
+- Metadata validation and local storage.
+
+**Publishing:**
+
+- YouTube Data API v3 integration.
+- OAuth 2.0 authentication.
+- Video upload handling.
+- Upload scheduling.
+- SHA-256 file hashing.
+- Duplicate upload detection.
+- Upload history and database status tracking.
+
+**Current limitation:** The YouTube publishing integration is not currently operational and requires further maintenance and verification.
+
+### 4. Database Layer
+
+**Location:** `db/db.py`
+
+A centralized PostgreSQL database layer built using `psycopg2` and designed to manage content and processing states.
+
+Responsibilities include:
+
+- Database initialization.
+- Schema creation and migrations.
+- Topic management.
+- Script and video records.
+- Metadata storage.
+- Upload records.
+- Pipeline status tracking.
+- Error logging.
+- Processing statistics.
+
+The pipeline uses a status-based workflow:
+
+```text
+new
+ |
+ v
+scripted
+ |
+ v
+video
+ |
+ v
+meta
+ |
+ v
+uploaded
+```
+
+Failed processing tasks are tracked separately.
+
+### 5. Command Center
+
+**Location:** `modules/module5/`
+
+A Flask-based web dashboard developed to provide a centralized interface for managing the content pipeline.
+
+Features include:
+
+- Dashboard statistics.
+- Topic management.
+- Manual topic injection.
+- Pipeline triggering through GitHub Actions.
+- Processing status monitoring.
+- Error log inspection.
+- CSV data export.
+- GitHub Actions execution monitoring.
+
+### 6. Automation and Deployment
+
+**Location:** `.github/workflows/`
+
+GitHub Actions is used to automate pipeline execution.
+
+The workflow includes:
+
+- Scheduled execution.
+- Manual workflow triggering.
+- Python environment setup.
+- Dependency installation.
+- FFmpeg installation.
+- Pipeline execution.
+- Video artifact management.
+- Final publishing stage.
+
+The command center also includes Railway deployment configuration.
+
+---
+
+## Technology Stack
+
+| Category | Technologies |
+|---|---|
+| Programming | Python |
+| Database | PostgreSQL, Supabase |
+| Backend | Flask |
+| AI Integration | Google Gemini, DeepSeek, Groq |
+| APIs | YouTube Data API v3 |
+| Authentication | OAuth 2.0 |
+| Image Processing | Pillow |
+| Video Processing | FFmpeg |
+| Automation | GitHub Actions |
+| HTTP / API | Requests, OpenAI-compatible SDKs |
+| Browser Automation | Playwright |
+
+## Repository Structure
+
+```text
+ytsyspj2/
+│
+├── .github/
+│   └── workflows/
+│       ├── main.yml
+│       └── pipeline.yml
+│
+├── db/
+│   └── db.py
+│
+├── modules/
+│   │
+│   ├── module1/
+│   │   ├── scraper.py
+│   │   └── script.py
+│   │
+│   ├── module3/
+│   │   ├── videng.py
+│   │   ├── bug_music.py
+│   │   ├── assets/
+│   │   ├── music/
+│   │   └── final_videos/
+│   │
+│   ├── module4/
+│   │   ├── meta.py
+│   │   ├── uploader.py
+│   │   └── meta/
+│   │
+│   └── module5/
+│       ├── command_center.py
+│       ├── railway.toml
+│       └── requirements.txt
+│
+└── README.md
+```
+
+## Setup and Configuration
+
+The project requires Python 3.11 and several external services.
+
+### Prerequisites
+
+- Python 3.11
+- PostgreSQL database or Supabase PostgreSQL instance
+- FFmpeg
+- API credentials for the AI providers being used
+- YouTube OAuth credentials for the publishing module
+
+### Environment Configuration
+
+The application reads configuration from environment variables and, in certain modules, a local `env/config.ini` configuration file.
+
+Typical configuration variables include:
+
+```env
+DATABASE_URL=
+
+OPENAI_API_KEY=
+DEEPSEEK_API_KEY=
+GEMINI_API_KEY=
+HF_API_KEY=
+
+ADMIN_PASSWORD=
+FLASK_SECRET_KEY=
+
+GITHUB_TOKEN=
+GITHUB_REPO_OWNER=
+GITHUB_REPO_NAME=
+
+YOUTUBE_CLIENT_SECRET_B64=
+YOUTUBE_TOKEN_PICKLE_B64=
+```
+
+Additional credentials may be required depending on the enabled modules and configured services.
+
+**Important:** Never commit API keys, OAuth credentials, database connection strings, or authentication tokens to the repository.
+
+### Database Initialization
+
+The database schema and migration helpers are located in:
+
+```bash
+db/db.py
+```
+
+Configure the database connection before initializing the schema.
+
+### Running the Command Center
+
+From the project root:
+
+```bash
+pip install flask psycopg2-binary requests
+python modules/module5/command_center.py
+```
+
+For full pipeline execution, install the dependencies required by the individual modules and configure the relevant external services.
+
+The GitHub Actions workflow provides the automated execution configuration.
+
+**Note:** These instructions describe the project's configuration structure. Full end-to-end execution requires additional service credentials and operational maintenance.
+
+---
+
+## Engineering Concepts Explored
+
+This project provided practical experience with:
+
+- Modular software architecture.
+- Python application development.
+- Third-party API integrations.
+- AI-assisted content generation.
+- Database design and state management.
+- Automated media processing.
+- Scheduled workflows.
+- Authentication and external service integration.
+- Error handling and logging.
+- Workflow orchestration.
+- Deployment configuration.
+
+## Development History and Status
+
+This project began as an early programming project after CS50x and evolved into a considerably larger system through subsequent redesigns and feature additions.
+
+During development, I worked with multiple external APIs and services, encountered integration and database migration challenges, and experimented with different approaches to automated content production.
+
+**Current status:** Archived / Not actively maintained.
+
+The project is retained as a record of the development process and as a resource for anyone interested in exploring its architecture or reusing its components.
+
+Some integrations, particularly the YouTube publishing pipeline, require updates before the complete system can be used again.
+
+---
+
+## Usage, Attribution and License
+
+**Copyright (c) 2026 Adora Studio.**
+
+This project is shared under the **MIT License**.
+
+You are welcome to explore, use, modify, and build upon individual modules or the complete system in your own projects.
+
+Whether you want to reuse a particular component, experiment with the architecture, or adapt the entire pipeline, feel free to do so.
+
+If you use or redistribute this project, please retain the original copyright and license notice.
+
+I would also appreciate attribution to **Adora Studio**, along with a link to the original repository:
+
+**Original Repository:**  
+https://github.com/adorastd-coder/ytsyspj2
+
+The intention behind sharing this project is simple: make the work available so others can learn from it, experiment with it, and potentially develop something better.
+
+If you build something interesting using it, feel free to share your work or contribute improvements back to the repository.
+
+For the complete legal terms, see the [LICENSE](LICENSE) file.
+
+---
+
+**Developed by Adora Studio.**
