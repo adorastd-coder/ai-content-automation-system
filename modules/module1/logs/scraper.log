@@ -1,6 +1,4 @@
-2026-03-24 02:50:48,329 [WARNING] config.ini unreadable (Source contains parsing errors: WindowsPath('C:/Users/sheik/OneDrive/Desktop/ytsyspj2_shorts/env/config.ini')
-	[line 10]: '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\n'); env only
-2026-03-24 02:50:49,334 [INFO] =======================================================
+
 2026-03-24 02:50:49,335 [INFO] Adora Studios — scraper.py starting
 2026-03-24 02:50:49,336 [INFO]   Model   : llama-3.3-70b-versatile
 2026-03-24 02:50:49,337 [INFO]   Target  : 30 facts in queue
