@@ -1,6 +1,6 @@
 # AI-Powered Automated Content Generation System
 
-A modular, Python-based content automation system designed to streamline short-form video production through AI-powered research, script generation, automated video rendering, metadata generation, and publishing workflows.
+A modular, Python-based content automation system designed to streamline short-form video production through AI-powered research, script generation, content verification, automated video rendering, metadata generation, and publishing workflows.
 
 **Developed by Adora Studio**, a software house focused on software development, automation, and technology solutions.
 
@@ -10,80 +10,87 @@ A modular, Python-based content automation system designed to streamline short-f
 
 This project explores the automation of short-form informational video production through independent software modules, AI services, external APIs, and automated workflows.
 
-The system is designed to take content from initial research through to video production and publishing. Each stage is handled by a separate module, with a shared database coordinating information and processing states.
+The system is designed to manage the content production process, from initial research and topic generation to script creation, video rendering, metadata preparation, and publishing.
+
+Each stage is handled by a separate module, with a shared database coordinating information, processing states, and previously generated content.
 
 The project was initially developed during my first semester after completing CS50x. It was later revisited, redesigned, and significantly expanded toward the end of my second semester.
 
 The main objectives were to:
 
 - Automate research and information gathering.
-- Generate and verify short-form video scripts.
-- Convert scripts into rendered videos.
+- Generate short-form informational scripts using AI.
+- Introduce additional verification of AI-generated content.
+- Reduce repetitive topic and script generation through similarity-based duplicate detection.
+- Convert scripts into automatically rendered videos.
+- Experiment with focused text presentation and contextual audio selection.
 - Generate video metadata.
 - Manage content production through a centralized database.
 - Automate scheduled workflows and publishing.
 
-The project also explores different approaches to presenting information and maintaining viewer engagement through sequential text presentation and category-based audio selection.
+The project combines AI orchestration, backend development, database management, media processing, and workflow automation into one modular system.
+
+---
 
 ## Architecture
 
 The application follows a modular pipeline architecture. Each module handles a specific stage of production, while the database maintains the state of the overall workflow.
 
 ```text
-                  CONTENT PIPELINE
+                   CONTENT PIPELINE
                          |
                          v
-              MODULE 1: RESEARCH
+               MODULE 1: RESEARCH
                          |
-                Fact Generation
-                Source Checking
-                Filtering
-                Deduplication
-                         |
-                         v
-               SCRIPT GENERATION
-                         |
-                AI Script Generation
-                Fact Verification
-                Validation
+                 Fact Generation
+                 Source Checking
+                 Filtering
+                 Deduplication
                          |
                          v
-               MODULE 3: VIDEO
+                SCRIPT GENERATION
                          |
-                Word Classification
-                RSVP Presentation
-                Music Selection
-                Frame Rendering
-                Video Assembly
+                 DeepSeek Generation
+                 Groq Verification
+                 Script Validation
                          |
                          v
-              MODULE 4: METADATA
+                MODULE 3: VIDEO
                          |
-                Title Generation
-                Descriptions
-                Tags and Hashtags
-                Metadata Validation
+                 Word Classification
+                 RSVP Presentation
+                 Category-Based Music
+                 Frame Rendering
+                 Video Assembly
                          |
                          v
-                VIDEO PUBLISHING
+               MODULE 4: METADATA
                          |
-                YouTube API
-                Upload Handling
-                Scheduling
-                Duplicate Detection
+                 Title Generation
+                 Descriptions
+                 Tags and Hashtags
+                 Metadata Validation
+                         |
+                         v
+                 VIDEO PUBLISHING
+                         |
+                 YouTube API
+                 Upload Handling
+                 Scheduling
+                 Duplicate Detection
 
-              SHARED DATABASE
-               PostgreSQL / Supabase
+                SHARED DATABASE
+                PostgreSQL / Supabase
 
-               MODULE 5
-               COMMAND CENTER
-               Dashboard
-               Topic Management
-               Pipeline Control
-               Logs and Statistics
+                MODULE 5
+                COMMAND CENTER
+                Dashboard
+                Topic Management
+                Pipeline Control
+                Logs and Statistics
 
-               AUTOMATION
-               GitHub Actions
+                AUTOMATION
+                GitHub Actions
 ```
 
 ## Modules
@@ -94,7 +101,7 @@ The application follows a modular pipeline architecture. Each module handles a s
 
 This module handles information gathering, fact generation, and the conversion of researched information into short-form video scripts.
 
-**Research and fact generation:**
+#### Research and fact generation
 
 - Gemini API integration with search grounding.
 - DeepSeek fallback generation.
@@ -104,14 +111,50 @@ This module handles information gathering, fact generation, and the conversion o
 - Similarity-based duplicate detection.
 - Database conflict handling.
 
-**Script generation:**
+#### Script generation and verification
 
 - DeepSeek-based script generation.
-- Groq fallback and verification.
+- Groq-based secondary checking and verification.
 - Structured script generation.
 - Fact accuracy verification.
 - Script validation and length control.
 - Duplicate similarity checks.
+
+#### AI Cross-Verification
+
+One of the design considerations in this project is reducing the risk of inaccuracies and hallucinations in AI-generated content.
+
+The system uses a multi-provider approach in which DeepSeek is used for script generation and Groq is used as an additional checking stage.
+
+The intention is to introduce another layer of scrutiny rather than relying entirely on the output of a single AI model.
+
+This approach aims to:
+
+- Identify potentially inaccurate generated statements.
+- Introduce an additional verification stage.
+- Improve the reliability of generated scripts.
+- Reduce dependence on a single AI provider.
+- Provide fallback options when a primary service is unavailable.
+
+Cross-verification is a risk-reduction measure, not a guarantee that all generated information is factually correct.
+
+#### Content Uniqueness and Duplicate Prevention
+
+The system incorporates similarity-based duplicate detection to reduce repetitive content generation.
+
+Rather than treating every generation request as completely new, it maintains records of previously processed topics and scripts.
+
+Implemented mechanisms include:
+
+- Similarity-based checks for potentially repeated content.
+- Topic and script duplicate detection.
+- Database conflict handling.
+- Tracking previously processed content.
+- Duplicate checks before content progresses through the pipeline.
+
+The objective is to maintain content variety and avoid repeatedly generating the same or substantially similar material.
+
+---
 
 ### 2. Video Generation Engine
 
@@ -136,13 +179,17 @@ The system incorporates an RSVP-inspired approach: **Rapid Serial Visual Present
 
 Instead of displaying information as conventional paragraphs or continuous lines, words are presented sequentially on screen.
 
-The approach is intended to:
+This approach was selected as an experiment in creating a faster, more focused way of presenting short-form information.
+
+The design aims to:
 
 - Create a focused reading experience.
 - Reduce the need for horizontal and vertical eye movement.
 - Present information in a controlled sequence.
 - Maintain a consistent visual rhythm.
-- Make short-form informational content easier to follow.
+- Keep attention directed toward the content being presented.
+
+The objective is to make informational videos easier to follow without requiring viewers to read conventional blocks of text.
 
 #### Category-Based Music Selection
 
@@ -154,8 +201,8 @@ The design aims to:
 
 - Match audio mood with the subject matter.
 - Create an appropriate emotional atmosphere.
-- Maintain viewer interest and curiosity.
-- Support the pacing and presentation of information.
+- Support viewer interest and curiosity.
+- Complement the pacing and presentation of information.
 - Avoid unnecessary distraction from the displayed content.
 
 Music categories include:
@@ -165,7 +212,9 @@ Music categories include:
 - Hype
 - Dark
 
-Together, sequential text presentation and contextual audio selection form part of the system's approach to short-form information delivery.
+Together, sequential text presentation and contextual audio selection form the system's approach to short-form information delivery.
+
+---
 
 ### 3. Metadata Generation and Publishing
 
@@ -173,7 +222,7 @@ Together, sequential text presentation and contextual audio selection form part 
 
 This module handles video metadata preparation and publishing.
 
-**Metadata generation:**
+#### Metadata generation
 
 - AI-assisted title generation.
 - Video descriptions.
@@ -181,7 +230,7 @@ This module handles video metadata preparation and publishing.
 - Fallback metadata generation.
 - Metadata validation and local storage.
 
-**Publishing:**
+#### Publishing
 
 - YouTube Data API v3 integration.
 - OAuth 2.0 authentication.
@@ -192,6 +241,8 @@ This module handles video metadata preparation and publishing.
 - Upload history and database status tracking.
 
 **Current limitation:** The YouTube publishing integration is not currently operational and requires further maintenance and verification.
+
+---
 
 ### 4. Database Layer
 
@@ -231,6 +282,10 @@ uploaded
 
 Failed processing tasks are tracked separately.
 
+The database also supports duplicate detection and helps maintain records of previously processed content.
+
+---
+
 ### 5. Command Center
 
 **Location:** `modules/module5/`
@@ -247,6 +302,8 @@ Features include:
 - Error log inspection.
 - CSV data export.
 - GitHub Actions execution monitoring.
+
+---
 
 ### 6. Automation and Deployment
 
@@ -285,10 +342,12 @@ The command center also includes Railway deployment configuration.
 | HTTP / API | Requests, OpenAI-compatible SDKs |
 | Browser Automation | Playwright |
 
+---
+
 ## Repository Structure
 
 ```text
-ytsyspj2/
+ai-content-automation-system/
 │
 ├── .github/
 │   └── workflows/
@@ -323,6 +382,8 @@ ytsyspj2/
 │
 └── README.md
 ```
+
+---
 
 ## Setup and Configuration
 
@@ -369,7 +430,7 @@ Additional credentials may be required depending on the enabled modules and conf
 
 The database schema and migration helpers are located in:
 
-```bash
+```text
 db/db.py
 ```
 
@@ -398,15 +459,21 @@ This project provided practical experience with:
 
 - Modular software architecture.
 - Python application development.
-- Third-party API integrations.
-- AI-assisted content generation.
+- Multi-provider AI integration.
+- AI-generated content verification.
+- Similarity-based duplicate detection.
 - Database design and state management.
 - Automated media processing.
+- RSVP-based information presentation.
+- Contextual audio selection.
+- Third-party API integrations.
 - Scheduled workflows.
 - Authentication and external service integration.
 - Error handling and logging.
 - Workflow orchestration.
 - Deployment configuration.
+
+---
 
 ## Development History and Status
 
@@ -436,8 +503,9 @@ If you use or redistribute this project, please retain the original copyright an
 
 I would also appreciate attribution to **Adora Studio**, along with a link to the original repository:
 
-**Original Repository:**  
-https://github.com/adorastd-coder/ytsyspj2
+**Original Repository:**
+
+https://github.com/adorastd-coder/ai-content-automation-system
 
 The intention behind sharing this project is simple: make the work available so others can learn from it, experiment with it, and potentially develop something better.
 
