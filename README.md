@@ -14,7 +14,7 @@ The system is designed to manage the content production process, from initial re
 
 Each stage is handled by a separate module, with a shared database coordinating information, processing states, and previously generated content.
 
-The project was initially developed during my first semester after completing CS50x. It was later revisited, redesigned, and significantly expanded toward the end of my second semester.
+I built the initial prototype after completing CS50x, then expanded it into a modular pipeline for script generation, verification, and video rendering.
 
 The main objectives were to:
 
