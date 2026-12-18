@@ -389,8 +389,8 @@ ai-content-automation-system/
 
 Start with a small pull request. You do not need to run the whole pipeline to work on one module:
 
-- [Document what each module needs to run locally](../../issues/2) (documentation).
-- [Add a no-API demo for the RSVP video renderer](../../issues/1) (Python and FFmpeg).
+- [Document what each module needs to run locally](https://github.com/adorastd-coder/ai-content-automation-system/issues/2) (documentation).
+- [Add a no-API demo for the RSVP video renderer](https://github.com/adorastd-coder/ai-content-automation-system/issues/1) (Python and FFmpeg).
 
 Comment on the issue if you want to share your approach. In your pull request, note what you verified. The YouTube publishing integration is not currently operational; neither starter task requires it.
 
