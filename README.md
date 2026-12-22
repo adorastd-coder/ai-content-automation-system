@@ -4,6 +4,12 @@
 
 **Developed by Adora Studios.** This repository is a technical portfolio and open-source prototype for AI-assisted video automation. It demonstrates research, cross-checking, deduplication, script generation, word-by-word video presentation, metadata, a PostgreSQL-backed workflow, and a Flask command center.
 
+## See the result
+
+[Watch the 60-second walkthrough](https://www.linkedin.com/feed/update/urn:li:ugcPost:7541072073926987776/) — architecture, the tested local MP4 output, and what the demo does (and does not) prove.
+
+![Three frames captured from the tested offline RSVP demo, showing words displayed in sequence](https://res.cloudinary.com/fmkod982/image/upload/v1797931743/adora-ai-automation-rsvp-demo-preview-20261222.png)
+
 ## Try it in under a minute (no API key)
 
 **Browser demo:** Download [demo/index.html](demo/index.html) (open the file in GitHub, then select Download raw file) and open it locally in a browser. Paste a short script, adjust reading speed, and press Play.
