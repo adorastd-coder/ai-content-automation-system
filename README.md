@@ -49,6 +49,8 @@ flowchart LR
 
 **Project status:** The full pipeline is a legacy prototype and is not currently maintained end-to-end. The YouTube publishing integration is not operational. The new offline demonstration is usable without accounts or keys; this is not a claim that the production pipeline is repaired.
 
+[Engineering case study: What I learned building the pipeline](docs/case-study.md)
+
 ## Work with Adora Studios
 
 Interested in a custom automation workflow, a Python integration, content production tooling, or a technical collaboration? Contact [Adora Studios](mailto:adorastd@gmail.com) and describe the process you want to automate. Developers are also welcome to [open an issue](https://github.com/adorastd-coder/ai-content-automation-system/issues).
