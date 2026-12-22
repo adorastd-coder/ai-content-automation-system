@@ -1,8 +1,59 @@
-# AI-Powered Automated Content Generation System
+# AI Content Automation System — Python, RSVP video & workflow orchestration
 
-A modular, Python-based content automation system designed to streamline short-form video production through AI-powered research, script generation, content verification, automated video rendering, metadata generation, and publishing workflows.
+> Turn researched scripts into short-form video through a modular Python pipeline. Explore the architecture, inspect historical example videos, and try a credential-free local demo.
 
-**Developed by Adora Studio**, a software house focused on software development, automation, and technology solutions.
+**Developed by Adora Studios.** This repository is a technical portfolio and open-source prototype for AI-assisted video automation. It demonstrates research, cross-checking, deduplication, script generation, word-by-word video presentation, metadata, a PostgreSQL-backed workflow, and a Flask command center.
+
+## Try it in under a minute (no API key)
+
+**Browser demo:** Download [demo/index.html](demo/index.html) (open the file in GitHub, then select Download raw file) and open it locally in a browser. Paste a short script, adjust reading speed, and press Play.
+
+**Make an MP4 locally:** Clone or download the repository, install Python 3.11+ and FFmpeg (available on your PATH), then run:
+
+```bash
+python -m pip install Pillow
+python demo/render_demo.py --output rsvp-demo.mp4
+```
+
+Customize the script:
+
+```bash
+python demo/render_demo.py --text "From script to video, one word at a time." --wpm 150 --output my-demo.mp4
+```
+
+The standalone demo is an isolated, rule-based recreation of the project's RSVP presentation technique; **it does not run the original AI-backed production renderer** and does not publish or send data anywhere. The sample MP4 was tested locally (720 × 1280, H.264 at 30 fps). The HTML's JavaScript was syntax-checked.
+
+[Historical video outputs from the original pipeline](modules/module3/final_videos/) — this folder contains earlier generated videos. They are not new end-to-end test results.
+
+## What the system demonstrates
+
+| Problem | Approach |
+|---|---|
+| Repetitive content production | Research and AI script-generation stages |
+| Unreliable generated facts | Additional provider checking and source verification |
+| Duplicate topics | Similarity-based filtering and persistent records |
+| Repetitive video editing | RSVP-inspired word frames, visual emphasis and FFmpeg assembly |
+| Managing production state | PostgreSQL database and Flask dashboard |
+| Manual execution | GitHub Actions workflow orchestration |
+
+```mermaid
+flowchart LR
+    A[Research and topic filtering] --> B[Script and secondary checking]
+    B --> C[RSVP video rendering]
+    C --> D[Metadata]
+    D --> E[Publishing integration]
+    F[(PostgreSQL)] --- B
+    F --- C
+    F --- G[Flask command center]
+```
+
+**Project status:** The full pipeline is a legacy prototype and is not currently maintained end-to-end. The YouTube publishing integration is not operational. The new offline demonstration is usable without accounts or keys; this is not a claim that the production pipeline is repaired.
+
+[Engineering case study: What I learned building the pipeline](docs/case-study.md)
+
+## Work with Adora Studios
+
+Interested in a custom automation workflow, a Python integration, content production tooling, or a technical collaboration? Contact [Adora Studios](mailto:adorastd@gmail.com) and describe the process you want to automate. Developers are also welcome to [open an issue](https://github.com/adorastd-coder/ai-content-automation-system/issues).
 
 ---
 
@@ -492,7 +543,7 @@ This project began as an early programming project after CS50x and evolved into 
 
 During development, I worked with multiple external APIs and services, encountered integration and database migration challenges, and experimented with different approaches to automated content production.
 
-**Current status:** Archived / Not actively maintained.
+**Current status:** Legacy full-pipeline prototype / not actively maintained end-to-end. The standalone offline demo above is available for experimentation.
 
 The project is retained as a record of the development process and as a resource for anyone interested in exploring its architecture or reusing its components.
 
@@ -504,7 +555,7 @@ Some integrations, particularly the YouTube publishing pipeline, require updates
 
 **Copyright (c) 2026 Adora Studio.**
 
-This project is shared under the **MIT License**.
+This project is shared under the **MIT License**. The new standalone demo is included under the same license.
 
 You are welcome to explore, use, modify, and build upon individual modules or the complete system in your own projects.
 
